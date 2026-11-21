@@ -1,0 +1,25 @@
+# Documentation
+
+Project documentation for the Helpful Little Tricks picture book.
+
+## Layout
+
+| Path | Contents | When to edit |
+|---|---|---|
+| [adrs/](adrs/README.md) | Architecture decision records: one file per decision, numbered, never renumbered | Add a new record when a decision is made or reversed |
+| [research/](research/README.md) | Dated research notes: facts gathered from official documentation, with sources | Add a new dated note when requirements are re-checked; do not rewrite old notes |
+| [open-decisions.md](open-decisions.md) | Decisions that are still pending, with the options and constraints for each | Remove an entry when it becomes an ADR |
+
+## Conventions
+
+- Research notes record facts and where they came from. They do not make decisions.
+- ADRs record a decision, its context, and its consequences. They link to the research they rely on instead of repeating it.
+- Printer and store requirements change. Every research note carries the date it was checked. Re-check the linked official pages before submitting files.
+- A fact that could not be confirmed against an official source is listed under "Not verified" in the note it belongs to.
+
+## Current state (2026-11-21)
+
+- Research is filed for print requirements, ebook requirements, tooling, and the existing artwork.
+- ADR 0001 is accepted. ADRs 0002 to 0005 are proposed and await review.
+- Seven decisions are open. See [open-decisions.md](open-decisions.md). The artwork source question blocks the rest.
+- Nothing has been built yet.
