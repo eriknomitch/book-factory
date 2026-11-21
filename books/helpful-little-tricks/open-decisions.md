@@ -1,6 +1,6 @@
 # Open decisions
 
-Decisions that are still pending, in the order they block each other. When one is made, record it as an ADR in [adrs/](adrs/README.md) and remove it from this file.
+Decisions that are still pending, in the order they block each other. When one is made, record it as an ADR in [adrs/](../../docs/adrs/README.md) and remove it from this file.
 
 Last updated: 2026-11-21.
 
@@ -22,7 +22,7 @@ Can the illustrations be re-exported or regenerated at about 2625 px or larger, 
 
 - The current files are 1199 x 1312 px with text in the image ([asset audit](research/2026-11-21-asset-audit.md)).
 - If no better source exists, the options are redoing the art or choosing a much smaller trim. At 300 DPI the current files cover 4.0 x 4.4 in before bleed.
-- Related: [ADR 0003](adrs/0003-text-free-master-artwork-with-live-text.md).
+- Related: [ADR 0003](../../docs/adrs/0003-text-free-master-artwork-with-live-text.md).
 
 ## 2. Printer and binding
 
@@ -32,7 +32,7 @@ Can the illustrations be re-exported or regenerated at about 2625 px or larger, 
 | Lulu | Hardcover from 24 pages. Square and landscape sizes. sRGB preferred. | Paperback needs 32 pages. |
 | IngramSpark | Bookstore and library distribution. 18 page minimum. Square case laminate hardcover. | Requires CMYK PDF/X files and a 240% ink limit, which adds a conversion step. |
 
-More than one printer can be used. Each needs its own interior PDF and cover. Printing cost and royalties have not been researched. Details: [print requirements](research/2026-11-21-print-requirements.md).
+More than one printer can be used. Each needs its own interior PDF and cover. Printing cost and royalties have not been researched. Details: [print requirements](../../docs/research/2026-11-21-print-requirements.md).
 
 ## 3. Trim size
 
@@ -43,7 +43,7 @@ More than one printer can be used. Each needs its own interior PDF and cover. Pr
 
 ## 4. Page count and contents
 
-- Seven lessons are listed in `INIT.md`. At two pages each that is 14 pages.
+- Eight lessons are listed in [README.md](README.md). At two pages each that is 16 pages.
 - Minimums: IngramSpark 18, KDP paperback 24, Lulu hardcover 24, Lulu paperback 32.
 - To decide: front matter (title page, copyright page, a note to parents), back matter, and how many lessons the first edition includes.
 - Page counts are rounded up to an even number by KDP and IngramSpark.
@@ -54,7 +54,7 @@ Apple Books, Kindle, Google Play Books, an aggregator, or none for the first edi
 
 - The strictest image limit among the chosen stores sets the ebook image size.
 - Kindle and Apple each need a few store-specific additions.
-- Details: [ebook requirements](research/2026-11-21-ebook-requirements.md).
+- Details: [ebook requirements](../../docs/research/2026-11-21-ebook-requirements.md).
 
 ## 6. Typeface
 

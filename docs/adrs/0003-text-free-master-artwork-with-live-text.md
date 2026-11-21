@@ -5,7 +5,7 @@
 
 ## Context
 
-The four existing images are 1199 x 1312 px with the headline painted into the pixels and no spare background ([asset audit](../research/2026-11-21-asset-audit.md)).
+The four existing images are 1199 x 1312 px with the headline painted into the pixels and no spare background ([asset audit](../../books/helpful-little-tricks/research/2026-11-21-asset-audit.md)).
 
 - Printers ask for 300 DPI and trim 0.125 in from the bleed edges ([print requirements](../research/2026-11-21-print-requirements.md)).
 - Apple Books rejects books whose images contain embedded text ([ebook requirements](../research/2026-11-21-ebook-requirements.md)).
@@ -30,7 +30,7 @@ Keep one master image per page that contains no text, and set all text as live t
 
 ## Consequences
 
-- All existing artwork must be re-exported or redone. Whether a higher-resolution source exists is the first [open decision](../open-decisions.md).
+- All existing artwork must be re-exported or redone. Whether a higher-resolution source exists is the first [open decision](../../books/helpful-little-tricks/open-decisions.md).
 - The hand-lettered look of the current headlines is replaced by a font. The typeface choice is an open decision.
 - Text can be corrected, restyled, or translated without touching the art.
 - The same master serves every printer and every store.

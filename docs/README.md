@@ -1,6 +1,6 @@
 # Documentation
 
-Project documentation for the Helpful Little Tricks picture book.
+Documentation shared by every book in the factory. Documentation for a single book is in its folder under [books/](../books/).
 
 ## Layout
 
@@ -8,7 +8,7 @@ Project documentation for the Helpful Little Tricks picture book.
 |---|---|---|
 | [adrs/](adrs/README.md) | Architecture decision records: one file per decision, numbered, never renumbered | Add a new record when a decision is made or reversed |
 | [research/](research/README.md) | Dated research notes: facts gathered from official documentation, with sources | Add a new dated note when requirements are re-checked; do not rewrite old notes |
-| [open-decisions.md](open-decisions.md) | Decisions that are still pending, with the options and constraints for each | Remove an entry when it becomes an ADR |
+| `books/<book>/open-decisions.md` | Decisions that are still pending for one book, with the options and constraints for each | Remove an entry when it becomes an ADR |
 
 ## Conventions
 
@@ -19,7 +19,7 @@ Project documentation for the Helpful Little Tricks picture book.
 
 ## Current state (2026-11-21)
 
-- Research is filed for print requirements, ebook requirements, tooling, and the existing artwork.
+- Research is filed for print requirements, ebook requirements, and tooling.
 - ADR 0001 is accepted. ADRs 0002 to 0005 are proposed and await review.
-- Seven decisions are open. See [open-decisions.md](open-decisions.md). The artwork source question blocks the rest.
+- One book is in progress: [Helpful Little Tricks](../books/helpful-little-tricks/README.md). Seven of its decisions are open. See its [open-decisions.md](../books/helpful-little-tricks/open-decisions.md).
 - Nothing has been built yet.

@@ -26,7 +26,7 @@ One file per decision. A record states the context, the decision, and the conseq
 1. Copy [template.md](template.md) to `NNNN-short-title.md`, using the next unused number.
 2. Fill in every section. Keep it to one decision.
 3. Add a row to the index above.
-4. If the decision resolves an entry in [open-decisions.md](../open-decisions.md), remove that entry.
+4. If the decision resolves an entry in a book's `open-decisions.md` (under `books/<book>/`), remove that entry.
 
 ## Rules
 
