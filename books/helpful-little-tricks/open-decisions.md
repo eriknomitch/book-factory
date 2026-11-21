@@ -43,9 +43,10 @@ More than one printer can be used. Each needs its own interior PDF and cover. Pr
 
 ## 4. Page count and contents
 
-- Eight lessons are listed in [README.md](README.md). At two pages each that is 16 pages.
-- Minimums: IngramSpark 18, KDP paperback 24, Lulu hardcover 24, Lulu paperback 32.
-- To decide: front matter (title page, copyright page, a note to parents), back matter, and how many lessons the first edition includes.
+- Decided 2026-11-21: the first edition has 30 lessons. The number is part of the cover catchphrase ([cover.md](cover.md)). At two pages each that is 60 pages.
+- Eight of the 30 lessons are listed in [README.md](README.md).
+- Minimums: IngramSpark 18, KDP paperback 24, Lulu hardcover 24, Lulu paperback 32. KDP hardcover needs 75.
+- To decide: the other 22 lessons, front matter (title page, copyright page, a note to parents), and back matter.
 - Page counts are rounded up to an even number by KDP and IngramSpark.
 
 ## 5. Ebook stores
@@ -65,8 +66,9 @@ The current headline lettering is part of the image. Live text needs a font.
 
 ## 7. Cover and ISBN
 
-- Cover art for front and back, back-cover text, and finish (glossy or matte).
+- Decided 2026-11-21: the front cover catchphrase is "30 Tricks That Stick for Life!". A front cover layout and an image generator prompt are proposed in [cover.md](cover.md).
+- Still to decide: front cover art, back cover art and text, and finish (glossy or matte).
 - Each printer needs a one-piece cover PDF sized to its own template. The spine width depends on the final page count and paper.
-- At the page counts likely for this book, none of the three printers allows spine text.
+- At 60 pages plus front and back matter, IngramSpark allows spine text (48 pages and up). KDP (more than 79 pages) and Lulu (more than 80) do not, unless front and back matter add 20 pages or more.
 - ISBN: buy one, or use a printer-assigned one where offered. ISBN options were not researched.
 - IngramSpark requires a barcode on the cover. KDP adds one if none is supplied.

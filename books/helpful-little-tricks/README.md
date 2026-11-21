@@ -17,6 +17,8 @@ Each lesson has two pages: a "trick" page (the mnemonic and a diagram) and a "be
 | "My Very Educated Mother Just Served Us Nachos" | The order of the planets | None yet |
 | "Very Angry Elephants In Orange Underpants" | The vowels in order (A, E, I, O, U) | None yet |
 
+The first edition will have 30 lessons. The cover catchphrase is "30 Tricks That Stick for Life!" ([cover.md](cover.md)). The eight above are the only ones chosen so far.
+
 ## Status (2026-11-21)
 
 Planning. Four illustrations exist, covering two lessons. Nothing has been built.
@@ -28,6 +30,7 @@ The four images are 1199 x 1312 px with the headline text painted into the image
 | Path | Contents |
 |---|---|
 | [images/](images/) | Artwork |
+| [cover.md](cover.md) | Front cover: catchphrase, proposed layout, and image generator prompt |
 | [open-decisions.md](open-decisions.md) | Decisions still pending for this book, in the order they block each other |
 | [research/](research/2026-11-21-asset-audit.md) | Dated research notes specific to this book. Currently one: the asset audit |
 
