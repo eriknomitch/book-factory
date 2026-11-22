@@ -1,0 +1,306 @@
+"""Generate illustration candidates through the OpenRouter image API.
+
+Candidates are written under build/ (not tracked). A candidate becomes a master
+only when it is promoted with `python3 -m factory.art promote`, after review.
+
+Every call is appended to the book's spend ledger, and the tool refuses to call
+the API once the book's art budget is used up.
+
+Usage:
+    python3 -m factory.art page BOOK TARGET [--resolution 1K|2K|4K] [--count N] [--model ID]
+        TARGET is lessons/SLUG:trick, lessons/SLUG:benefit, or matter/NAME.
+        The prompt is the book's art/style.txt + art/layout.txt + the page's own prompt,
+        and the references are the ones listed in book.yaml.
+    python3 -m factory.art finalize BOOK TARGET DRAFT [--resolution 4K]
+        Re-render an approved low-resolution draft at print resolution, keeping
+        its composition. Review the result again: it is a new painting.
+    python3 -m factory.art generate BOOK NAME --prompt-file FILE [--ref IMG ...]
+        [--model ID] [--resolution 1K|2K|4K] [--aspect 1:1] [--count N]
+    python3 -m factory.art promote BOOK CANDIDATE MASTER
+        Corrects the paper tone to the book's paper colour, resizes to the master
+        size, and saves a JPEG inside the book folder.
+    python3 -m factory.art paper BOOK MASTER
+        Makes the blank paper image for text-only pages from the empty top of a master.
+    python3 -m factory.art spend BOOK
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import concurrent.futures
+import csv
+import datetime
+import io
+import os
+import sys
+import time
+from pathlib import Path
+
+import requests
+import yaml
+from PIL import Image
+
+REPO = Path(__file__).resolve().parent.parent
+API = "https://openrouter.ai/api/v1/images"
+DEFAULT_MODEL = "google/gemini-nano-banana-2.1"
+LEDGER_FIELDS = ["date", "model", "resolution", "cost_usd", "purpose", "output"]
+
+
+def book_dir(book: str) -> Path:
+    d = REPO / "books" / book
+    if not d.is_dir():
+        sys.exit(f"No such book: {d}")
+    return d
+
+
+def ledger_path(book: str) -> Path:
+    return book_dir(book) / "art" / "spend.csv"
+
+
+def spent(book: str) -> float:
+    p = ledger_path(book)
+    if not p.exists():
+        return 0.0
+    with p.open() as f:
+        return sum(float(r["cost_usd"] or 0) for r in csv.DictReader(f))
+
+
+def budget(book: str) -> float:
+    cfg = yaml.safe_load((book_dir(book) / "book.yaml").read_text())
+    return float(cfg["art"]["budget_usd"])
+
+
+def log_spend(book: str, row: dict) -> None:
+    p = ledger_path(book)
+    new = not p.exists()
+    with p.open("a", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=LEDGER_FIELDS)
+        if new:
+            w.writeheader()
+        w.writerow(row)
+
+
+def as_data_url(path: Path, max_side: int = 1536) -> str:
+    """Reference images are sent downscaled: the model needs the look, not the pixels."""
+    im = Image.open(path).convert("RGB")
+    im.thumbnail((max_side, max_side), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=90)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def call(prompt: str, refs: list[Path], model: str, resolution: str, aspect: str, quality: str | None):
+    payload = {"model": model, "prompt": prompt, "aspect_ratio": aspect}
+    if model.startswith("openai/"):
+        # OpenAI image models take a quality tier, not a resolution tier
+        payload["quality"] = quality or "high"
+        payload["output_format"] = "png"
+    else:
+        payload["resolution"] = resolution
+    if refs:
+        payload["input_references"] = [
+            {"type": "image_url", "image_url": {"url": as_data_url(r)}} for r in refs
+        ]
+    # In cloud sessions the network proxy injects the real key; the variable is
+    # only read when the tool runs somewhere without that proxy.
+    key = os.environ.get("OPENROUTER_API_KEY", "proxy-injected")
+    last = None
+    for attempt in range(8):
+        r = requests.post(API, json=payload, headers={"Authorization": f"Bearer {key}"}, timeout=900)
+        if r.status_code == 200:
+            body = r.json()
+            return base64.b64decode(body["data"][0]["b64_json"]), float(body.get("usage", {}).get("cost") or 0)
+        last = f"{r.status_code}: {r.text[:400]}"
+        # OpenRouter reserves credit for every request in flight. With a small
+        # balance, parallel requests are refused with this 402 until others finish.
+        in_flight = r.status_code == 402 and "in_flight" in r.text
+        if r.status_code in (400, 401, 402, 403) and not in_flight:
+            break  # a retry cannot fix these
+        time.sleep(20 if in_flight else 10 * (attempt + 1))
+    raise RuntimeError(f"Image API failed ({model}) {last}")
+
+
+def page_spec(book: str, target: str) -> tuple[str, dict]:
+    """Return (candidate name, page data) for lessons/SLUG:trick, lessons/SLUG:benefit or matter/NAME."""
+    path, _, part = target.partition(":")
+    d = book_dir(book)
+    if part:
+        return f"{path}/{part}", yaml.safe_load((d / path / "lesson.yaml").read_text())[part]
+    return path, yaml.safe_load((d / f"{path}.yaml").read_text())
+
+
+def cmd_page(a) -> None:
+    d = book_dir(a.book)
+    cfg = yaml.safe_load((d / "book.yaml").read_text())["art"]
+    name, page = page_spec(a.book, a.target)
+    layout = (d / "art" / "layout.txt").read_text().format(clear_top=page.get("clear_top", cfg["clear_top"]))
+    a.prompt_text = "\n\n".join([(d / "art" / "style.txt").read_text().strip(), page["prompt"].strip(), layout.strip()])
+    a.ref = [str(d / r) for r in cfg["references"] + page.get("references", [])]
+    a.name, a.model, a.aspect, a.quality = name, a.model or cfg["model"], "1:1", None
+    cmd_generate(a)
+
+
+FINALIZE = (
+    "Repaint the first reference image at high resolution. Keep it the same picture: the same composition, "
+    "the same positions and sizes of everything, the same poses, expressions, colours and empty areas, and the "
+    "same number of fingers, objects and arrows pointing the same way. Only add finer watercolor and "
+    "colored-pencil detail and crisp paper grain. Do not add, remove or move anything."
+)
+
+
+def cmd_finalize(a) -> None:
+    d = book_dir(a.book)
+    cfg = yaml.safe_load((d / "book.yaml").read_text())["art"]
+    name, _ = page_spec(a.book, a.target)
+    style = (d / "art" / "style.txt").read_text().strip()
+    a.prompt_text = FINALIZE + "\n\n" + style
+    a.ref = [a.draft] + [str(d / r) for r in cfg["references"][:1]]
+    a.name, a.model, a.aspect, a.quality, a.count = name + "/final", a.model or cfg["model"], "1:1", None, 1
+    cmd_generate(a)
+
+
+def cmd_generate(a) -> None:
+    total, cap = spent(a.book), budget(a.book)
+    if total >= cap:
+        sys.exit(f"Art budget used up: ${total:.2f} of ${cap:.2f}. Raising it is the owner's decision.")
+    prompt = getattr(a, "prompt_text", None) or Path(a.prompt_file).read_text().strip()
+    refs = [Path(r) for r in a.ref]
+    out_dir = REPO / "build" / a.book / "art" / a.name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    existing = len(list(out_dir.glob("*.png")))
+    tag = a.model.split("/")[-1]
+
+    def one(i: int):
+        data, cost = call(prompt, refs, a.model, a.resolution, a.aspect, a.quality)
+        im = Image.open(io.BytesIO(data)).convert("RGB")
+        out = out_dir / f"{existing + i + 1:02}-{tag}-{a.resolution}.png"
+        im.save(out)
+        return out, im.size, cost
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=a.count) as ex:
+        futures = [ex.submit(one, i) for i in range(a.count)]
+        for f in concurrent.futures.as_completed(futures):
+            try:
+                out, size, cost = f.result()
+            except Exception as e:  # report and keep the other candidates
+                print(f"FAILED: {e}")
+                continue
+            log_spend(a.book, {
+                "date": datetime.date.today().isoformat(), "model": a.model,
+                "resolution": a.resolution, "cost_usd": f"{cost:.4f}",
+                "purpose": a.name, "output": out.relative_to(REPO).as_posix(),
+            })
+            print(f"{out.relative_to(REPO)}  {size[0]}x{size[1]}  ${cost:.4f}")
+    print(f"Spent so far: ${spent(a.book):.2f} of ${cap:.2f}")
+
+
+def match_paper(im: Image.Image, target_hex: str) -> Image.Image:
+    """Scale each colour channel so the empty paper at the top of the image has the book's paper colour.
+
+    Every generated image comes back with a slightly different paper tone. Facing
+    pages would not match, and text-only pages use a flat fill of the paper colour.
+    """
+    import numpy as np
+    a = np.asarray(im, dtype=np.float32)
+    h, w = a.shape[:2]
+    band = a[int(h * 0.03):int(h * 0.2), int(w * 0.05):int(w * 0.95)].reshape(-1, 3)
+    target = np.array([int(target_hex.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)], dtype=np.float32)
+    gain = target / np.median(band, axis=0)
+    if np.abs(gain - 1).max() > 0.08:
+        sys.exit(f"Paper tone is too far from the book's paper colour to correct (gain {gain.round(3)}). Is the top of the image empty paper?")
+    return Image.fromarray(np.clip(a * gain, 0, 255).round().astype(np.uint8))
+
+
+def cmd_promote(a) -> None:
+    """Copy a reviewed candidate into the book as a master (JPEG, quality 95, full chroma)."""
+    cfg = yaml.safe_load((book_dir(a.book) / "book.yaml").read_text())
+    size = a.size or cfg["art"]["master_px"]
+    src, dst = Path(a.candidate), book_dir(a.book) / a.master
+    im = Image.open(src).convert("RGB")
+    if im.width != im.height or im.width < size:
+        sys.exit(f"Candidate is {im.width} x {im.height}; a master must be square and at least {size} px.")
+    if not a.keep_paper:
+        im = match_paper(im, cfg["colors"]["paper"])
+    im = im.resize((size, size), Image.LANCZOS)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    im.save(dst, "JPEG", quality=95, subsampling=0)
+    print(f"{dst.relative_to(REPO)}  {im.size[0]}x{im.size[1]}  {dst.stat().st_size / 1e6:.1f} MB")
+
+
+def cmd_paper(a) -> None:
+    """Make the blank paper image for text-only pages from the empty top of a master."""
+    cfg = yaml.safe_load((book_dir(a.book) / "book.yaml").read_text())
+    src = Image.open(book_dir(a.book) / a.master).convert("RGB")
+    band = src.crop((0, 0, src.width, int(src.height * a.fraction)))
+    flipped = band.transpose(Image.FLIP_TOP_BOTTOM)
+    out = Image.new("RGB", src.size)
+    y, i = 0, 0
+    while y < src.height:  # mirror the band down the page so the joins fall on matching edges
+        out.paste(band if i % 2 == 0 else flipped, (0, y))
+        y, i = y + band.height, i + 1
+    # Paint out stray specks: anything that stands out from its blurred surroundings
+    # by more than paper grain does is replaced with the surrounding tone.
+    import numpy as np
+    from PIL import ImageFilter
+    soft = out.filter(ImageFilter.GaussianBlur(20))
+    x, y0 = np.asarray(out, dtype=np.int16), np.asarray(soft, dtype=np.int16)
+    mask = Image.fromarray(((np.abs(x - y0).max(axis=2) > 12) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9))
+    out = Image.composite(soft, out, mask.filter(ImageFilter.GaussianBlur(2)))
+    dst = book_dir(a.book) / cfg["art"]["paper"]
+    out.save(dst, "JPEG", quality=95, subsampling=0)
+    print(f"{dst.relative_to(REPO)}  {out.size[0]}x{out.size[1]}")
+
+
+def cmd_spend(a) -> None:
+    print(f"${spent(a.book):.2f} of ${budget(a.book):.2f}")
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    g = sub.add_parser("generate")
+    g.add_argument("book")
+    g.add_argument("name", help="what the image is for, e.g. righty-tighty/trick")
+    g.add_argument("--prompt-file", required=True)
+    g.add_argument("--ref", action="append", default=[])
+    g.add_argument("--model", default=DEFAULT_MODEL)
+    g.add_argument("--resolution", default="1K")
+    g.add_argument("--aspect", default="1:1")
+    g.add_argument("--quality", default=None)
+    g.add_argument("--count", type=int, default=1)
+    g.set_defaults(fn=cmd_generate)
+    pg = sub.add_parser("page")
+    pg.add_argument("book")
+    pg.add_argument("target")
+    pg.add_argument("--model", default=None)
+    pg.add_argument("--resolution", default="1K")
+    pg.add_argument("--count", type=int, default=1)
+    pg.set_defaults(fn=cmd_page)
+    fz = sub.add_parser("finalize")
+    fz.add_argument("book")
+    fz.add_argument("target")
+    fz.add_argument("draft")
+    fz.add_argument("--model", default=None)
+    fz.add_argument("--resolution", default="4K")
+    fz.set_defaults(fn=cmd_finalize)
+    m = sub.add_parser("promote")
+    m.add_argument("book")
+    m.add_argument("candidate")
+    m.add_argument("master", help="path inside the book folder")
+    m.add_argument("--size", type=int, default=None, help="square size in px; default is art.master_px in book.yaml")
+    m.add_argument("--keep-paper", action="store_true", help="do not correct the paper tone")
+    m.set_defaults(fn=cmd_promote)
+    pp = sub.add_parser("paper")
+    pp.add_argument("book")
+    pp.add_argument("master", help="a master inside the book folder whose top is empty paper")
+    pp.add_argument("--fraction", type=float, default=0.3, help="how much of the top is empty")
+    pp.set_defaults(fn=cmd_paper)
+    s = sub.add_parser("spend")
+    s.add_argument("book")
+    s.set_defaults(fn=cmd_spend)
+    a = p.parse_args()
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()

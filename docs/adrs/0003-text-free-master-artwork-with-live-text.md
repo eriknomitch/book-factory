@@ -1,7 +1,7 @@
 # 0003. Text-free master artwork with live text
 
-- Status: Proposed
-- Date: 2026-11-21
+- Status: Accepted
+- Date: 2026-11-21 (proposed), 2026-11-22 (accepted by the repository owner)
 
 ## Context
 
@@ -37,4 +37,4 @@ Keep one master image per page that contains no text, and set all text as live t
 
 ## Verification
 
-Not yet run. To verify: confirm each master's pixel size meets the figure for the chosen trim, and check a printed proof for sharpness and for content too close to the trimmed edges.
+Partly run on 2026-11-22. The build checks that each master is square and at least the pixel size set for the book, and fails otherwise. Still to run: a printed proof, to check sharpness and content near the trimmed edges.

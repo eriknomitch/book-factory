@@ -1,0 +1,24 @@
+# Printer profiles: the values that differ between printers.
+# Figures come from docs/research/2026-11-21-print-requirements.md. Re-check the
+# official pages linked there before submitting files.
+#
+# bleed_edges: which page edges carry bleed. "inside" is the bind edge.
+# safety: inches that text and faces stay inside the trim.
+
+kdp-paperback:
+  label: KDP paperback, premium color
+  bleed: 0.125
+  bleed_edges: [top, bottom, outside]
+  safety: 0.375
+  min_pages: 24
+  min_image_ppi: 300
+  min_font_pt: 7
+
+lulu-hardcover:
+  label: Lulu hardcover casewrap
+  bleed: 0.125
+  bleed_edges: [top, bottom, outside, inside]
+  safety: 0.5
+  min_pages: 24
+  min_image_ppi: 300
+  min_font_pt: 7

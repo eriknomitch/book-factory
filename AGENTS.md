@@ -4,24 +4,56 @@ This file provides guidance to coding agents when working in this repository.
 
 ## What this repository is
 
-A "book factory": shared tooling and documentation for producing books, plus one folder per book. Each book is meant to be built into a print-ready PDF and an EPUB.
+A "book factory": shared tooling and documentation for producing books, plus one folder per book. Each book is built into a print-ready PDF per printer and a fixed-layout EPUB.
 
-As of 2026-11-21 the repository contains only Markdown documents and PNG artwork. There is no code, no build, no linter, and no tests, so there are no commands to run. Do not assume WeasyPrint, EPUBCheck, or any other tool named in the docs is installed: none has been installed or tested for this project.
+`books/helpful-little-tricks/` is the only book. As of 2026-11-22 it is a pilot: a title page and two of its 30 lessons.
+
+## Start here
+
+1. Read the book's `progress.md`. It says what is finished, what is next, and what is waiting on the owner.
+2. Follow [docs/producing-a-book.md](docs/producing-a-book.md). It has the working loop, the artwork review checklist, and the list of what the build checks.
+
+## Commands
+
+```
+python3 -m factory.build <book>                           Build PDFs, EPUB, previews; run all checks
+python3 -m factory.art page <book> lessons/<slug>:trick   Draft an illustration at 1K
+python3 -m factory.art finalize <book> <target> <draft>   Re-render an approved draft at 4K
+python3 -m factory.art promote <book> <candidate> <path>  Make a reviewed 4K image a master
+python3 -m factory.art spend <book>                       Image spend so far
+```
+
+There is no linter and no test suite. The build's checks are the tests: `python3 -m factory.build <book>` exits 1 if any fails.
+
+The cloud environment's setup script installs WeasyPrint, fontTools, and EPUBCheck. If a tool is missing, see "What a session needs" in the runbook. Image requests need the OpenRouter key that is saved on the cloud environment. The key is added by the network proxy and is not visible in the container.
+
+## You may decide. Record it.
+
+The owner has delegated decisions ([ADR 0006](docs/adrs/0006-agents-decide-under-delegation.md)). Do not stop to ask about a book's open decisions, folder names, layout, wording, or art direction. Decide, write an ADR marked Accepted and "Decided by: an agent, under 0006", and list it in the book's `progress.md`.
+
+Stop and ask only for:
+
+- Spending past `art.budget_usd` in the book's `book.yaml`.
+- The author name, copyright line, dedication, and any legal text.
+- ISBN, pricing, and store categories.
+- Uploading or submitting anything to a printer or store.
+- Deleting or replacing artwork the owner made by hand. The files in `books/helpful-little-tricks/images/` are the owner's originals. Keep them.
+
+When something only the owner can supply is missing, carry on with everything else and list it under "Waiting on the owner" in `progress.md`.
+
+## While working
+
+- Look at every image you generate before using it. A script cannot tell whether an arrow turns the right way or a hand has five fingers. Use the review checklist in the runbook.
+- Send the owner preview images as spreads are finished. Previews are written to `books/<book>/previews/` by every build.
+- Add to `progress.md`, commit, and push after each finished lesson. The container is temporary.
+- Do not say a book is publishable while a check fails or a page has not been reviewed. The owner's steps (printer previewer, printed proof) still come after.
 
 ## Factory and book are separate
 
-- `docs/` is the factory: material shared by every book (ADRs in `docs/adrs/`, research notes in `docs/research/`).
-- `books/<book>/` holds everything specific to one title: its `README.md`, `open-decisions.md`, `images/`, and book-specific `research/`.
+- `factory/` is the build code and page templates. `docs/` is the shared documentation: ADRs in `docs/adrs/`, research notes in `docs/research/`.
+- `books/<book>/` holds everything specific to one title. Its layout is described in the runbook.
 
-Placement rule: if a fact or file would be true for a second book, it belongs to the factory. If it is true for one title only, it belongs in that book's folder.
-
-`books/helpful-little-tricks/` is the only book. Folders for layouts, copy, and metadata do not exist yet, and their names and formats are not decided. Do not create them without asking.
-
-## Decisions: check the status before building on one
-
-The pipeline (HTML/CSS source, text-free master artwork, WeasyPrint PDF, scripted fixed-layout EPUB 3) is described in ADRs 0002 to 0005. All four are **Proposed**, not Accepted. `docs/adrs/README.md` defines Proposed as "Do not build on it without confirming." Check the status column in that index before implementing anything an ADR describes, and ask if it is still Proposed.
-
-Each book's `open-decisions.md` lists its pending decisions in the order they block each other. For Helpful Little Tricks, the artwork source question blocks the rest.
+Placement rule: if a fact or file would be true for a second book, it belongs to the factory. If it is true for one title only, it belongs in that book's folder. Type sizes, colors, and page order are in the book's `book.yaml`, not in the templates.
 
 ## Documentation conventions
 
@@ -41,5 +73,7 @@ All cross-references are relative Markdown links, and files in `books/` and `doc
 ## Known inconsistencies
 
 - ADR 0001 (Accepted) says pending decisions are kept in `docs/open-decisions.md`. That file now lives at `books/<book>/open-decisions.md`.
-- ADRs 0002 and 0003 are factory decisions but were written for the first book: 0002 uses "lesson" as the unit of content, 0003 gives pixel sizes for an 8.5 x 8.5 in trim, and both link into `books/helpful-little-tricks/`.
+- ADRs 0002 and 0003 are factory decisions but were written for the first book: 0002 uses "lesson" as the unit of content, 0003 gives pixel sizes for an 8.5 x 8.5 in trim, and both link into `books/helpful-little-tricks/`. The build code has the same limit: `factory/book.py` knows lessons with a "trick" and a "benefit" page, and nothing else.
+- ADR 0004 expects fonts embedded in full. WeasyPrint 70.0 subsets them even with `full_fonts=True`. They are embedded, which is what the printers require.
 - The research so far covers picture books only (fixed-layout EPUB, full-page artwork with bleed). Reflowable, text-heavy books have not been researched.
+- `books/helpful-little-tricks/cover.md` proposes a square cover with cookies in the jar and no lettering in the art. The cover image the owner made is portrait, has toy bricks in the jar, and has the title painted in.

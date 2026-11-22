@@ -1,7 +1,7 @@
 # 0004. WeasyPrint interior PDF per printer profile
 
-- Status: Proposed
-- Date: 2026-11-21
+- Status: Accepted
+- Date: 2026-11-21 (proposed), 2026-11-22 (accepted by the repository owner)
 - Depends on: [0002](0002-html-css-source-with-one-folder-per-lesson.md)
 
 ## Context
@@ -41,10 +41,8 @@ Render the interior with WeasyPrint, producing one PDF per printer profile.
 
 ## Verification
 
-Not yet run. WeasyPrint has not been installed or tested for this project. Its capabilities here are taken from its documentation ([tooling comparison](../research/2026-11-21-tooling-comparison.md)).
+Partly run on 2026-11-22 with WeasyPrint 70.0 ([build environment note](../research/2026-11-22-build-environment.md)).
 
-To verify:
-
-1. Check the built PDF's page size against the profile, and confirm fonts are embedded (`pdffonts`) and images are at least 300 ppi (`pdfimages -list`).
-2. Upload to the chosen printer's previewer and confirm it reports no errors.
-3. Order a printed proof.
+1. Run, and now part of every build: the built PDF's page size is checked against the profile, fonts are confirmed embedded (`pdffonts`), and images are confirmed to be at least 300 ppi (`pdfimages -list`). One difference from this record was found: with `--full-fonts`, `pdffonts` still reports the fonts as subsets. They are embedded, which is what all three printers require.
+2. Not run: upload to the chosen printer's previewer and confirm it reports no errors.
+3. Not run: order a printed proof.

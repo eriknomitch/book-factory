@@ -35,3 +35,10 @@ Temporary Items
 *.icloud
 
 # End of https://www.toptal.com/developers/gitignore/api/macos
+
+### book-factory ###
+# Build outputs and art candidates are regenerated; masters and previews are tracked
+build/
+__pycache__/
+*.pyc
+.venv/

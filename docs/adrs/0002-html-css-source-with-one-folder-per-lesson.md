@@ -1,7 +1,7 @@
 # 0002. HTML/CSS source with one folder per lesson
 
-- Status: Proposed
-- Date: 2026-11-21
+- Status: Accepted
+- Date: 2026-11-21 (proposed), 2026-11-22 (accepted by the repository owner)
 
 ## Context
 
@@ -39,4 +39,4 @@ The exact folder names and data file format are left to the implementation.
 
 ## Verification
 
-Not yet run. To verify: build two lessons from data, then add a third and confirm that no template or build code changes.
+Partly run on 2026-11-22. Two lessons were built from data files with one page template ([build environment note](../research/2026-11-22-build-environment.md)). Still to run: add a third lesson and confirm that no template or build code changes.

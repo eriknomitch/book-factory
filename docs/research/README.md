@@ -7,12 +7,15 @@ Facts gathered from official documentation. Each note states the date it was che
 | [2026-11-21 Print requirements](2026-11-21-print-requirements.md) | KDP, IngramSpark, and Lulu: trim sizes, page counts, bleed, color, PDF, fonts, covers |
 | [2026-11-21 Ebook requirements](2026-11-21-ebook-requirements.md) | Apple Books, Kindle, Google Play Books, IngramSpark ebook, EPUB 3.3, accessibility |
 | [2026-11-21 Tooling comparison](2026-11-21-tooling-comparison.md) | Design apps and code libraries for print PDF and fixed-layout EPUB |
+| [2026-11-22 Build environment](2026-11-22-build-environment.md) | What runs in a Claude Code cloud session: WeasyPrint, EPUBCheck, fonts, Git LFS, and what was tested |
+| [2026-11-22 Image generation APIs](2026-11-22-image-generation-apis.md) | Image models compared for picture-book artwork, and what was measured through OpenRouter |
 
 ## How these notes were produced
 
-- Official pages were fetched on 2026-11-21 and the figures were copied from them.
+- For the 2026-11-21 notes, official pages were fetched that day and the figures were copied from them.
 - The IngramSpark File Creation Guide and the Lulu Book Creation Guide are PDFs. Their text was extracted locally and searched for the figures quoted here.
 - Some pages could not be read (HTTP 403 or script-rendered content). Each note lists what was not verified.
+- The 2026-11-22 notes also record tests run in the build environment. Each says which figures were measured and which were read.
 
 ## Adding a note
 
