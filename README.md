@@ -6,20 +6,20 @@ The name follows the "software factory" idea: a title should go from source file
 
 Each book is built into two outputs:
 
-- A print-ready PDF for a printer or print-on-demand service
-- An EPUB for ebook stores
+- A print-ready interior PDF and cover PDF for each printer or print-on-demand service
+- An EPUB and a cover image for ebook stores
 
 ## Status (2026-11-22)
 
-The build exists and a pilot of the first book has been through it.
+The build exists and the first book has been through it from the first page to the cover.
 
-- The factory builds an interior PDF per printer profile and a fixed-layout EPUB from one set of source files, and checks both.
+- The factory builds an interior PDF and a cover PDF per printer profile, a fixed-layout EPUB, and an ebook cover from one set of source files, and checks them.
 - Artwork is generated through an image API, reviewed, and stored as text-free masters. All text is live type.
-- One book is in progress: [Helpful Little Tricks](books/helpful-little-tricks/README.md). Its title page and two of its 30 lessons are built.
-- ADRs 0001 to 0009 are accepted.
-- Not built yet: covers, and CMYK output for IngramSpark. The research covers picture books only; text-heavy books with reflowable EPUB have not been researched.
+- One book is in progress: [Helpful Little Tricks](books/helpful-little-tricks/README.md). All 64 pages and its covers are built. It waits on the owner's text and the owner's steps.
+- ADRs 0001 to 0015 are accepted.
+- Not built yet: CMYK output for IngramSpark. The research covers picture books only; text-heavy books with reflowable EPUB have not been researched.
 
-![Helpful Little Tricks pilot spreads](books/helpful-little-tricks/previews/contact-sheet.jpg)
+![Helpful Little Tricks spreads](books/helpful-little-tricks/previews/contact-sheet.jpg)
 
 ## Repository layout
 
@@ -40,7 +40,7 @@ A rule for placing new material: if it would be true for a second book, it belon
 python3 -m factory.build helpful-little-tricks
 ```
 
-This writes the PDFs, the EPUB, and a check report to `build/helpful-little-tricks/`, and preview images to the book's `previews/` folder. It needs WeasyPrint, EPUBCheck, and poppler; see [Producing a book](docs/producing-a-book.md).
+This writes the PDFs, the EPUB, the ebook cover, and a check report to `build/helpful-little-tricks/`, and preview images to the book's `previews/` folder. It needs WeasyPrint, EPUBCheck, and poppler; see [Producing a book](docs/producing-a-book.md).
 
 ## Working with a coding agent
 
@@ -50,7 +50,7 @@ The repository is set up so that a coding agent can carry a book forward from on
 
 | Book | Kind | Stage |
 |---|---|---|
-| [Helpful Little Tricks](books/helpful-little-tricks/README.md) | Children's picture book | Pilot built: title page and 2 of 30 lessons. See its [progress log](books/helpful-little-tricks/progress.md). |
+| [Helpful Little Tricks](books/helpful-little-tricks/README.md) | Children's picture book | All 64 pages and the covers are built. Waiting on the owner's text and steps. See its [progress log](books/helpful-little-tricks/progress.md). |
 
 ## The factory
 
@@ -62,8 +62,9 @@ The repository is set up so that a coding agent can carry a book forward from on
 | Page templates | Order of pages, front and back matter |
 | Printer profiles: bleed edges, color rules, PDF requirements | Choice of printer, binding, and trim size |
 | Store requirements: image limits, accessibility metadata | Choice of ebook stores |
-| Research notes and architecture decision records | Typeface, cover, ISBN |
-| Validation: EPUBCheck, PDF checks | Its own open decisions and asset audit |
+| Research notes and architecture decision records | Typeface, cover text and pictures, ISBN |
+| Cover geometry per printer | Its own open decisions and research |
+| Validation: EPUBCheck, PDF checks | |
 
 ### Pipeline
 
@@ -87,6 +88,7 @@ Dated notes with sources, indexed in [docs/research/](docs/research/README.md):
 - [Tooling comparison](docs/research/2026-11-21-tooling-comparison.md): design apps and code libraries
 - [Build environment](docs/research/2026-11-22-build-environment.md): what runs in a cloud session and what was tested
 - [Image generation APIs](docs/research/2026-11-22-image-generation-apis.md): models compared, and what was measured
+- [Covers, costs, and store rules](docs/research/2026-11-22-covers-costs-and-store-rules.md): cover sizes, printing cost, rules on AI-generated content, ISBNs
 
 Printer and store requirements change. Re-check the linked official pages before submitting files.
 
@@ -96,9 +98,9 @@ One file per decision, in [docs/adrs/](docs/adrs/README.md). ADR 0001 sets the c
 
 ## Next steps
 
-1. Review the pilot of Helpful Little Tricks: the child, the type, and the page layout.
-2. Produce the remaining 28 lessons, the front and back matter, and the cover. See the book's [progress log](books/helpful-little-tricks/progress.md).
-3. Upload to a printer's previewer and order a printed proof.
+1. The owner supplies the author name and the copyright line for Helpful Little Tricks, and looks through every spread. See the book's [progress log](books/helpful-little-tricks/progress.md).
+2. Upload to each printer's previewer and order a printed proof.
+3. Open the EPUB in Kindle Previewer and Apple Books.
 
 ## Contributing
 
