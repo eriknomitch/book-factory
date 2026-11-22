@@ -116,45 +116,42 @@ cover:
 # Page order: front matter, one entry per lesson folder under lessons/, back matter.
 # The front matter has an odd number of pages so that every lesson is one spread.
 # A lesson is added here when both of its masters exist.
-# The order and its groups were set by the top-down review of 2026-11-22 (ADR 0016).
+# The order runs from the easiest and most needed trick to the most advanced (ADR 0021).
 pages:
   - title-page
   - copyright
   - grown-ups
-  # My clever hands
-  - lesson: righty-tighty
-  - lesson: left-hand-l
-  - lesson: loop-swoop-pull
-  - lesson: hold-your-cuffs
-  - lesson: tag-in-back
-  - lesson: bottom-button
-  # Clean and fresh
-  - lesson: two-by-two
-  - lesson: elbow-cough
+  # Everyday habits: nothing to read, done every day
   - lesson: scrub-twenty
-  # At the table
-  - lesson: fork-left
+  - lesson: elbow-cough
+  - lesson: two-by-two
+  - lesson: tag-in-back
+  - lesson: hold-your-cuffs
+  - lesson: smell-the-flower
+  - lesson: stop-look-listen
   - lesson: eat-a-rainbow
-  - lesson: dessert-seconds
   - lesson: cut-and-choose
-  # Friends
-  - lesson: friend-to-the-end
-  # Letters and numbers
+  # Left and right, hands that need practice, and rules for rare days
+  - lesson: left-hand-l
+  - lesson: righty-tighty
+  - lesson: bottom-button
+  - lesson: thunder-indoors
+  - lesson: short-shadow
+  - lesson: hug-a-tree
+  - lesson: fork-left
+  - lesson: stop-drop-roll
+  - lesson: loop-swoop-pull
+  # Letters, numbers, and time: for a child who reads
   - lesson: angry-elephants
-  - lesson: big-elephants
+  - lesson: friend-to-the-end
   - lesson: alligator-mouth
   - lesson: clock-hands
-  - lesson: knuckle-months
-  # Safe and calm
-  - lesson: stop-look-listen
-  - lesson: short-shadow
-  - lesson: thunder-indoors
-  - lesson: hug-a-tree
-  - lesson: stop-drop-roll
-  - lesson: smell-the-flower
-  # The wide world
-  - lesson: soggy-waffles
   - lesson: roy-g-biv
+  - lesson: soggy-waffles
+  - lesson: dessert-seconds
+  - lesson: big-elephants
+  - lesson: knuckle-months
+  # The wide world: long words and facts from school
   - lesson: camel-humps
   - lesson: stalactites
   - lesson: planets
