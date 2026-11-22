@@ -26,7 +26,9 @@ One file per decision. A record states the context, the decision, and the conseq
 | [0018](0018-cover-with-pictures-from-inside-for-helpful-little-tricks.md) | A cover with pictures from inside, for Helpful Little Tricks | Accepted | 2026-11-22 |
 | [0019](0019-numbered-lessons-and-a-line-for-the-child.md) | Each lesson is numbered, and its second page has a line for the child | Accepted | 2026-11-22 |
 | [0020](0020-books-are-reviewed-top-down-in-four-stages.md) | Books are reviewed from the top down in four stages, with a skill | Accepted | 2026-11-22 |
-| [0021](0021-lessons-ordered-from-easiest-to-most-advanced-for-helpful-little-tricks.md) | Lessons ordered from easiest to most advanced, for Helpful Little Tricks | Accepted | 2026-11-22 |
+| [0021](0021-lessons-ordered-from-easiest-to-most-advanced-for-helpful-little-tricks.md) | Lessons ordered from easiest to most advanced, for Helpful Little Tricks | Accepted. Order of lessons 1 to 11 superseded by 0022 | 2026-11-22 |
+| [0022](0022-a-famous-saying-opens-helpful-little-tricks.md) | A famous saying opens Helpful Little Tricks | Accepted | 2026-11-22 |
+| [0023](0023-a-lower-size-limit-for-words-on-pictures.md) | A lower size limit for words on pictures | Accepted | 2026-11-22 |
 
 ## Statuses
 

@@ -74,7 +74,7 @@ Create `lessons/<slug>/lesson.yaml`. Add the lesson to `pages` in `book.yaml` on
 - Kerning: if the typeface pulls two letters together until one disappears, give that page `kern: false`. Its headline and caption are then set without kerning, and the build measures them that way. A line without kerning is wider, so it may need a smaller `headline_pt`.
 - Caption: one short line, on the trick page. It says how to do the trick. A second line is allowed. Give the page a larger `clear_top` when it has one.
 - Turn: one short line on the benefit page, in `turn`. It asks the child to do or answer something now. The build sets the book's `layout.turn_lead` before it, such as "Your turn:" ([ADR 0019](adrs/0019-numbered-lessons-and-a-line-for-the-child.md)).
-- Number: nothing to write. The build numbers the lessons in page order and prints the number in a badge on the trick page.
+- Number: nothing to write. The build numbers the lessons in page order and prints the number in a badge on the trick page. If the badge hides something the picture needs, such as one of the things a page counts, give the trick page `number_bottom`: the badge's distance in inches from the bottom trim.
 - Chart: if the book has a chart page, give the lesson a `chart` entry: a short `name`, which `page` the small picture is cut from, and the `crop` as four fractions of the master.
 - Alt text: what the picture shows, for a reader who cannot see it.
 - Labels: where the trick lives in letters or numbers, the picture cannot carry them, because the artwork has no lettering. Add them as `labels` once the master exists: see "Words on a picture" below.
@@ -156,6 +156,7 @@ labels:
 - `x` and `y` are in inches from the top-left of the trimmed page, at the centre of the label. On a preview image, 100 pixels are one inch.
 - `color` is `blue`, `red`, or `paper`. `plate: true` puts a paper-coloured patch behind the word. `*word*` takes the accent colour.
 - Set them by eye. Build, look at the preview, and move them. Keep them 0.5 in inside the trim: the build checks that.
+- Keep them large enough to read. If the book sets `layout.label_min_pt`, the build warns about each label under it ([ADR 0023](adrs/0023-a-lower-size-limit-for-words-on-pictures.md)). A warning that cannot be fixed with type is listed in `progress.md`.
 - Look at them again whenever the master is redrawn or made smaller. The build cannot tell that a label has slid off the thing it names.
 
 ### 7. Log, commit, push
@@ -223,8 +224,8 @@ Mirror-image mistakes are the most common fault. A child facing the reader shows
 | Master artwork | Exists, is square, and is at least the book's master size |
 | Headline area of each master | No more than 1% of it is painted |
 | Headline, caption, and "turn" line | Fit their lines at the set type size. At most two lines each. If one right-hand lesson page has a "turn" line, all have. |
-| Labels | Inside a 0.5 in safety margin |
-| Lesson numbers | The badge is inside the safety margin |
+| Labels | Inside a 0.5 in safety margin. A warning for each one smaller than the book's `label_min_pt`. |
+| Lesson numbers | The badge is inside the safety margin, on a page that moves it as well |
 | Owner's text | Author name and copyright line are set in `book.yaml` |
 | Lessons | The first lesson page is a left-hand page. The number of lessons matches a number in the subtitle. |
 | Chart | Shows every lesson once, in order. Ends inside the safety margin. Each name fits two lines. Each small picture is at least 300 ppi. |

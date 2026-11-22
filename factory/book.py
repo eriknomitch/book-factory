@@ -24,6 +24,7 @@ class Page:
     caption: list[str] = field(default_factory=list)    # lines, at most two
     caption_lead: str = ""                              # words set bold in the accent colour before the caption, e.g. "Your turn:"
     trick_no: int | None = None                         # the lesson's number, printed in a badge on its first page
+    number_bottom: float | None = None                  # the badge's distance from the bottom trim on this page, where the book's place hides something
     labels: list[dict] = field(default_factory=list)    # words set in live type on top of the picture
     cells: list[dict] = field(default_factory=list)     # a chart page: one cell per lesson
     opts: dict = field(default_factory=dict)            # per-page layout overrides of a text page: body_pt, body_top, ...
@@ -138,6 +139,7 @@ def lesson_pages(d: Path, slug: str, cfg: dict | None = None, number: int | None
             caption_lead=turn_lead if turn else "",
             headline_pt=p.get("headline_pt"), kern=bool(p.get("kern", True)),
             trick_no=number if part == "trick" else None,
+            number_bottom=p.get("number_bottom") if part == "trick" else None,
             labels=label_list(p.get("labels"), f"lessons/{slug}:{part}"),
             alt=" ".join(p.get("alt", "").split()), art=ldir / p["art"],
             nav_label=lesson["title"] if part == "trick" else None,

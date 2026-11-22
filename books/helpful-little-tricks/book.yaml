@@ -60,6 +60,7 @@ layout:
   number: {x: 0.5, bottom: 0.5, size: 0.56, pt: 20}   # bottom outside corner of a lesson's first page
   turn_lead: "Your turn:"   # set before the line on each right-hand lesson page
   label_pt: 18              # words set on top of a picture, unless a label gives its own size
+  label_min_pt: 14          # the build warns about a label smaller than this (ADR 0023)
   # The chart of every lesson: columns of cells, each with a small picture, the number, a star and the name
   chart: {margin: 0.55, top: 2.15, cols: 3, row_h: 1.15, thumb: 1.05, text_x: 1.15,
           badge: 0.36, badge_pt: 13, badge_y: 0.14, star: 0.52, star_gap: 0.12, name_y: 0.62, name_pt: 11.5}
@@ -116,24 +117,26 @@ cover:
 # Page order: front matter, one entry per lesson folder under lessons/, back matter.
 # The front matter has an odd number of pages so that every lesson is one spread.
 # A lesson is added here when both of its masters exist.
-# The order runs from the easiest and most needed trick to the most advanced (ADR 0021).
+# The order runs from the easiest and most needed trick to the most advanced (ADR 0021),
+# after an opening of two tricks the owner chose (ADR 0022).
 pages:
   - title-page
   - copyright
   - grown-ups
-  # Everyday habits: nothing to read, done every day
+  # A famous saying opens the book, then left and right, which it and later tricks depend on (ADR 0022)
+  - lesson: righty-tighty
+  - lesson: left-hand-l
+  # Everyday habits: nothing to read, done every day. No two of one subject side by side.
   - lesson: scrub-twenty
+  - lesson: hold-your-cuffs
   - lesson: elbow-cough
+  - lesson: smell-the-flower
   - lesson: two-by-two
   - lesson: tag-in-back
-  - lesson: hold-your-cuffs
-  - lesson: smell-the-flower
   - lesson: stop-look-listen
   - lesson: eat-a-rainbow
   - lesson: cut-and-choose
-  # Left and right, hands that need practice, and rules for rare days
-  - lesson: left-hand-l
-  - lesson: righty-tighty
+  # Hands that need practice, and rules for rare days
   - lesson: bottom-button
   - lesson: thunder-indoors
   - lesson: short-shadow

@@ -13,10 +13,10 @@ trick:
   caption: |
     Go around like a clock: North, East, South, West.
   labels:   # the four points, on the ring of the compass
-    - {text: "N", x: 2.45, y: 4.345, pt: 13, color: "paper"}
-    - {text: "E", x: 4.21, y: 6.105, pt: 13, color: "paper"}
-    - {text: "S", x: 2.45, y: 7.865, pt: 13, color: "paper"}
-    - {text: "W", x: 0.69, y: 6.105, pt: 13, color: "paper"}
+    - {text: "N", x: 2.45, y: 4.345, pt: 16, color: "paper"}
+    - {text: "E", x: 4.21, y: 6.105, pt: 16, color: "paper"}
+    - {text: "S", x: 2.45, y: 7.865, pt: 16, color: "paper"}
+    - {text: "W", x: 0.69, y: 6.105, pt: 16, color: "paper"}
   alt: >-
     A compass with four points, the top one red, and an arrow curving clockwise
     around it. Beside it, a soggy waffle dripping with syrup.
@@ -29,7 +29,7 @@ benefit:
     I can read
     a treasure *map!*
   turn: |
-    Find the compass on the treasure map.
+    Point and say it: North, East, South, West.
   alt: >-
     A child kneeling on the grass holds open a treasure map with a dotted path
     leading past a palm tree to a treasure chest.

@@ -189,6 +189,11 @@ def check_sources(book: Book, r: Report) -> None:
                 r.ok(body_bottom(book, p) <= floor, f"{p.source}: body text fits the page",
                      f"ends {body_bottom(book, p):.2f} in from the top, room to {floor:.2f} in")
         safe = 0.5   # the widest safety margin of the printers in factory/profiles.yaml
+        if p.number_bottom is not None:
+            # a page may lift its lesson number off something the picture needs; it must stay on the page
+            top = book.trim[1] - p.number_bottom - L["number"]["size"]
+            r.ok(p.number_bottom >= safe and top >= safe, f"{p.source}: the moved lesson number is inside the safety margin",
+                 f"{p.number_bottom} in above the bottom trim")
         for l in p.labels:
             size = l["pt"] or L["label_pt"]
             half = (regular if l["regular"] else bold).getlength(l["text"]) / 1000 * size / 72 / 2
@@ -199,6 +204,12 @@ def check_sources(book: Book, r: Report) -> None:
                       and safe <= l["y"] - tall and l["y"] + tall <= book.trim[1] - safe)
             r.ok(inside, f'{p.source}: label "{l["text"]}" is inside the safety margin',
                  f'centre {l["x"]} x {l["y"]} in, {2 * half:.2f} in wide')
+            if L.get("label_min_pt"):
+                # a word too small to read does not carry what the page teaches; a warning, because
+                # some pictures leave no room for more
+                r.ok(size >= L["label_min_pt"],
+                     f'{p.source}: label "{l["text"]}" is at least {L["label_min_pt"]} pt',
+                     f'{size} pt', warn_only=True)
         if p.kind == "chart":
             C = cfg["layout"]["chart"]
             col_w = (tw - 2 * C["margin"]) / C["cols"]

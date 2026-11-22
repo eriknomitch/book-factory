@@ -1,6 +1,6 @@
 # 0021. Lessons ordered from easiest to most advanced, for Helpful Little Tricks
 
-- Status: Accepted
+- Status: Accepted. Its order of lessons 1 to 11 is superseded by [0022](0022-a-famous-saying-opens-helpful-little-tricks.md).
 - Date: 2026-11-22
 - Decided by: the owner asked for the order to run from the most basic, easiest, and most important trick to the most advanced. An agent chose the place of each lesson, under [0006](0006-agents-decide-under-delegation.md). Replaces the order of lessons in [0016](0016-thirty-lessons-in-a-new-order-and-66-pages-for-helpful-little-tricks.md). The rest of 0016 stands.
 

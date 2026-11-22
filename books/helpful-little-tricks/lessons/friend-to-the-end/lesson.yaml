@@ -26,7 +26,7 @@ benefit:
   turn: |
     Who is your friend to the end?
   labels:   # the word the trick spells, on the card
-    - {text: "my fri*end*", x: 4.42, y: 5.2, pt: 12}
+    - {text: "my fri*end*", x: 4.45, y: 5.2, pt: 14}
   alt: >-
     A child hands a handmade card with a big red heart on it to a smiling
     friend.
