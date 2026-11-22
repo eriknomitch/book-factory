@@ -5,6 +5,13 @@ subtitle: 30 Tricks That Stick for Life!        # a leading number is set in a r
 language: en
 identifier: urn:uuid:6f0f4a0e-6a1c-4d0b-9a55-0c1d4f3f2b11   # replaced by the ISBN when one exists
 
+# Text only the owner can supply. The build fails its "owner" checks while author or copyright is empty.
+owner:
+  author: ""        # as it should appear on the title page and the cover
+  copyright: ""     # the copyright line, printed on the copyright page
+  rights: ""        # any further legal text for the copyright page
+  dedication: ""    # optional
+
 # Trim size in inches (ADR 0008)
 trim: {width: 8.5, height: 8.5}
 
@@ -36,6 +43,19 @@ layout:
   title_pt: 88
   subtitle_top: 3.15
   subtitle_pt: 26
+  author_top: 3.8        # title page, under the subtitle; printed once owner.author is set
+  author_pt: 20
+  # Text pages (front and back matter)
+  body_margin: 1.1
+  body_top: 2.35
+  body_pt: 17
+  body_leading: 1.45
+  body_gap: 0.75         # space between paragraphs, in lines
+  small_bottom: 0.6      # small print sits this far above the bottom trim
+  small_pt: 10
+  write_in_top: 2.9
+  write_in_pt: 26
+  write_in_rule: 4.6     # length in inches of the line to write on
 
 art:
   budget_usd: 60          # the image tool refuses to spend past this; raising it is the owner's decision
@@ -48,8 +68,13 @@ art:
     - art/references/child-with-jar.jpg
     - art/references/jar-diagram.jpg
 
-# Page order: front matter, then one entry per lesson folder under lessons/.
+# Page order: front matter, one entry per lesson folder under lessons/, back matter.
+# The front matter has an odd number of pages so that every lesson is one spread.
+# A lesson is added here when both of its masters exist.
 pages:
   - title-page
+  - copyright
+  - grown-ups
   - lesson: righty-tighty
   - lesson: left-hand-l
+  - closing

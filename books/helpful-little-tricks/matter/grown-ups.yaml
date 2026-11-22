@@ -1,0 +1,19 @@
+# Page 3. Wording decided by an agent under ADR 0006.
+template: text
+nav_label: A note for grown-ups
+headline: |
+  A note for
+  *grown-ups*
+body:
+  - >-
+    Every trick in this book is a small thing to say or do that makes a
+    tricky thing easy to remember.
+  - >-
+    Read the left-hand page aloud, then try the trick together. Turn a real
+    lid. Hold up your hands. Count across your knuckles.
+  - >-
+    The right-hand page shows what the trick is good for. Ask where else it
+    might help.
+  - >-
+    There is no need to go in order, and no hurry. One trick a day is
+    plenty. The good ones stick for life.

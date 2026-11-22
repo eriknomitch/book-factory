@@ -1,0 +1,26 @@
+title: Big Elephants Can Always Understand Small Elephants
+teaches: Spelling the word because
+
+trick:
+  headline: |
+    *B*ig *E*lephants *C*an *A*lways
+    *U*nderstand *S*mall *E*lephants
+  headline_pt: 40   # this saying is too long for the book's headline size
+  caption: The first letters spell “because.”
+  alt: >-
+    A big elephant bends down, ear spread wide, to listen to a small elephant
+    that looks up with its trunk raised. A red heart floats between them.
+  art: trick.jpg
+  prompt: |
+    A big grey mother elephant on the left and a small grey baby elephant on the right, both full body, seen from the side and facing each other, with no clothes. The big elephant bends her head down kindly toward the small one, with one large ear spread wide open to listen. The small elephant looks up at her with its little trunk raised, as if telling a story. One small warm-red heart floats between them. A soft leaf-green grass wash under their feet. The big elephant's back and ears stay in the lower 58 percent of the image. No people.
+
+benefit:
+  headline: |
+    I can spell a
+    *tricky* word!
+  alt: >-
+    A child at a desk proudly holds up a sheet of paper with a big gold star on
+    it.
+  art: benefit.jpg
+  prompt: |
+    The child sits at a small wooden desk, seen from the waist up and facing the viewer, proudly holding up a sheet of white paper with both fists gripping its two side edges. The paper faces the viewer and shows only one big shiny gold star sticker in the middle, with no writing, no letters and no marks. A yellow pencil lies on the desk. Big proud smile. Both hands are closed fists gripping the paper's edges. Plain cream paper background, nothing else.

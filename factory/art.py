@@ -16,6 +16,9 @@ Usage:
         its composition. Review the result again: it is a new painting.
     python3 -m factory.art generate BOOK NAME --prompt-file FILE [--ref IMG ...]
         [--model ID] [--resolution 1K|2K|4K] [--aspect 1:1] [--count N]
+    python3 -m factory.art clear BOOK TARGET IMAGE [IMAGE ...]
+        How much of the page's text area a draft or a render has painted, measured
+        the way the build measures a master. Spends nothing.
     python3 -m factory.art promote BOOK CANDIDATE MASTER
         Corrects the paper tone to the book's paper colour, resizes to the master
         size, and saves a JPEG inside the book folder.
@@ -264,6 +267,21 @@ def match_paper(im: Image.Image, target_hex: str) -> Image.Image:
     return Image.fromarray(np.clip(a * gain, 0, 255).round().astype(np.uint8))
 
 
+def cmd_clear(a) -> None:
+    """Share of the page's text area that is painted, for candidates that are not masters yet."""
+    from . import checks
+    from .book import load, page_for
+    book = load(a.book)
+    page = page_for(book, a.target)
+    bottom = checks.text_zone_bottom(book, page)
+    bad = False
+    for f in a.image:
+        busy = checks.busy_fraction(Path(f), book, bottom)
+        bad = bad or busy > 0.01
+        print(f"{'ok  ' if busy <= 0.01 else 'FAIL'} {busy:6.1%} of the text area is painted (limit 1%)  {f}")
+    sys.exit(1 if bad else 0)
+
+
 def cmd_promote(a) -> None:
     """Copy a reviewed candidate into the book as a master (JPEG, quality 95, full chroma)."""
     cfg = yaml.safe_load((book_dir(a.book) / "book.yaml").read_text())
@@ -361,6 +379,11 @@ def main() -> None:
     m.add_argument("--size", type=int, default=None, help="square size in px; default is art.master_px in book.yaml")
     m.add_argument("--keep-paper", action="store_true", help="do not correct the paper tone")
     m.set_defaults(fn=cmd_promote)
+    cl = sub.add_parser("clear")
+    cl.add_argument("book")
+    cl.add_argument("target")
+    cl.add_argument("image", nargs="+")
+    cl.set_defaults(fn=cmd_clear)
     pp = sub.add_parser("paper")
     pp.add_argument("book")
     pp.add_argument("master", help="a master inside the book folder whose top is empty paper")

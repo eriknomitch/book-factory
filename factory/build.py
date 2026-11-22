@@ -24,7 +24,7 @@ from PIL import Image
 from weasyprint import HTML
 
 from . import checks
-from .book import REPO, Book, Page, load
+from .book import REPO, Book, Page, load, owner_text
 
 TEMPLATES = Path(__file__).parent / "templates"
 PROFILES = yaml.safe_load((Path(__file__).parent / "profiles.yaml").read_text())
@@ -50,6 +50,7 @@ def common_vars(book: Book) -> dict:
     return {
         "font": cfg["font"], "colors": cfg["colors"], "layout": cfg["layout"],
         "title_html": "<br/>".join(title_lines), "subtitle_html": subtitle,
+        "author": html.escape(owner_text(cfg, "author")),
     }
 
 
