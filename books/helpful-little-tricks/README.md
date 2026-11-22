@@ -54,6 +54,7 @@ The owner chose lessons 1 to 4, 11, 13, 27, and 30. The rest were chosen under [
 | Path | Contents |
 |---|---|
 | [progress.md](progress.md) | Working log: done, next, decisions, spend, waiting on the owner |
+| [review.md](review.md) | A review of the whole book from the buyer's, the reader's, and the child's side, with a plan for an improved version. Waiting for the owner's approval. |
 | [book.yaml](book.yaml) | Title, the owner's text, trim, type, colors, layout, printers, art settings, cover, and page order |
 | [lessons/](lessons/) | One folder per lesson: its text, art prompts, and master artwork |
 | [matter/](matter/) | Front and back matter pages: the title page, "This book belongs to", a note for grown-ups, and the closing page |
