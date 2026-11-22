@@ -65,6 +65,11 @@ setup:
 lfs:
     git lfs pull || { git config --unset-all "lfs.$(git remote get-url origin).git/info/lfs.access"; git lfs pull; }
 
+# Update the branches with `git up`, then pull the artwork from Git LFS
+pull:
+    git up
+    just lfs
+
 # Report which tools a session needs are present
 doctor:
     #!/usr/bin/env bash
