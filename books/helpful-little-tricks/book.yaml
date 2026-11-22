@@ -5,6 +5,13 @@ subtitle: 30 Tricks That Stick for Life!        # a leading number is set in a r
 language: en
 identifier: urn:uuid:6f0f4a0e-6a1c-4d0b-9a55-0c1d4f3f2b11   # replaced by the ISBN when one exists
 
+# Text only the owner can supply. The build fails its "owner" checks while author or copyright is empty.
+owner:
+  author: ""        # as it should appear on the title page and the cover
+  copyright: ""     # the copyright line, printed on the copyright page
+  rights: ""        # any further legal text for the copyright page
+  dedication: ""    # optional
+
 # Trim size in inches (ADR 0008)
 trim: {width: 8.5, height: 8.5}
 
@@ -36,6 +43,19 @@ layout:
   title_pt: 88
   subtitle_top: 3.15
   subtitle_pt: 26
+  author_top: 3.85       # title page and cover, under the catchphrase; printed once owner.author is set
+  author_pt: 20
+  # Text pages (front and back matter)
+  body_margin: 1.1
+  body_top: 2.35
+  body_pt: 17
+  body_leading: 1.45
+  body_gap: 0.75         # space between paragraphs, in lines
+  small_bottom: 0.6      # small print sits this far above the bottom trim
+  small_pt: 10
+  write_in_top: 2.9
+  write_in_pt: 26
+  write_in_rule: 4.6     # length in inches of the line to write on
 
 art:
   budget_usd: 60          # the image tool refuses to spend past this; raising it is the owner's decision
@@ -48,8 +68,66 @@ art:
     - art/references/child-with-jar.jpg
     - art/references/jar-diagram.jpg
 
-# Page order: front matter, then one entry per lesson folder under lessons/.
+# The cover (ADR 0014). The front panel repeats the title page's type. Positions are in inches
+# from the top-left of the trimmed page on that panel. Panel sizes are in factory/profiles.yaml.
+cover:
+  spine_text: false       # 64 pages is below every printer's minimum for spine text
+  front:                  # sized and placed so the author line fits between the catchphrase and the child
+    art: lessons/righty-tighty/benefit.jpg
+    width: 5.7
+    x: 1.4
+    y: 2.57
+  back:
+    margin: 1.0
+    headline_top: 0.85
+    headline_pt: 36
+    headline: ["Tricky things", "made *easy*."]
+    body_top: 2.2
+    body_pt: 17
+    body:
+      - Which way does a lid turn? Which hand is my left? How many days are there in June?
+      - Here are thirty little sayings and tricks to read aloud and try out together, each with a picture of what it is good for.
+    text_bottom: 4.3      # the back text ends above this
+    pictures:             # small pictures from inside the book, in a row
+      - {art: lessons/loop-swoop-pull/trick.jpg, crop: [0.02, 0.33, 0.98, 0.95], width: 2.3, x: 0.6, y: 4.45}
+      - {art: lessons/angry-elephants/trick.jpg, crop: [0.02, 0.33, 0.98, 0.95], width: 2.3, x: 3.1, y: 4.45}
+      - {art: lessons/alligator-mouth/trick.jpg, crop: [0.02, 0.33, 0.98, 0.95], width: 2.3, x: 5.6, y: 4.45}
+
+# Page order: front matter, one entry per lesson folder under lessons/, back matter.
+# The front matter has an odd number of pages so that every lesson is one spread.
+# A lesson is added here when both of its masters exist.
 pages:
   - title-page
+  - copyright
+  - grown-ups
   - lesson: righty-tighty
   - lesson: left-hand-l
+  - lesson: loop-swoop-pull
+  - lesson: hold-your-cuffs
+  - lesson: tag-in-back
+  - lesson: bottom-button
+  - lesson: elbow-cough
+  - lesson: scrub-twenty
+  - lesson: two-by-two
+  - lesson: clock-hands
+  - lesson: knuckle-months
+  - lesson: alligator-mouth
+  - lesson: angry-elephants
+  - lesson: big-elephants
+  - lesson: friend-to-the-end
+  - lesson: dessert-seconds
+  - lesson: fork-left
+  - lesson: cut-and-choose
+  - lesson: smell-the-flower
+  - lesson: stop-look-listen
+  - lesson: hug-a-tree
+  - lesson: short-shadow
+  - lesson: thunder-indoors
+  - lesson: stop-drop-roll
+  - lesson: soggy-waffles
+  - lesson: port-left
+  - lesson: roy-g-biv
+  - lesson: camel-humps
+  - lesson: stalactites
+  - lesson: planets
+  - closing

@@ -1,0 +1,27 @@
+title: A friend to the end
+teaches: Spelling the word friend
+
+trick:
+  headline: |
+    A fri*end* is a friend
+    to the *end*.
+  caption: The word “friend” finishes with “end.”
+  alt: >-
+    Seen from behind, a child and a friend walk along a path with their arms
+    around each other's shoulders, toward a low hill and a setting sun.
+  art: trick.jpg
+  references: [lessons/elbow-cough/benefit.jpg]   # the friend, as first painted
+  prompt: |
+    Seen from behind: the child and a friend walk away from the viewer side by side along a sandy path, full body, each with one arm around the other's shoulders. No faces are visible. The friend is a girl of about five with warm brown skin, black curly hair in two round puffs, a sunny-yellow long-sleeve top and leaf-green trousers, painted in the same style as the child: the same girl as in the reference image of two children building a block tower. The path winds away from them toward a low round green hill, where a small orange sun is setting at the very end of the path. Soft green grass on both sides. The hill and the sun stay in the lower 58 percent of the image.
+
+benefit:
+  headline: |
+    I can write a card
+    for my *best friend!*
+  alt: >-
+    A child hands a handmade card with a big red heart on it to a smiling
+    friend.
+  art: benefit.jpg
+  references: [lessons/elbow-cough/benefit.jpg]   # the friend, as first painted
+  prompt: |
+    The child, on the left, hands a folded handmade card to a friend, on the right; both are seen from the knees up, turned toward each other and smiling. The friend is a girl of about five with warm brown skin, black curly hair in two round puffs, a sunny-yellow long-sleeve top and leaf-green trousers, painted in the same style as the child: the same girl as in the reference image of two children building a block tower. The front of the card faces the viewer and shows only one big warm-red watercolor heart, with no writing at all. The child holds the card out with one hand; the friend reaches for it with both hands. Each visible hand has exactly five fingers. Plain cream paper background, nothing else.

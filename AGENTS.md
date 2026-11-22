@@ -6,7 +6,7 @@ This file provides guidance to coding agents when working in this repository.
 
 A "book factory": shared tooling and documentation for producing books, plus one folder per book. Each book is built into a print-ready PDF per printer and a fixed-layout EPUB.
 
-`books/helpful-little-tricks/` is the only book. As of 2026-11-22 it is a pilot: a title page and two of its 30 lessons.
+`books/helpful-little-tricks/` is the only book. As of 2026-11-22 all 64 pages and the covers are built. It waits on the owner's text (author, copyright line) and the owner's steps.
 
 ## Start here
 
@@ -16,8 +16,9 @@ A "book factory": shared tooling and documentation for producing books, plus one
 ## Commands
 
 ```
-python3 -m factory.build <book>                           Build PDFs, EPUB, previews; run all checks
+python3 -m factory.build <book>                           Build PDFs, covers, EPUB, previews; run all checks
 python3 -m factory.art page <book> lessons/<slug>:trick   Draft an illustration at 1K
+python3 -m factory.art clear <book> <target> <image>      Measure a draft's or a render's text area
 python3 -m factory.art finalize <book> <target> <draft>   Re-render an approved draft at 4K
 python3 -m factory.art promote <book> <candidate> <path>  Make a reviewed 4K image a master
 python3 -m factory.art spend <book>                       Image spend so far
@@ -48,6 +49,7 @@ When something only the owner can supply is missing, carry on with everything el
 - Look at every image you generate before using it. A script cannot tell whether an arrow turns the right way or a hand has five fingers. Use the review checklist in the runbook.
 - Send the owner preview images as spreads are finished. Previews are written to `books/<book>/previews/` by every build.
 - Add to `progress.md`, commit, and push after each finished lesson. The container is temporary.
+- The owner's text goes in `owner` in the book's `book.yaml`. Leave it empty until the owner supplies it. The build fails two checks while it is empty, and that is the correct result.
 - Do not say a book is publishable while a check fails or a page has not been reviewed. The owner's steps (printer previewer, printed proof) still come after.
 
 ## Factory and book are separate
@@ -75,8 +77,10 @@ All cross-references are relative Markdown links, and files in `books/` and `doc
 ## Known inconsistencies
 
 - ADR 0001 (Accepted) says pending decisions are kept in `docs/open-decisions.md`. That file now lives at `books/<book>/open-decisions.md`.
-- ADRs 0002 and 0003 are factory decisions but were written for the first book: 0002 uses "lesson" as the unit of content, 0003 gives pixel sizes for an 8.5 x 8.5 in trim, and both link into `books/helpful-little-tricks/`. The build code has the same limit: `factory/book.py` knows lessons with a "trick" and a "benefit" page, and nothing else.
+- ADRs 0002 and 0003 are factory decisions but were written for the first book: 0002 uses "lesson" as the unit of content, 0003 gives pixel sizes for an 8.5 x 8.5 in trim, and both link into `books/helpful-little-tricks/`. The build code has the same limit for content: `factory/book.py` knows lessons with a "trick" and a "benefit" page. Front and back matter use a `title` or a `text` page.
 - ADR 0004 expects fonts embedded in full. WeasyPrint 70.0 subsets them even with `full_fonts=True`. They are embedded, which is what the printers require.
 - The research so far covers picture books only (fixed-layout EPUB, full-page artwork with bleed). Reflowable, text-heavy books have not been researched.
 - `.claude/settings.json` turns on the OpenRouter plugin, but a cloud session does not load plugins from that file. In cloud sessions the plugin comes from the environment's setup script. As of 2026-11-22 that has not been seen to work in a fresh session ([re-check note](docs/research/2026-11-22-cloud-session-recheck.md)).
-- `books/helpful-little-tricks/cover.md` proposes a square cover with cookies in the jar and no lettering in the art. The cover image the owner made is portrait, has toy bricks in the jar, and has the title painted in.
+- The cover image the owner made is portrait, has toy bricks in the jar, and has the title painted in. The cover that is built is square, has cookies in the jar, and sets the title as type ([ADR 0014](docs/adrs/0014-cover-for-helpful-little-tricks.md)). The owner's image is kept and not printed.
+- Lulu describes a casewrap cover in two ways that disagree on board size, wrap, and hinge. `factory/profiles.yaml` follows Lulu's generated template ([covers, costs, and store rules](docs/research/2026-11-22-covers-costs-and-store-rules.md)).
+- Three masters of Helpful Little Tricks were changed when they were promoted, with `--fade-top` or `--shrink`: both hug-a-tree pages and the title page. Their 4K sources are in `build/`, which is not tracked, so those three cannot be re-promoted in a fresh session without rendering them again.

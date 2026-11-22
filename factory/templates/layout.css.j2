@@ -11,7 +11,7 @@ html, body { margin: 0; padding: 0; }
 .verso .trim { left: {{ u(trim_left_verso) }}; }
 .art { position: absolute; left: {{ u(-art_bleed) }}; top: {{ u(-art_bleed) }}; width: {{ u(trim_w + 2 * art_bleed) }}; height: {{ u(trim_h + 2 * art_bleed) }}; z-index: 0; }
 
-.headline, .caption, .title, .subtitle {
+.headline, .caption, .title, .subtitle, .author, .body, .small, .write-in {
   position: absolute; z-index: 1; margin: 0; text-align: center; font-family: "{{ font.family }}"; color: {{ colors.blue }};
 }
 .accent { color: {{ colors.red }}; }
@@ -30,3 +30,17 @@ html, body { margin: 0; padding: 0; }
 .badge { display: inline-block; width: {{ pt(layout.subtitle_pt * 1.65) }}; height: {{ pt(layout.subtitle_pt * 1.65) }};
   line-height: {{ pt(layout.subtitle_pt * 1.65) }}; border-radius: 50%; background: {{ colors.yellow }};
   color: {{ colors.blue }}; margin-right: {{ pt(layout.subtitle_pt * 0.25) }}; }
+.author { left: {{ u(layout.side_margin) }}; right: {{ u(layout.side_margin) }}; top: {{ u(layout.author_top) }};
+  font-weight: 400; font-size: {{ pt(layout.author_pt) }}; }
+
+/* Text pages: front and back matter */
+.body { left: {{ u(layout.body_margin) }}; right: {{ u(layout.body_margin) }}; top: {{ u(layout.body_top) }};
+  font-weight: 400; font-size: {{ pt(layout.body_pt) }}; line-height: {{ layout.body_leading }}; }
+.body p { margin: 0 0 {{ pt(layout.body_pt * layout.body_gap) }} 0; }
+.small { left: {{ u(layout.body_margin) }}; right: {{ u(layout.body_margin) }}; bottom: {{ u(layout.small_bottom) }};
+  font-weight: 400; font-size: {{ pt(layout.small_pt) }}; line-height: 1.4; }
+.small p { margin: 0; }
+.write-in { left: {{ u(layout.body_margin) }}; right: {{ u(layout.body_margin) }}; top: {{ u(layout.write_in_top) }};
+  font-weight: 600; font-size: {{ pt(layout.write_in_pt) }}; }
+.write-in .rule { display: block; margin: {{ pt(layout.write_in_pt * 2.2) }} auto 0 auto; width: {{ u(layout.write_in_rule) }};
+  border-bottom: {{ pt(2) }} solid {{ colors.blue }}; }

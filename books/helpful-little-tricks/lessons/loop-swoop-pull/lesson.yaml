@@ -1,0 +1,28 @@
+title: Loop, swoop, and pull
+teaches: Tying shoelaces
+
+trick:
+  headline: |
+    Loop, swoop,
+    and *pull*.
+  caption: |
+    First cross the laces and pull. Then make one loop,
+    swoop the other lace around it, and pull it through.
+  clear_top: 45   # more empty paper than usual, for the two-line caption
+  alt: >-
+    Three red sneakers in a row. On the first, the laces are crossed in a knot
+    and one lace is held in a loop. On the second, the other lace wraps around
+    the loop. On the third, the laces are tied in a neat bow.
+  art: trick.jpg
+  prompt: |
+    A three-step diagram with no people and no hands. Three identical warm-red canvas sneakers with white rubber toe caps and white laces stand in a row from left to right, each seen from above and slightly in front, toes pointing down toward the viewer. On the FIRST sneaker (left), the two laces are already crossed over each other in a simple flat starting knot, and above that knot one white lace is folded into a single tall loop that stands up, and the other lace lies loose off to the side. On the SECOND sneaker (middle), the loose lace wraps once around the bottom of the standing loop. On the THIRD sneaker (right), the laces are tied in a neat finished bow with two even loops and two short ends. Between the sneakers, two small bold blue arrows point to the RIGHT, one from the first sneaker to the second and one from the second to the third. The three sneakers are the same size and evenly spaced. Everything stays in the lower 58 percent of the image.
+
+benefit:
+  headline: |
+    I can tie my
+    own *shoes!*
+  alt: >-
+    A child jumps for joy. Both red sneakers are tied with neat bows.
+  art: benefit.jpg
+  prompt: |
+    The child jumps for joy, full body, facing the viewer, quite small on the page (about half the image height): knees bent, both feet off the ground, both arms raised with closed fists, a huge open-mouthed smile. Both warm-red sneakers have their white laces tied in neat bows, drawn clearly. A soft watercolor shadow on the ground below the feet and three short sunny-yellow motion lines under each shoe. Both hands are closed fists. The raised fists stay below the empty headline area. Plain cream paper background, nothing else.

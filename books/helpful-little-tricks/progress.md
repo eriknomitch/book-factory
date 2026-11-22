@@ -8,30 +8,41 @@ Last updated: 2026-11-22.
 
 | | |
 |---|---|
-| Stage | Pilot built: title page and 2 of 30 lessons |
-| Pages | 5 finished, plus 1 blank page of padding. A first edition needs about 66. |
-| Build | Runs. 52 checks pass. 2 fail, both for page count below the printer minimum of 24, which is expected until more lessons exist. |
-| Image spend | US$1.64 of a US$60 budget, 22 requests |
+| Stage | Complete in draft: all 30 lessons, front matter, closing page, and covers are built. The owner's text and the owner's steps remain. |
+| Pages | 64: title page, "This book belongs to", a note for grown-ups, 60 lesson pages, closing page |
+| Build | Runs. 601 checks pass. 2 fail, both because the author name and the copyright line are empty in [book.yaml](book.yaml). |
+| Files built | Interior PDF and cover PDF for Lulu hardcover and for KDP paperback, a fixed-layout EPUB, and a square ebook cover image |
+| Image spend | US$11.93 of a US$60 budget, 142 requests. The OpenRouter account had US$2.84 of credit left. |
 | Previews | [previews/](previews/contact-sheet.jpg) |
 
 ![All spreads](previews/contact-sheet.jpg)
 
+![Cover for the Lulu hardcover](previews/cover-lulu-hardcover.jpg)
+
+The book is not publishable yet. Two checks fail, and no printer, store, or reader has seen it.
+
 ## Next
 
-1. Choose the other 28 lessons. Six more are named in the [README](README.md). Check each trick is true before drawing it.
-2. Produce the lessons one at a time, following [Producing a book](../../docs/producing-a-book.md).
-3. Front matter: copyright page and a note to grown-ups. Back matter: a closing page.
-4. Print cover (front, spine, back) at the square trim.
-5. Decide the printer ([open decision 2](open-decisions.md#2-printer-and-binding)) once the page count is known.
+1. The owner fills in `owner` in [book.yaml](book.yaml): author, copyright line, any further legal text, and a dedication if wanted. Then run the build. It should report no failed check.
+2. The owner looks through the previews and says what to change. Every page was reviewed by the agent that made it, and by nobody else.
+3. Upload the interior and cover PDFs to each printer's previewer and read what it reports. Order a printed proof.
+4. Open the EPUB in Kindle Previewer and Apple Books.
+5. Re-check the printer and store figures against the pages linked from the [research notes](../../docs/research/README.md) before submitting.
 
 ## Waiting on the owner
 
 | Item | Why it is needed |
 |---|---|
-| Author name, copyright line, dedication | Title page, copyright page, cover |
-| Image credit for the full book | The OpenRouter account had US$15 of credit on 2026-11-22 and about US$13 is left. The rest of the book is estimated at US$20 to 25. |
-| A look at the pilot | The child, the type, and the layout are now set. Changing them later means redoing pages. |
-| ISBN and price | Publication |
+| Author name | Title page and front cover. Room is kept for one line under the catchphrase. |
+| Copyright line and any legal text | Page 2. A line about the AI-made illustrations belongs here ([ADR 0015](../../docs/adrs/0015-declare-ai-generated-artwork.md)). Its wording is the owner's. |
+| Dedication | Optional. Printed on page 2 if given. |
+| A look at every spread | The lessons, their wording, and the pictures were chosen and reviewed by an agent |
+| The back cover text | Written by an agent for buyers. The owner may want other words. |
+| ISBNs and prices | One ISBN for each printed format sold beyond the printer's own shop, and one for the EPUB if a store needs it. Costs are in [covers, costs, and store rules](../../docs/research/2026-11-22-covers-costs-and-store-rules.md). |
+| Cover finish, glossy or matte | Chosen when uploading |
+| Whether "30 Tricks That Stick for Life!" is already in use | Not checked |
+| The declarations of AI-generated artwork | Made by the owner when uploading. [ADR 0015](../../docs/adrs/0015-declare-ai-generated-artwork.md) says what to answer. |
+| Uploading, the printed proof, and the decision that the book is finished | Only the owner can do these |
 
 ## Decisions made by the agent
 
@@ -42,18 +53,89 @@ Made under [ADR 0006](../../docs/adrs/0006-agents-decide-under-delegation.md). T
 | 2026-11-22 | All artwork is regenerated with an image model, text-free, with the originals as style references | [ADR 0007](../../docs/adrs/0007-generated-artwork-through-an-image-api.md) |
 | 2026-11-22 | Trim is 8.5 x 8.5 in | [ADR 0008](../../docs/adrs/0008-square-8-5-inch-trim-for-helpful-little-tricks.md) |
 | 2026-11-22 | Type is Fredoka, blue with red accents | [ADR 0009](../../docs/adrs/0009-fredoka-typeface-for-helpful-little-tricks.md) |
+| 2026-11-22 | The 22 lessons added to the owner's eight, their order, and 64 pages | [ADR 0011](../../docs/adrs/0011-thirty-lessons-and-64-pages-for-helpful-little-tricks.md) |
+| 2026-11-22 | Lulu hardcover and KDP paperback. No IngramSpark for the first edition. | [ADR 0012](../../docs/adrs/0012-lulu-hardcover-and-kdp-paperback-for-helpful-little-tricks.md) |
+| 2026-11-22 | One EPUB for Apple Books, Kindle, Google Play Books, and Kobo | [ADR 0013](../../docs/adrs/0013-one-fixed-layout-epub-for-four-stores.md) |
+| 2026-11-22 | The cover: the title page's type over the child with the jar, a back with three pictures from inside, an empty spine | [ADR 0014](../../docs/adrs/0014-cover-for-helpful-little-tricks.md) |
+| 2026-11-22 | The artwork is declared as AI-generated wherever a store asks | [ADR 0015](../../docs/adrs/0015-declare-ai-generated-artwork.md) |
 
 Smaller choices, not worth an ADR each:
 
 | Choice | Reason |
 |---|---|
 | The child wears the blue and cream striped shirt on every page | It is on the cover and on the jar pages. The red sweater on the original left-hand pages is dropped so the child is recognizable. |
-| Both left-hand pages show the child from behind | A child facing the reader shows their left hand on the reader's right. From behind, the picture matches what the child sees when holding up their own hands. |
-| Trick pages carry a one-line caption under the headline | The headline is the saying. The caption tells the adult reading aloud how to do it. |
+| Pages that depend on left and right show the child from behind | A child facing the reader shows their left hand on the reader's right. This applies to the left hand, the table setting, and the boat. |
+| Trick pages carry a caption under the headline | The headline is the saying. The caption tells the adult reading aloud how to do it. |
 | The trick page is the left page and the benefit page the right | A lesson reads as one spread |
 | "I can open jars and close them tight!" has "tight!" in red. "My left makes an L." became "My left hand makes an L." | The accent word carries the point of each page. "Hand" was added because the sentence is read aloud to a child. |
+| Hands are drawn as fists, in mittens, behind the back, or holding something where the page allows | A hand with the wrong number of fingers is the most common fault in generated art |
+| A friend, a parent, and a firefighter appear | Sharing, crossing a road, being found, and fire safety each need a second person |
+| "Stop, look, listen" became "Stop. Look. Listen. Think." | The UK and Australian road safety wording has four words |
+| The shoelace caption begins with the starting knot | "Loop, swoop, and pull" covers the bow only |
+| The tag caption reads "If there is a tag" | Not every garment has one |
+| Page 2 has a "This book belongs to" line | The page is otherwise nearly empty until the owner's lines exist |
+| The closing page uses the title page's picture again | The child who waved hello waves goodbye. It also saved an image request. |
+| The title page child was made 15% smaller | The author line did not fit above the child's hair |
+| The cover uses the jar picture from the first lesson, not a new painting | It is the hero cover.md proposed, and it was already reviewed |
 
 ## Log
+
+### 2026-11-22: lessons 3 to 30, front and back matter, covers
+
+Done:
+
+- Chose the other 22 lessons and checked all of them against sources before drawing ([fact check](research/2026-11-22-lesson-tricks.md)).
+- Wrote the text and art prompts for 28 lessons, and produced their 56 masters at 2700 x 2700 px.
+- Added a "This book belongs to" page, a note for grown-ups, and a closing page.
+- Built print covers for both printers and a square ebook cover.
+- Extended the build: text pages, two-line captions, a headline size for one long saying, covers, a cover image and Kindle entries in the EPUB, and checks for the owner's text, the lesson count, and the covers.
+- Extended the art tool: `clear` measures a draft's text area before the 4K render, and `promote` can fade the top of a picture into paper or make a picture smaller.
+- Researched cover sizes, printing cost, the stores' rules on AI-generated content, and ISBNs ([covers, costs, and store rules](../../docs/research/2026-11-22-covers-costs-and-store-rules.md)), and recorded ADRs 0011 to 0015.
+
+Caught in review and fixed:
+
+| Fault | Fix |
+|---|---|
+| Hold your cuffs, trick: the child filled the page and the hair reached the headline. A second draft put a blue rag in the fist. | Third draft asks for a small full figure with the sleeve end pinched in the fist |
+| Scrub for twenty seconds, trick: hair in the headline area | Redrafted with a smaller child |
+| Knuckles, trick: yellow dots sat on the back of the hand, below the knuckles | Redrafted with the knuckle bumps painted yellow and the dips blue |
+| Short shadow, trick: the shadow stood up beside the child like a second figure | Redrafted with the shadow lying flat on the ground |
+| Hug a tree, both pages: the 4K render grew the trunk up into the headline, though the drafts had stopped it short | The trunk is faded into the paper when the master is promoted |
+| The author line would have sat on the child's hair on the title page and the cover | Found by building once with a made-up name. The title page child and the cover picture were made smaller, and the build now keeps that room clear. |
+| Twelve requests sent at once were refused when the credit ran low | Sent three at a time. A refused request costs nothing. |
+
+Known and left as it is:
+
+| Page | What |
+|---|---|
+| Start with the bottom button | The cardigan has five buttons on the left page and four on the right |
+| Short hand, hour, trick | The clock's rim comes within 0.2 in of the bottom trim |
+| Port means left, trick | The boat is meant to be seen from behind. Nothing in the picture proves it, apart from the facing page. |
+| Stalactites, trick | More than five spikes hang from the ceiling. The prompt asked for five. |
+| Smell the flower | The cupcake on the right page is a muffin with a candle |
+| Stalactites and the planets, benefit | The picture starts close under the headline |
+
+Image requests for the 56 new pages:
+
+| | Requests | Cost |
+|---|---|---|
+| 1K drafts | 63 | US$3.19 |
+| 4K renders | 57 | US$7.11 |
+| Total for this entry | 120 | US$10.30 |
+
+- 50 of the 56 pages were approved on their first draft.
+- A finished page cost US$0.18 on average.
+- The ledger total is US$11.93. OpenRouter reported US$12.16 used of US$15.00 bought. The difference of US$0.23 was there before this entry.
+
+Not done, and not checked:
+
+- No printer's previewer and no store has seen these files.
+- The EPUB was checked by EPUBCheck and in headless Chromium only, not in Apple Books or Kindle Previewer.
+- Nothing has been printed. Color and sharpness on paper are unknown.
+- No child or parent has read the pages.
+- Nobody but the agent has reviewed the artwork.
+- A cover for Lulu's Global Distribution, which needs Lulu's own template and a barcode.
+- CMYK output for IngramSpark.
 
 ### 2026-11-22: tooling after the pilot
 

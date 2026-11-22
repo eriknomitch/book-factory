@@ -34,7 +34,8 @@ What was tested, and how, is in the [build environment note](research/2026-11-22
 
 ```
 books/<book>/
-  book.yaml              Title, trim, type, colors, layout, printers, art settings, page order
+  book.yaml              Title, the owner's text, trim, type, colors, layout, printers, art settings,
+                         cover, page order
   progress.md            Log of the work: done, next, decisions, spend, waiting on the owner
   open-decisions.md      Decisions still pending
   lessons/<slug>/
@@ -42,8 +43,8 @@ books/<book>/
     trick.jpg            Master artwork (Git LFS)
     benefit.jpg
   matter/
-    <page>.yaml          One front or back matter page: template, text, art prompt
-    <page>.jpg           Its master artwork, if it has any
+    <page>.yaml          One front or back matter page: template (title or text), text, art prompt
+    <page>.jpg           Its master artwork, if it has any. A page may name another page's image.
   art/
     style.txt            The painting style and the recurring character, in words
     layout.txt           The composition rule that keeps the headline area empty
@@ -51,7 +52,8 @@ books/<book>/
     paper.jpg            Blank paper, the background of text-only pages
     spend.csv            Every image request and its cost
   fonts/                 Font files and their license
-  previews/              Small images of every spread, rebuilt by each build
+  research/              Dated research notes that concern this book only
+  previews/              Small images of every spread and of the covers, rebuilt by each build
 ```
 
 Build outputs and art candidates go to `build/<book>/`, which is not tracked.
@@ -62,11 +64,11 @@ Work one lesson at a time, and finish it before starting the next.
 
 ### 1. Write the lesson
 
-Create `lessons/<slug>/lesson.yaml` and add the lesson to `pages` in `book.yaml`.
+Create `lessons/<slug>/lesson.yaml`. Add the lesson to `pages` in `book.yaml` once both of its masters exist: the build stops if a page's master is missing.
 
-- Check the trick itself is true before drawing it. A mnemonic that is wrong, or that only works in one country, does not belong in the book.
-- Headline: at most two lines. `*word*` sets a word in the accent color.
-- Caption: one short line, on the trick page only. It says how to do the trick.
+- Check the trick itself is true before drawing it. A mnemonic that is wrong, or that only works in one country, does not belong in the book. Record what was found, with sources, in a dated note in the book's `research/` folder.
+- Headline: at most two lines. `*word*` sets a word in the accent color, and `*N*ever` sets one letter. If a saying is too long for the book's headline size, give that page a smaller `headline_pt`.
+- Caption: one short line, on the trick page only. It says how to do the trick. A second line is allowed. Give the page a larger `clear_top` when it has one.
 - Alt text: what the picture shows, for a reader who cannot see it.
 - Prompt: describe the scene only. The style and the composition rule are added by the tool. Spell out anything that carries the lesson: which way an arrow turns, which hand, how many of something.
 
@@ -77,7 +79,15 @@ python3 -m factory.art page <book> lessons/<slug>:trick --count 2
 python3 -m factory.art page <book> lessons/<slug>:benefit --count 2
 ```
 
-Look at every draft with the review checklist below. If a draft fails, change the prompt and draft again. Do not render a failed draft at 4K hoping it improves.
+Measure the text area of every draft, then look at it with the review checklist below:
+
+```
+python3 -m factory.art clear <book> lessons/<slug>:trick build/<book>/art/lessons/<slug>/trick/<draft>.png
+```
+
+If a draft fails, change the prompt and draft again. Do not render a failed draft at 4K hoping it improves.
+
+One draft per page is usually enough: in the first book, 50 of 56 pages passed on the first. Draft several pages at once, and look at them side by side.
 
 The tool asks OpenRouter what the model accepts and sends only that. A resolution, aspect ratio, or number of references the model would refuse stops the run before anything is spent. To see what a model accepts and costs:
 
@@ -91,7 +101,9 @@ python3 -m factory.art model <model>
 python3 -m factory.art finalize <book> lessons/<slug>:trick build/<book>/art/lessons/<slug>/trick/<draft>.png
 ```
 
-The 4K image is a new painting that follows the draft. Review it again, at full size around hands and faces.
+The 4K image is a new painting that follows the draft. Measure its text area with `clear` and review it again, at full size around hands and faces, and wherever the lesson counts or orders things.
+
+The render sometimes finishes what the draft left open. A tree trunk that faded out below the headline can come back as a whole trunk. See `--fade-top` under step 4.
 
 ### 4. Promote it to a master
 
@@ -101,13 +113,22 @@ python3 -m factory.art promote <book> build/<book>/art/lessons/<slug>/trick/fina
 
 This corrects the paper tone to the book's paper color, resizes to the master size, and saves the JPEG.
 
+Two options change the picture, and both leave it a 300 ppi master:
+
+| Option | What it does | When |
+|---|---|---|
+| `--fade-top 30` | Fades the picture into blank paper above 30% of its height | A render grew a trunk or a wall into the headline area |
+| `--shrink 85` | Makes the whole picture 85% of its size, standing on the bottom edge | The type needs more room than the picture left |
+
+Look at the result. A fade through a face or a hand is not a fix.
+
 ### 5. Build and check
 
 ```
 python3 -m factory.build <book>
 ```
 
-This writes one interior PDF per printer, the EPUB, the previews, and `build/<book>/checks.txt`. The exit code is 1 if a check fails. Fix every failure before moving on, except the page count minimum while the book is still short.
+This writes one interior PDF and one cover PDF per printer, the EPUB, the ebook cover image, the previews, and `build/<book>/checks.txt`. The exit code is 1 if a check fails. Fix every failure before moving on, with these exceptions while the book is unfinished: the page count minimum, the lesson count, and the two checks for the owner's text.
 
 ### 6. Look at the previews
 
@@ -116,6 +137,32 @@ Open `books/<book>/previews/`. The checks do not see what a reader sees: type si
 ### 7. Log, commit, push
 
 Add an entry to `progress.md`, commit the lesson with its masters and previews, and push. The container is temporary, and a pushed commit is the only thing that survives it. Send the owner the new spread.
+
+## Front matter, back matter, and the owner's text
+
+A page under `matter/` uses one of two templates.
+
+| Template | What it holds |
+|---|---|
+| `title` | The book's title, subtitle, and author, over a picture |
+| `text` | Any of: a headline, body paragraphs, a line to write on (`write_in`), small print at the foot, and a picture |
+
+The author name, the copyright line, further legal text, and a dedication are the owner's. They go in `owner` in `book.yaml` and nowhere else. A text page prints them when it lists them under `owner_small`. Do not write them yourself, and do not put placeholder words in `book.yaml`.
+
+The room for the author line is kept clear whether or not a name is set. To see where the owner's lines will land, build once with made-up text outside the repository and look. That is how the first book's title page was found to have no room for an author.
+
+Lessons must start on a left-hand page, so the front matter has an odd number of pages. The build checks this.
+
+## Covers
+
+The build makes a cover when `book.yaml` has a `cover` section.
+
+- Each printer's cover is one PDF: back panel, spine, front panel. Its size is computed from the trim, the page count, and `covers` in `factory/profiles.yaml`.
+- The front panel repeats the title page's type. `cover.front` places one picture under it.
+- `cover.back` holds a headline, body paragraphs, and small pictures cropped from masters.
+- The ebook cover is the front panel alone.
+
+Cover figures come from the [covers, costs, and store rules](research/2026-11-22-covers-costs-and-store-rules.md) note. Lulu's two descriptions of a casewrap cover disagree in detail. The profile follows Lulu's generated template.
 
 ## Review checklist for artwork
 
@@ -141,7 +188,11 @@ Mirror-image mistakes are the most common fault. A child facing the reader shows
 |---|---|
 | Master artwork | Exists, is square, and is at least the book's master size |
 | Headline area of each master | No more than 1% of it is painted |
-| Headline and caption | Fit their lines at the set type size |
+| Headline and caption | Fit their lines at the set type size. At most two lines each. |
+| Owner's text | Author name and copyright line are set in `book.yaml` |
+| Lessons | The first lesson page is a left-hand page. The number of lessons matches a number in the subtitle. |
+| Text pages | The body ends above the small print |
+| Title page and front cover | The picture leaves the title, subtitle, and author line clear |
 | Alt text | Present for every image |
 | Text contrast on the paper color | 4.5:1 for the main color, 3:1 for the accent |
 | PDF page size | Matches the printer profile |
@@ -150,6 +201,8 @@ Mirror-image mistakes are the most common fault. A child facing the reader shows
 | PDF images | At least 300 ppi |
 | Type | Inside the safety margin, and at least 7 pt |
 | EPUB | EPUBCheck reports no errors. Images are under 3.2 million pixels. |
+| Cover PDF | Page size matches the computed size. One page. Fonts embedded. Images at 300 ppi. Type inside the safety margin. Nothing in the barcode area. No spine text on a thin spine. |
+| Ebook cover | At least 1600 px on the shorter side |
 
 Printer profiles are in `factory/profiles.yaml`. Their figures come from the [print requirements](research/2026-11-21-print-requirements.md) and must be re-checked before files are submitted.
 
@@ -157,7 +210,9 @@ Printer profiles are in `factory/profiles.yaml`. Their figures come from the [pr
 
 Each image request is logged in `art/spend.csv`. `python3 -m factory.art spend <book>` prints the total. The tool stops at `art.budget_usd` in `book.yaml`. Raising the budget is the owner's decision.
 
-A finished page cost about US$0.30 in the pilot. OpenRouter refuses parallel requests when the account's credit is low. The tool waits and retries.
+A finished page cost about US$0.30 in the pilot and US$0.18 over the rest of the first book: about US$0.05 for a 1K draft and US$0.13 for a 4K render.
+
+OpenRouter holds back credit for every request in flight. With a few dollars left, twelve requests at once were refused, and some gave up after eight tries. A refused request costs nothing. Send three at a time when the credit is low.
 
 The budget is the book's limit. The credit on the OpenRouter account is a separate limit, and it can run out first. In a cloud session this prints the credit bought and used:
 
@@ -181,11 +236,12 @@ The plugin's scripts are TypeScript and call the API with Node's own `fetch`. In
 
 ## What only the owner can do
 
-- Give the author name, the copyright line, and any dedication.
+- Give the author name, the copyright line, any further legal text, and any dedication.
+- Look through every spread. An agent's review is the only one the pages have had.
 - Buy or assign an ISBN, and set the price.
 - Upload files to a printer or store, and read what its previewer reports.
 - Order a printed proof and judge the color and sharpness on paper.
 - Declare AI-generated content where a store asks.
 - Decide that the book is finished.
 
-A book is ready for these steps when the build passes every check, every page has passed the review checklist, and `progress.md` lists nothing as unfinished.
+A book is ready for the steps after the first two when the build passes every check, every page has passed the review checklist, and `progress.md` lists nothing as unfinished.

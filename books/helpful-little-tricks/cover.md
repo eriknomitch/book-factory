@@ -1,19 +1,25 @@
-# Front cover
+# Cover
 
 Last updated: 2026-11-22.
 
-This file covers the front cover only. The back cover, spine, finish, ISBN, and barcode are still pending under [open decision 7](open-decisions.md#7-cover-and-isbn).
+This file describes the cover as built and keeps the proposal that came before it.
 
-## Status
+## As built
 
-| Item | Status |
+The cover design was decided in [ADR 0014](../../docs/adrs/0014-cover-for-helpful-little-tricks.md) and is made by the build from `cover` in [book.yaml](book.yaml).
+
+![Cover for the Lulu hardcover](previews/cover-lulu-hardcover.jpg)
+
+| Part | What is on it |
 |---|---|
-| Catchphrase | Decided 2026-11-21 |
-| Lesson count of 30 | Decided 2026-11-21. Recorded under [open decision 4](open-decisions.md#4-page-count-and-contents) |
-| Descriptor line | Proposed |
-| Layout | Proposed |
-| Image generator prompt | Proposed. No image has been generated from it |
-| Front cover image | The owner made one separately. See "The existing cover image" below |
+| Front | The title, the catchphrase with "30" in a yellow badge, and room for the author, set as on the title page. Below them, the child holding up the jar lid, from the first lesson. |
+| Spine | Empty. 64 pages is below both printers' minimum for spine text. |
+| Back | "Tricky things made easy.", two short paragraphs for the adult buying the book, and three small pictures from inside: the shoelaces, the elephants, and the alligator. The barcode area is left clear. |
+| Ebook cover | The front panel alone, square, 2560 px |
+
+Still the owner's: the author name, the ISBN and barcode, the price, and the finish ([open decision 7](open-decisions.md#7-isbns-prices-and-cover-finish)).
+
+The rest of this file is the earlier proposal. It was not followed in two ways: no new cover painting was generated, and no lesson objects surround the child.
 
 ## Catchphrase
 
@@ -25,22 +31,24 @@ Whether the phrase is already used by another book or product was not checked.
 
 Proposed descriptor line for the adult buying the book: "Rhymes and sayings for remembering tricky things."
 
-## Assumptions
+## Earlier proposal
+
+### Assumptions
 
 - Trim is 8.5 x 8.5 in square, the one square size offered by all three printers ([ADR 0008](../../docs/adrs/0008-square-8-5-inch-trim-for-helpful-little-tricks.md)).
 - The art contains no lettering and the title is set as type on top of it. This follows [ADR 0003](../../docs/adrs/0003-text-free-master-artwork-with-live-text.md).
 - The cover uses the child from the four existing images in [images/](images/): tousled brown hair, rosy cheeks, blue and cream striped shirt.
 
-## The existing cover image
+### The existing cover image
 
 Checked 2026-11-22. The owner's cover is in [images/cover/](images/cover/): `cover.jpg`, a mockup, and the Photoshop source `cover.psd` (Git LFS).
 
 - `cover.jpg` is 2048 x 2560 px, portrait, ratio 4:5. That is not the square trim, and not the 1:1.6 ratio KDP calls ideal for an ebook cover ([ebook requirements](../../docs/research/2026-11-21-ebook-requirements.md)).
 - The title, the catchphrase, an "Ages 3+" badge, and four lesson labels are painted into the image. The PSD has no separate text layers for them: it holds a 2141 px square generated image extended downward with Generative Fill.
 - The jar holds toy building bricks, where the interior and the prompt below have cookies.
-- It differs from the layout proposed below in each of these ways. Which one the print cover follows is part of [open decision 7](open-decisions.md#7-cover-and-isbn).
+- It differs from the layout proposed below in each of these ways. The print cover follows neither in full: see "As built".
 
-## Layout
+### Proposed layout
 
 ```
 ┌──────────────────────────────────────────┐  8.75 x 8.75 in with bleed
@@ -68,12 +76,12 @@ Checked 2026-11-22. The owner's cover is in [images/cover/](images/cover/): `cov
 - Lesson objects: rainbow, planets, a tied shoe, a winter jacket, and a calendar page surround the child.
 - Safety margin: type and faces stay 0.5 in inside the trim. Bleed and safety figures are in the [print requirements](../../docs/research/2026-11-21-print-requirements.md).
 
-### Why the hero is the jar lid
+#### Why the hero is the jar lid
 
 - A child facing the reader shows their palm, so the "L" made by their left hand reads backwards to the reader. The interior art draws the hands from the child's own viewpoint, which a cover portrait cannot do.
 - The prompt asks for no arrows and no twisting motion, because a lid drawn turning the wrong way would contradict the first lesson.
 
-## Image generator prompt
+### Image generator prompt, not used
 
 ```
 Square 1:1 children's picture book cover illustration, soft watercolor with
@@ -102,10 +110,10 @@ central 85 percent of the image.
 No text, no letters, no numbers, no arrows, no logos, no signature.
 ```
 
-## Checks on the generated image
+### Checks proposed for a generated cover image
 
 - Hands: five fingers on each hand.
 - Rainbow: red is outermost and the colors run in ROY G. BIV order, because the book teaches that order.
 - Calendar: the page is blank, with no garbled numerals.
-- Resolution: [ADR 0003](../../docs/adrs/0003-text-free-master-artwork-with-live-text.md) gives the master size for this trim. Which generator will be used, and its output size, are not known.
+- Resolution: [ADR 0003](../../docs/adrs/0003-text-free-master-artwork-with-live-text.md) gives the master size for this trim.
 - Ebook: the Kindle cover is portrait, not square, so it needs a separate crop or composition. Sizes are in the [ebook requirements](../../docs/research/2026-11-21-ebook-requirements.md).

@@ -1,18 +1,14 @@
 # Open decisions
 
-Decisions that are still pending, in the order they block each other. When one is made, record it as an ADR in [adrs/](../../docs/adrs/README.md) and remove it from this file.
+Decisions that are still pending. When one is made, record it as an ADR in [adrs/](../../docs/adrs/README.md) and remove it from this file.
 
 Last updated: 2026-11-22.
 
-An agent may make any of these under [ADR 0006](../../docs/adrs/0006-agents-decide-under-delegation.md), except decision 9, which needs the owner.
+Both entries need the owner. Nothing here is left for an agent to decide under [ADR 0006](../../docs/adrs/0006-agents-decide-under-delegation.md).
 
 | # | Decision | Blocks |
 |---|---|---|
-| 2 | Printer and binding | Page count, cover |
-| 4 | Page count and contents | Cover spine, printing cost |
-| 5 | Ebook stores | Store-specific markup |
-| 7 | Cover and ISBN | Publication |
-| 8 | Rules for AI-generated content | Publication |
+| 7 | ISBNs, prices, and cover finish | Publication |
 | 9 | Author and legal text | Publication |
 
 Numbers are kept from the first version of this list, so links to a numbered decision keep working. Decided since then:
@@ -20,62 +16,36 @@ Numbers are kept from the first version of this list, so links to a numbered dec
 | # | Decision | Record |
 |---|---|---|
 | 1 | Artwork source | [ADR 0007](../../docs/adrs/0007-generated-artwork-through-an-image-api.md): all artwork is regenerated |
+| 2 | Printer and binding | [ADR 0012](../../docs/adrs/0012-lulu-hardcover-and-kdp-paperback-for-helpful-little-tricks.md): Lulu hardcover and KDP paperback |
 | 3 | Trim size | [ADR 0008](../../docs/adrs/0008-square-8-5-inch-trim-for-helpful-little-tricks.md): 8.5 x 8.5 in |
+| 4 | Page count and contents | [ADR 0011](../../docs/adrs/0011-thirty-lessons-and-64-pages-for-helpful-little-tricks.md): 30 lessons, 64 pages |
+| 5 | Ebook stores | [ADR 0013](../../docs/adrs/0013-one-fixed-layout-epub-for-four-stores.md): one EPUB for four stores |
 | 6 | Typeface | [ADR 0009](../../docs/adrs/0009-fredoka-typeface-for-helpful-little-tricks.md): Fredoka |
+| 7 | Cover, in part | [ADR 0014](../../docs/adrs/0014-cover-for-helpful-little-tricks.md): the cover design. ISBNs, prices, and finish remain below. |
+| 8 | Rules for AI-generated content | [ADR 0015](../../docs/adrs/0015-declare-ai-generated-artwork.md): declare it wherever a store asks |
 
 ADRs 0002 to 0005 were accepted on 2026-11-22.
 
-## 2. Printer and binding
+## 7. ISBNs, prices, and cover finish
 
-| Option | For | Against |
-|---|---|---|
-| KDP paperback | Sold directly on Amazon. 24 page minimum. Accepts a plain PDF. | No square hardcover. Hardcover needs 75 pages. |
-| Lulu | Hardcover from 24 pages. Square and landscape sizes. sRGB preferred. | Paperback needs 32 pages. |
-| IngramSpark | Bookstore and library distribution. 18 page minimum. Square case laminate hardcover. | Requires CMYK PDF/X files and a 240% ink limit, which adds a conversion step. |
+The cover design is decided and built. These parts are the owner's.
 
-More than one printer can be used. Each needs its own interior PDF and cover. Printing cost and royalties have not been researched. Details: [print requirements](../../docs/research/2026-11-21-print-requirements.md).
+- ISBN: each printed format needs its own if it is sold beyond the printer's own shop. One EPUB sold unchanged in several stores uses one. Kindle needs none.
+- Free ISBNs: KDP's can be used only on KDP. Lulu's names Lulu as the imprint.
+- Bowker's prices could not be read from its own site.
+- Barcode: the covers leave the barcode area clear. KDP adds its own. Lulu needs one only for Global Distribution, which also needs a second cover file on Lulu's template.
+- Price: printing one copy costs about US$24.73 at Lulu and US$6.12 at KDP. The lowest list prices follow from that.
+- Finish: glossy or matte, chosen when uploading.
+- Lulu Global Distribution: whether to use it at all. It roughly doubles the lowest list price of the hardcover.
 
-Until this is decided, the build makes an interior PDF for two profiles: Lulu hardcover and KDP paperback. They are listed under `printers` in [book.yaml](book.yaml).
-
-## 4. Page count and contents
-
-- Decided 2026-11-21: the first edition has 30 lessons. The number is part of the cover catchphrase ([cover.md](cover.md)). At two pages each that is 60 pages.
-- Eight of the 30 lessons are listed in [README.md](README.md).
-- Minimums: IngramSpark 18, KDP paperback 24, Lulu hardcover 24, Lulu paperback 32. KDP hardcover needs 75.
-- Built so far: a title page and two lessons ([progress](progress.md)).
-- To decide: the other 22 lessons, the rest of the front matter (copyright page, a note to parents), and back matter.
-- Page counts are rounded up to an even number by KDP and IngramSpark.
-
-## 5. Ebook stores
-
-Apple Books, Kindle, Google Play Books, an aggregator, or none for the first edition.
-
-- The build already sizes ebook images under the strictest limit of all four stores researched, so this choice no longer affects image size.
-- Kindle and Apple each need a few store-specific additions.
-- Details: [ebook requirements](../../docs/research/2026-11-21-ebook-requirements.md).
-
-## 7. Cover and ISBN
-
-- Decided 2026-11-21: the front cover catchphrase is "30 Tricks That Stick for Life!". A front cover layout and an image generator prompt are proposed in [cover.md](cover.md).
-- The owner has made a front cover image, in [images/cover/](images/cover/). It is portrait (4:5) with the title painted in, which suits an ebook cover. The print cover is square ([ADR 0008](../../docs/adrs/0008-square-8-5-inch-trim-for-helpful-little-tricks.md)) and needs its own composition.
-- Still to decide: print front cover art, back cover art and text, and finish (glossy or matte).
-- Each printer needs a one-piece cover PDF sized to its own template. The spine width depends on the final page count and paper.
-- At 60 pages plus front and back matter, IngramSpark allows spine text (48 pages and up). KDP (more than 79 pages) and Lulu (more than 80) do not, unless front and back matter add 20 pages or more.
-- ISBN: buy one, or use a printer-assigned one where offered. ISBN options were not researched.
-- IngramSpark requires a barcode on the cover. KDP adds one if none is supplied.
-
-## 8. Rules for AI-generated content
-
-The artwork is generated by an image model ([ADR 0007](../../docs/adrs/0007-generated-artwork-through-an-image-api.md)).
-
-- KDP asks publishers to declare AI-generated content. The current wording, and the rules of the other printers and stores, have not been read.
-- Whether generated illustrations can be registered for copyright, and what that means for this book, was not researched.
-- The images carry Google's invisible SynthID watermark ([image generation note](../../docs/research/2026-11-22-image-generation-apis.md)).
+Figures and sources: [covers, costs, and store rules](../../docs/research/2026-11-22-covers-costs-and-store-rules.md).
 
 ## 9. Author and legal text
 
-Only the owner can supply these.
+Only the owner can supply these. They go in `owner` in [book.yaml](book.yaml), and the build fails two checks until the first two are filled in.
 
-- Author name as it should appear on the title page and cover.
-- Copyright line and year, and any dedication.
+- Author name as it should appear on the title page and the front cover.
+- Copyright line and year.
+- Any further legal text, including a line saying the illustrations were made with an AI image model ([ADR 0015](../../docs/adrs/0015-declare-ai-generated-artwork.md)).
+- A dedication, if wanted.
 - Whether "30 Tricks That Stick for Life!" is already used by another book or product. This was not checked ([cover.md](cover.md)).

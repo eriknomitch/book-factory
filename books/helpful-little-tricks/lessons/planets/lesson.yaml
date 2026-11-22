@@ -1,0 +1,29 @@
+title: My Very Educated Mother Just Served Us Nachos
+teaches: The order of the planets from the Sun
+
+trick:
+  headline: |
+    *M*y *V*ery *E*ducated *M*other
+    *J*ust *S*erved *U*s *N*achos
+  caption: |
+    Mercury, Venus, Earth, Mars,
+    Jupiter, Saturn, Uranus, Neptune.
+  clear_top: 46   # more empty paper than usual, for the two-line caption
+  alt: >-
+    Part of the Sun on the left, then the eight planets in a row in order:
+    Mercury, Venus, Earth, Mars, big striped Jupiter, ringed Saturn, Uranus and
+    Neptune.
+  art: trick.jpg
+  prompt: |
+    A diagram with no people. At the far left edge of the picture, part of a big glowing yellow-orange Sun, with only its right half showing. To the right of the Sun, exactly eight round planets in one gently curving row from left to right, with clear gaps between them, in this exact order: first, a tiny grey planet (Mercury); second, a small pale-yellow planet (Venus); third, a small blue planet with green land and white clouds (Earth); fourth, a small rusty-red planet (Mars); fifth, the biggest planet of all, tan and cream with horizontal stripes and one red spot (Jupiter); sixth, a large pale-gold planet with one wide flat ring around it (Saturn); seventh, a medium-sized pale blue-green planet (Uranus); eighth, a medium-sized deep-blue planet (Neptune). Only the sixth planet has a ring. There are exactly eight planets, no more and no fewer. The background stays cream paper, not black and not dark. The whole row sits in the lower half of the image.
+
+benefit:
+  headline: |
+    I can name every planet
+    in the *sky!*
+  alt: >-
+    Seen from behind, a child on a grassy hill at night looks through a small
+    telescope at a starry sky with a ringed planet and a crescent moon.
+  art: benefit.jpg
+  prompt: |
+    Night. Seen from behind: the child stands on a small rounded grassy hill, back toward the viewer, looking through a small telescope on a wooden tripod that points up at the sky. No face is visible. Behind the hill, a soft-edged watercolor wash of deep-blue night sky fills only the lower 58 percent of the image and fades out into plain cream paper at its upper edge. In that patch of night sky: a scattering of small yellow stars, a pale-yellow crescent moon, and one small pale-gold planet with a ring. No hands are shown clearly: the child's hands are hidden in front of the body at the telescope.

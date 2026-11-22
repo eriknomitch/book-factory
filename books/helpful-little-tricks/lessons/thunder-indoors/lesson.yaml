@@ -1,0 +1,28 @@
+title: When thunder roars, go indoors
+teaches: What to do when a thunderstorm is near
+
+trick:
+  headline: |
+    When thunder roars,
+    go *indoors*.
+  caption: |
+    Go inside right away. Stay in until
+    the thunder has been quiet for half an hour.
+  clear_top: 45   # more empty paper than usual, for the two-line caption
+  alt: >-
+    A child runs along a garden path to the open, glowing front door of a small
+    house. Behind, a dark cloud with a lightning bolt.
+  art: trick.jpg
+  prompt: |
+    On the right, a small cosy house with a warm-red roof and its front door wide open, with warm yellow light glowing from the doorway and from one window. The child runs along a short garden path toward the open door, full body, seen from the side, in mid-stride, with closed fists. On the left, behind the child and low in the picture, hangs a dark blue-grey storm cloud with one sunny-yellow zigzag lightning bolt and slanting pale-blue rain lines beneath it. The house is small and low: the roof, the chimney and the storm cloud all stay in the lower 58 percent of the image. Both hands are closed fists. Soft green grass wash on the ground.
+
+benefit:
+  headline: |
+    I stay *safe* and dry
+    until the storm is gone.
+  alt: >-
+    Seen from behind, a child wrapped in a blanket kneels on a window seat with
+    a teddy bear and watches the rain outside.
+  art: benefit.jpg
+  prompt: |
+    Indoors. Seen from behind: the child kneels on a cushioned window seat with a blanket around the shoulders and looks out through a wide, low window at the rain. No face is visible: we see the back of the tousled chestnut-brown head. Through the window: grey clouds, slanting rain streaks, and one small lightning bolt far away. Beside the child on the seat sits a brown teddy bear, and a warm yellow table lamp glows at one side. The window is wide and low: the top of the window frame and the lamp stay in the lower 58 percent of the image, with plain cream paper wall above. No hands are visible.

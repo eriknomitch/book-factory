@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFont
 
-from .book import Book, Page
+from .book import Book, Page, owner_text
 
 EPUBCHECK_JAR = Path("/opt/epubcheck/epubcheck.jar")
 
@@ -59,23 +59,50 @@ def contrast(a: str, b: str) -> float:
     return (la + 0.05) / (lb + 0.05)
 
 
+def wrapped_lines(text: str, font: ImageFont.FreeTypeFont, size_pt: float, width_pt: float) -> int:
+    """How many lines a paragraph takes at a type size, by greedy word wrap. `font` is loaded at 1000 units."""
+    lines, line = 1, ""
+    for word in text.replace("*", "").split():
+        trial = f"{line} {word}".strip()
+        if line and font.getlength(trial) / 1000 * size_pt > width_pt:
+            lines, line = lines + 1, word
+        else:
+            line = trial
+    return lines
+
+
+def body_bottom(book: Book, page: Page) -> float:
+    """Bottom of a text page's body, in inches from the trim top."""
+    L = book.cfg["layout"]
+    tw, _ = book.trim
+    regular = ImageFont.truetype(str(book.dir / "fonts" / book.cfg["font"]["regular"]), size=1000)
+    width = (tw - 2 * L["body_margin"]) * 72
+    lines = sum(wrapped_lines(para, regular, L["body_pt"], width) for para in page.body)
+    gaps = max(0, len(page.body) - 1) * L["body_pt"] * L["body_gap"]
+    return L["body_top"] + (lines * L["body_pt"] * L["body_leading"] + gaps) / 72
+
+
 def text_zone_bottom(book: Book, page: Page) -> float:
     """Bottom of the area the type occupies, in inches from the trim top."""
     L = book.cfg["layout"]
     if page.kind == "title":
-        return L["subtitle_top"] + L["subtitle_pt"] * 1.65 / 72
+        # the author line is counted even while the owner has not supplied a name, so the room is kept
+        return L["author_top"] + L["author_pt"] * 1.3 / 72
+    if page.kind == "text" and page.body:
+        return body_bottom(book, page)
     if page.caption:
-        return L["caption_top"] + L["caption_pt"] * 1.25 / 72
-    return L["headline_top"] + len(page.headline) * L["headline_pt"] * L["headline_leading"] / 72
+        return L["caption_top"] + len(page.caption) * L["caption_pt"] * 1.25 / 72
+    size = page.headline_pt or L["headline_pt"]
+    return L["headline_top"] + len(page.headline) * size * L["headline_leading"] / 72
 
 
-def busy_fraction(master: Path, book: Book, bottom_in: float) -> float:
+def busy_fraction(master: Path | Image.Image, book: Book, bottom_in: float) -> float:
     """Share of the text area that is not plain paper.
 
     The area is shrunk 8x first so paper grain averages out, then every pixel
     is compared with the median paper colour of the area.
     """
-    im = Image.open(master).convert("RGB")
+    im = (master if isinstance(master, Image.Image) else Image.open(master)).convert("RGB")
     tw, _ = book.trim
     ppi = im.width / (tw + 0.25)  # masters cover the trim plus 0.125 in bleed on every edge
     L = book.cfg["layout"]
@@ -103,20 +130,49 @@ def check_sources(book: Book, r: Report) -> None:
 
     bold = ImageFont.truetype(str(book.dir / "fonts" / cfg["font"]["bold"]), size=1000)
     regular = ImageFont.truetype(str(book.dir / "fonts" / cfg["font"]["regular"]), size=1000)
+    # Text only the owner can supply. The book is not publishable without it.
+    for key, what in (("author", "author name"), ("copyright", "copyright line")):
+        r.ok(bool(owner_text(cfg, key)), f"owner: {what} is set in book.yaml",
+             "" if owner_text(cfg, key) else "empty: only the owner can supply it")
+    if owner_text(cfg, "author"):
+        width = regular.getlength(owner_text(cfg, "author")) / 1000 * L["author_pt"]
+        r.ok(width <= (tw - 2 * L["side_margin"]) * 72, "title page: author line fits", f"{width:.0f} pt wide")
+
+    lessons = [e for e in cfg["pages"] if isinstance(e, dict) and "lesson" in e]
+    first = next((p for p in book.pages if p.kind == "lesson"), None)
+    if first:
+        r.ok(first.side == "verso", "lessons start on a left-hand page, so each lesson is one spread",
+             f"first lesson page is page {first.number}")
+    promised = cfg["subtitle"].partition(" ")[0]
+    if promised.isdigit():
+        r.ok(len(lessons) == int(promised), "lesson count matches the number in the subtitle",
+             f"{len(lessons)} lessons, the subtitle says {promised}")
+
     for p in book.pages:
-        if p.kind == "lesson":
+        if p.kind in ("lesson", "text") and (p.headline or p.kind == "lesson"):
+            size = p.headline_pt or L["headline_pt"]
             r.ok(bool(p.headline), f"{p.source}: has a headline")
             r.ok(len(p.headline) <= 2, f"{p.source}: headline is at most two lines", f"{len(p.headline)} lines")
+            r.ok(size <= L["headline_pt"], f"{p.source}: headline is not larger than the book's size", f"{size} pt")
             avail = (tw - 2 * L["side_margin"]) * 72
             for line in p.headline:
-                width = bold.getlength(line.replace("*", "")) / 1000 * L["headline_pt"]
+                width = bold.getlength(line.replace("*", "")) / 1000 * size
                 r.ok(width <= avail, f"{p.source}: headline line fits",
                      f'"{line}" is {width:.0f} pt wide, {avail:.0f} pt available')
-            if p.caption:
-                width = regular.getlength(p.caption) / 1000 * L["caption_pt"]
-                room = (tw - 2 * L["caption_margin"]) * 72
-                r.ok(width <= room, f"{p.source}: caption fits on one line",
-                     f"{width:.0f} pt wide, {room:.0f} pt available")
+        if p.kind == "lesson" and p.caption:
+            r.ok(len(p.caption) <= 2, f"{p.source}: caption is at most two lines", f"{len(p.caption)} lines")
+            room = (tw - 2 * L["caption_margin"]) * 72
+            for line in p.caption:
+                width = regular.getlength(line) / 1000 * L["caption_pt"]
+                r.ok(width <= room, f"{p.source}: caption line fits",
+                     f'"{line}" is {width:.0f} pt wide, {room:.0f} pt available')
+        if p.kind == "text" and p.body:
+            # the body must end above the small print, or above the safety margin if there is none
+            small_top = book.trim[1] - L["small_bottom"] - len(p.small) * L["small_pt"] * 1.4 / 72
+            floor = small_top - 0.15 if p.small else book.trim[1] - L["side_margin"]
+            if not p.art:
+                r.ok(body_bottom(book, p) <= floor, f"{p.source}: body text fits the page",
+                     f"ends {body_bottom(book, p):.2f} in from the top, room to {floor:.2f} in")
         if p.art:
             r.ok(bool(p.alt), f"{p.source}: has alt text")
             if not p.art.exists():
@@ -124,7 +180,7 @@ def check_sources(book: Book, r: Report) -> None:
                 continue
             w, h = Image.open(p.art).size
             r.ok(w == h and w >= need_px, f"{p.source}: master is square and at least {need_px} px", f"{w} x {h}")
-            if p.kind in ("lesson", "title"):
+            if p.kind in ("lesson", "title", "text"):
                 busy = busy_fraction(p.art, book, text_zone_bottom(book, p))
                 r.ok(busy <= 0.01, f"{p.source}: artwork leaves the text area clear",
                      f"{busy:.1%} of the text area is painted, limit 1%")
@@ -160,7 +216,8 @@ def check_pdf(book: Book, pdf: Path, prof: dict, name: str, r: Report) -> None:
     r.ok(not low, f"{name}: every image is at least {prof['min_image_ppi']} ppi", "; ".join(low))
 
     L = book.cfg["layout"]
-    smallest = min(L["caption_pt"], L["headline_pt"], L["subtitle_pt"])
+    sizes = [L[k] for k in ("caption_pt", "headline_pt", "subtitle_pt", "author_pt", "body_pt", "small_pt", "write_in_pt")]
+    smallest = min(sizes + [p.headline_pt for p in book.pages if p.headline_pt])
     r.ok(smallest >= prof["min_font_pt"], f"{name}: smallest type size", f"{smallest} pt, minimum {prof['min_font_pt']} pt")
     r.ok(L["side_margin"] >= prof["safety"] and L["headline_top"] >= prof["safety"],
          f"{name}: type stays inside the safety margin", f"margin {L['side_margin']} in, safety {prof['safety']} in")

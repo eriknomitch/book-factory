@@ -1,0 +1,26 @@
+title: I cut, you choose
+teaches: Sharing something fairly between two people
+
+trick:
+  headline: |
+    I *cut*.
+    You *choose*.
+  caption: One of us cuts it in two. The other picks first.
+  alt: >-
+    A child holding a butter knife has cut a brownie into two halves. A friend
+    across the table points at the half she wants.
+  art: trick.jpg
+  references: [lessons/elbow-cough/benefit.jpg]   # the friend, as first painted
+  prompt: |
+    Seen across a wooden table: the child on the left and a friend on the right, both from the waist up, facing the viewer and turned slightly toward each other. The friend is a girl of about five with warm brown skin, black curly hair in two round puffs, a sunny-yellow long-sleeve top and leaf-green trousers, painted in the same style as the child: the same girl as in the reference image of two children building a block tower. On the table between them is a white plate with one big chocolate brownie that has just been cut into two halves, with a small gap between the two halves. The child's hand rests on the table as a closed fist holding a small blunt butter knife. The friend points with one index finger at one of the halves, choosing it, and smiles. The child smiles too. Each visible hand has exactly five digits. A soft tan watercolor wash for the table top. Plain cream paper background.
+
+benefit:
+  headline: |
+    Now sharing
+    is always *fair!*
+  alt: >-
+    A child and a friend sit side by side, each happily eating half a brownie.
+  art: benefit.jpg
+  references: [lessons/elbow-cough/benefit.jpg]   # the friend, as first painted
+  prompt: |
+    The child and a friend sit side by side on a low wooden bench, full body, facing the viewer, each happily munching one half of a chocolate brownie held up to the mouth in both hands, with a few crumbs on their cheeks. The friend is a girl of about five with warm brown skin, black curly hair in two round puffs, a sunny-yellow long-sleeve top and leaf-green trousers, painted in the same style as the child: the same girl as in the reference image of two children building a block tower. Their legs swing above the ground. The two brownie halves are the same size. The fingers are wrapped around the brownie halves; each hand has exactly five fingers. Everything stays in the lower 58 percent of the image.

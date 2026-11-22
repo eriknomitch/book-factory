@@ -23,8 +23,8 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from PIL import Image
 from weasyprint import HTML
 
-from . import checks
-from .book import REPO, Book, Page, load
+from . import checks, cover
+from .book import REPO, Book, Page, load, owner_text
 
 TEMPLATES = Path(__file__).parent / "templates"
 PROFILES = yaml.safe_load((Path(__file__).parent / "profiles.yaml").read_text())
@@ -50,6 +50,7 @@ def common_vars(book: Book) -> dict:
     return {
         "font": cfg["font"], "colors": cfg["colors"], "layout": cfg["layout"],
         "title_html": "<br/>".join(title_lines), "subtitle_html": subtitle,
+        "author": html.escape(owner_text(cfg, "author")),
     }
 
 
@@ -122,7 +123,7 @@ def ebook_image(master: Path, dest: Path, book: Book) -> None:
     im.resize((EPUB_PX, EPUB_PX), Image.LANCZOS).save(dest, "JPEG", quality=85)
 
 
-def build_epub(book: Book, out: Path) -> Path:
+def build_epub(book: Book, out: Path, cover_image: Path | None = None) -> Path:
     cfg = book.cfg
     tw, th = book.trim
     ppi = EPUB_PX / tw
@@ -154,6 +155,10 @@ def build_epub(book: Book, out: Path) -> Path:
         '<link rel="stylesheet" type="text/css" href="style.css"/>'
     )
     manifest, spine, nav, images = [], [], [], {}
+    if cover_image:
+        # The cover image is declared, with no cover page of its own: Kindle asks for no HTML cover page.
+        shutil.copy(cover_image, o / "images" / "cover.jpg")
+        manifest.append('<item id="cover" href="images/cover.jpg" media-type="image/jpeg" properties="cover-image"/>')
     for p in book.pages:
         art = art_for(book, p)
         src = None
@@ -192,6 +197,8 @@ def build_epub(book: Book, out: Path) -> Path:
         '<meta property="rendition:layout">pre-paginated</meta>\n'
         '<meta property="rendition:orientation">auto</meta>\n<meta property="rendition:spread">auto</meta>\n'
         '<meta property="ibooks:specified-fonts">true</meta>\n'
+        f'<meta name="original-resolution" content="{EPUB_PX}x{EPUB_PX}"/>\n<meta name="book-type" content="children"/>\n'
+        + ('<meta name="cover" content="cover"/>\n' if cover_image else "") +
         '<meta property="schema:accessMode">textual</meta>\n<meta property="schema:accessMode">visual</meta>\n'
         '<meta property="schema:accessModeSufficient">textual,visual</meta>\n'
         '<meta property="schema:accessibilityFeature">alternativeText</meta>\n'
@@ -288,15 +295,28 @@ def main() -> None:
     for name in book.cfg["printers"]:
         pdfs[name] = build_pdf(book, name, out)
         checks.check_pdf(book, pdfs[name], PROFILES[name], name, report)
-    epub = build_epub(book, out)
+    covers, cover_inside = [], None
+    if book.cfg.get("cover"):
+        pages = len(padded_pages(book))
+        for name in book.cfg["printers"]:
+            covers.append(cover.build_print_cover(book, name, PROFILES["covers"][name], pages, out, report))
+        store, cover_inside = cover.build_ebook_cover(book, out, report)
+        covers.append(store)
+    epub = build_epub(book, out, cover_inside)
     checks.check_epub(epub, report)
     if not a.no_previews:
         first = book.cfg["printers"][0]
         build_previews(book, pdfs[first], first, out)
+        for f in covers:  # small images of the covers, beside the spreads
+            dest = book.dir / "previews" / (f.stem.replace(book.name + "-", "") + ".jpg")
+            if f.suffix == ".pdf":
+                checks.run("pdftoppm", "-r", "60", "-jpeg", "-singlefile", str(f), str(dest.with_suffix("")))
+            else:
+                Image.open(f).resize((850, 850), Image.LANCZOS).save(dest, "JPEG", quality=82)
 
     report.write(out / "checks.txt")
     print(report.text())
-    for f in list(pdfs.values()) + [epub]:
+    for f in list(pdfs.values()) + covers + [epub]:
         print(f"built {f.relative_to(REPO)}  {f.stat().st_size / 1e6:.1f} MB")
     sys.exit(1 if report.failed else 0)
 
