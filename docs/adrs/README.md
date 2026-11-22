@@ -7,16 +7,20 @@ One file per decision. A record states the context, the decision, and the conseq
 | ADR | Title | Status | Date |
 |---|---|---|---|
 | [0001](0001-record-architecture-decisions.md) | Record architecture decisions | Accepted | 2026-11-21 |
-| [0002](0002-html-css-source-with-one-folder-per-lesson.md) | HTML/CSS source with one folder per lesson | Proposed | 2026-11-21 |
-| [0003](0003-text-free-master-artwork-with-live-text.md) | Text-free master artwork with live text | Proposed | 2026-11-21 |
-| [0004](0004-weasyprint-interior-pdf-per-printer-profile.md) | WeasyPrint interior PDF per printer profile | Proposed | 2026-11-21 |
-| [0005](0005-fixed-layout-epub3-packaged-by-script.md) | Fixed-layout EPUB 3 packaged by script | Proposed | 2026-11-21 |
+| [0002](0002-html-css-source-with-one-folder-per-lesson.md) | HTML/CSS source with one folder per lesson | Accepted | 2026-11-22 |
+| [0003](0003-text-free-master-artwork-with-live-text.md) | Text-free master artwork with live text | Accepted | 2026-11-22 |
+| [0004](0004-weasyprint-interior-pdf-per-printer-profile.md) | WeasyPrint interior PDF per printer profile | Accepted | 2026-11-22 |
+| [0005](0005-fixed-layout-epub3-packaged-by-script.md) | Fixed-layout EPUB 3 packaged by script | Accepted | 2026-11-22 |
+| [0006](0006-agents-decide-under-delegation.md) | Agents make book decisions under delegation | Accepted | 2026-11-22 |
+| [0007](0007-generated-artwork-through-an-image-api.md) | Generated artwork through an image API | Accepted | 2026-11-22 |
+| [0008](0008-square-8-5-inch-trim-for-helpful-little-tricks.md) | Square 8.5 inch trim for Helpful Little Tricks | Accepted | 2026-11-22 |
+| [0009](0009-fredoka-typeface-for-helpful-little-tricks.md) | Fredoka typeface for Helpful Little Tricks | Accepted | 2026-11-22 |
 
 ## Statuses
 
 | Status | Meaning |
 |---|---|
-| Proposed | Recommended, not yet agreed. Do not build on it without confirming. |
+| Proposed | Recommended, not yet agreed. Do not build on it without confirming. An agent working under [0006](0006-agents-decide-under-delegation.md) may accept its own proposal and records that it did. |
 | Accepted | Agreed and in effect. |
 | Rejected | Considered and declined. Kept for the record. |
 | Superseded | Replaced by a later ADR, which is linked from the record. |

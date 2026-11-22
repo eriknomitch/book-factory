@@ -1,7 +1,7 @@
 # 0005. Fixed-layout EPUB 3 packaged by script
 
-- Status: Proposed
-- Date: 2026-11-21
+- Status: Accepted
+- Date: 2026-11-21 (proposed), 2026-11-22 (accepted by the repository owner)
 - Depends on: [0002](0002-html-css-source-with-one-folder-per-lesson.md), [0003](0003-text-free-master-artwork-with-live-text.md)
 
 ## Context
@@ -48,8 +48,8 @@ Store-specific additions, such as Kindle text pop-ups and Apple's `ibooks:specif
 
 ## Verification
 
-Not yet run. To verify:
+Partly run on 2026-11-22 ([build environment note](../research/2026-11-22-build-environment.md)).
 
-1. EPUBCheck reports no errors.
-2. The file opens correctly in Apple Books and in Kindle Previewer, with text selectable and in the right position.
-3. Each chosen store accepts the upload.
+1. Run, and now part of every build: EPUBCheck 5.3.0 reports no errors.
+2. Not run: the file opens correctly in Apple Books and in Kindle Previewer, with text selectable and in the right position.
+3. Not run: each chosen store accepts the upload.

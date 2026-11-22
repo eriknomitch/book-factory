@@ -1,0 +1,17 @@
+{#- The inside of one page. Used unchanged by the print PDF and by each EPUB page,
+    so it must be well-formed XHTML. Text comes before the image so that a
+    screen reader meets the words first. -#}
+<div class="trim">
+{%- if page.kind == "lesson" %}
+<h1 class="headline">{{ page.headline_html }}</h1>
+{%- if page.caption %}
+<p class="caption">{{ page.caption }}</p>
+{%- endif %}
+{%- elif page.kind == "title" %}
+<h1 class="title">{{ title_html }}</h1>
+<p class="subtitle">{{ subtitle_html }}</p>
+{%- endif %}
+{%- if art_src %}
+<img class="art" src="{{ art_src }}" alt="{{ page.alt }}"/>
+{%- endif %}
+</div>

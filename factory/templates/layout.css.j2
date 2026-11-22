@@ -1,0 +1,32 @@
+{#- One layout for print and ebook. Every length is written in inches or points
+    and converted by u() and pt(): to "in"/"pt" for the PDF, to px for the EPUB.
+    Positions are measured from the top-left corner of the trimmed page. -#}
+@font-face { font-family: "{{ font.family }}"; font-weight: 600; src: url("{{ font_dir }}/{{ font.bold }}"); }
+@font-face { font-family: "{{ font.family }}"; font-weight: 400; src: url("{{ font_dir }}/{{ font.regular }}"); }
+
+html, body { margin: 0; padding: 0; }
+.page { position: relative; width: {{ u(page_w) }}; height: {{ u(page_h) }}; overflow: hidden; background: {{ colors.paper }}; }
+.trim { position: absolute; top: {{ u(trim_top) }}; width: {{ u(trim_w) }}; height: {{ u(trim_h) }}; }
+.recto .trim { left: {{ u(trim_left_recto) }}; }
+.verso .trim { left: {{ u(trim_left_verso) }}; }
+.art { position: absolute; left: {{ u(-art_bleed) }}; top: {{ u(-art_bleed) }}; width: {{ u(trim_w + 2 * art_bleed) }}; height: {{ u(trim_h + 2 * art_bleed) }}; z-index: 0; }
+
+.headline, .caption, .title, .subtitle {
+  position: absolute; z-index: 1; margin: 0; text-align: center; font-family: "{{ font.family }}"; color: {{ colors.blue }};
+}
+.accent { color: {{ colors.red }}; }
+
+/* Lesson pages */
+.headline { left: {{ u(layout.side_margin) }}; right: {{ u(layout.side_margin) }}; top: {{ u(layout.headline_top) }};
+  font-weight: 600; font-size: {{ pt(layout.headline_pt) }}; line-height: {{ layout.headline_leading }}; }
+.caption { left: {{ u(layout.caption_margin) }}; right: {{ u(layout.caption_margin) }}; top: {{ u(layout.caption_top) }};
+  font-weight: 400; font-size: {{ pt(layout.caption_pt) }}; line-height: 1.25; }
+
+/* Title page */
+.title { left: {{ u(layout.side_margin) }}; right: {{ u(layout.side_margin) }}; top: {{ u(layout.title_top) }};
+  font-weight: 600; font-size: {{ pt(layout.title_pt) }}; line-height: 1.02; }
+.subtitle { left: {{ u(layout.side_margin) }}; right: {{ u(layout.side_margin) }}; top: {{ u(layout.subtitle_top) }};
+  font-weight: 600; font-size: {{ pt(layout.subtitle_pt) }}; color: {{ colors.red }}; }
+.badge { display: inline-block; width: {{ pt(layout.subtitle_pt * 1.65) }}; height: {{ pt(layout.subtitle_pt * 1.65) }};
+  line-height: {{ pt(layout.subtitle_pt * 1.65) }}; border-radius: 50%; background: {{ colors.yellow }};
+  color: {{ colors.blue }}; margin-right: {{ pt(layout.subtitle_pt * 0.25) }}; }

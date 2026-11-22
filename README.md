@@ -9,40 +9,48 @@ Each book is built into two outputs:
 - A print-ready PDF for a printer or print-on-demand service
 - An EPUB for ebook stores
 
-## Status (2026-11-21)
+## Status (2026-11-22)
 
-Nothing has been built yet. The repository holds research, decision records, and the planning files and first artwork for one book.
+The build exists and a pilot of the first book has been through it.
 
-- The factory has one accepted decision (ADR 0001) and four proposed ones (ADRs 0002 to 0005) that await review.
-- One book is in progress: [Helpful Little Tricks](books/helpful-little-tricks/README.md).
-- The research so far covers picture books: fixed-layout EPUB and full-page artwork with bleed. Text-heavy books with reflowable EPUB have not been researched.
+- The factory builds an interior PDF per printer profile and a fixed-layout EPUB from one set of source files, and checks both.
+- Artwork is generated through an image API, reviewed, and stored as text-free masters. All text is live type.
+- One book is in progress: [Helpful Little Tricks](books/helpful-little-tricks/README.md). Its title page and two of its 30 lessons are built.
+- ADRs 0001 to 0009 are accepted.
+- Not built yet: covers, and CMYK output for IngramSpark. The research covers picture books only; text-heavy books with reflowable EPUB have not been researched.
+
+![Helpful Little Tricks pilot spreads](books/helpful-little-tricks/previews/contact-sheet.jpg)
 
 ## Repository layout
 
 | Path | Scope | Contents |
 |---|---|---|
-| [books/](books/) | One folder per book | Everything specific to a title: metadata, description, layouts, images, copy, open decisions, and book-specific research |
+| [books/](books/) | One folder per book | Everything specific to a title: text, artwork, type, page order, open decisions, progress log, and book-specific research |
+| [factory/](factory/) | Factory | Build code, page templates, and printer profiles |
 | [docs/](docs/README.md) | Factory | Documentation index and conventions |
+| [docs/producing-a-book.md](docs/producing-a-book.md) | Factory | The runbook: the working loop, the artwork review checklist, and what the build checks |
 | [docs/adrs/](docs/adrs/README.md) | Factory | Architecture decision records, one file per decision |
 | [docs/research/](docs/research/README.md) | Factory | Dated research notes with sources |
 
 A rule for placing new material: if it would be true for a second book, it belongs to the factory. If it is true only for one title, it belongs in that book's folder.
 
+## Building
+
+```
+python3 -m factory.build helpful-little-tricks
+```
+
+This writes the PDFs, the EPUB, and a check report to `build/helpful-little-tricks/`, and preview images to the book's `previews/` folder. It needs WeasyPrint, EPUBCheck, and poppler; see [Producing a book](docs/producing-a-book.md).
+
+## Working with a coding agent
+
+The repository is set up so that a coding agent can carry a book forward from one prompt. [AGENTS.md](AGENTS.md) tells the agent what it may decide alone and what it must stop for. Each book's `progress.md` is where it logs what it did and what it needs from the owner.
+
 ## Books
 
 | Book | Kind | Stage |
 |---|---|---|
-| [Helpful Little Tricks](books/helpful-little-tricks/README.md) | Children's picture book | Planning. Four illustrations exist. Blocked on the artwork source question. |
-
-A book folder currently looks like this. Folders for layouts, copy, and metadata do not exist yet; their names and formats are not decided.
-
-```
-books/helpful-little-tricks/
-  README.md            What the book is, its lessons, and its status
-  open-decisions.md    Decisions still pending for this book
-  images/              Artwork
-  research/            Dated research notes specific to this book
-```
+| [Helpful Little Tricks](books/helpful-little-tricks/README.md) | Children's picture book | Pilot built: title page and 2 of 30 lessons. See its [progress log](books/helpful-little-tricks/progress.md). |
 
 ## The factory
 
@@ -57,16 +65,18 @@ books/helpful-little-tricks/
 | Research notes and architecture decision records | Typeface, cover, ISBN |
 | Validation: EPUBCheck, PDF checks | Its own open decisions and asset audit |
 
-### Proposed pipeline
+### Pipeline
 
-These are proposals, not agreed decisions. They were written while planning the first book, so some of their wording and figures are specific to it: ADR 0002 uses "lesson" as the unit of content, and ADR 0003 gives pixel sizes for an 8.5 x 8.5 in trim.
+Accepted on 2026-11-22. ADRs 0002 and 0003 were written while planning the first book, so some of their wording and figures are specific to it: ADR 0002 uses "lesson" as the unit of content, and ADR 0003 gives pixel sizes for an 8.5 x 8.5 in trim.
 
-| ADR | Proposal |
+| ADR | Decision |
 |---|---|
 | [0002](docs/adrs/0002-html-css-source-with-one-folder-per-lesson.md) | Author each book as HTML/CSS templates filled from data files, with one folder per unit of content |
 | [0003](docs/adrs/0003-text-free-master-artwork-with-live-text.md) | Keep one text-free master image per page and set all text as live type |
 | [0004](docs/adrs/0004-weasyprint-interior-pdf-per-printer-profile.md) | Render the interior PDF with WeasyPrint, one PDF per printer profile |
 | [0005](docs/adrs/0005-fixed-layout-epub3-packaged-by-script.md) | Generate a fixed-layout EPUB 3 with a build script, validated by EPUBCheck |
+| [0006](docs/adrs/0006-agents-decide-under-delegation.md) | Let an agent make a book's decisions, record each one, and stop only for a short list of things |
+| [0007](docs/adrs/0007-generated-artwork-through-an-image-api.md) | Generate artwork through an image API, draft small, review, then render at print size |
 
 ### Research
 
@@ -75,6 +85,8 @@ Dated notes with sources, indexed in [docs/research/](docs/research/README.md):
 - [Print requirements](docs/research/2026-11-21-print-requirements.md): KDP, IngramSpark, and Lulu
 - [Ebook requirements](docs/research/2026-11-21-ebook-requirements.md): Apple Books, Kindle, Google Play Books, IngramSpark ebook, EPUB 3.3, accessibility
 - [Tooling comparison](docs/research/2026-11-21-tooling-comparison.md): design apps and code libraries
+- [Build environment](docs/research/2026-11-22-build-environment.md): what runs in a cloud session and what was tested
+- [Image generation APIs](docs/research/2026-11-22-image-generation-apis.md): models compared, and what was measured
 
 Printer and store requirements change. Re-check the linked official pages before submitting files.
 
@@ -84,12 +96,12 @@ One file per decision, in [docs/adrs/](docs/adrs/README.md). ADR 0001 sets the c
 
 ## Next steps
 
-1. Accept or reject ADRs 0002 to 0005.
-2. Answer the artwork source question for Helpful Little Tricks. See its [open decisions](books/helpful-little-tricks/open-decisions.md).
-3. Build the pipeline against that book once its artwork question is answered.
+1. Review the pilot of Helpful Little Tricks: the child, the type, and the page layout.
+2. Produce the remaining 28 lessons, the front and back matter, and the cover. See the book's [progress log](books/helpful-little-tricks/progress.md).
+3. Upload to a printer's previewer and order a printed proof.
 
 ## Contributing
 
-- Add a book by creating a folder under `books/` with a `README.md`.
+- Add a book by creating a folder under `books/` with a `README.md`, a `book.yaml`, and a `progress.md`. The first book is the model.
 - Record a decision by adding an ADR. See [docs/adrs/README.md](docs/adrs/README.md).
 - Record re-checked requirements as a new dated research note. Do not edit figures in an old note. See [docs/research/README.md](docs/research/README.md).

@@ -1,0 +1,9 @@
+# Python packages the factory needs. The cloud environment's setup script installs
+# WeasyPrint and fontTools; the others are already in the image.
+weasyprint==70.0
+fonttools
+Jinja2
+Pillow
+PyYAML
+numpy
+requests
