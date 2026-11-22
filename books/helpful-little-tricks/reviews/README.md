@@ -9,6 +9,7 @@ A review judges and proposes. It makes no decision by itself: what is carried ou
 | Date | Review | Status |
 |---|---|---|
 | 2026-11-22 | [Top-down review and plan](2026-11-22-top-down/review.md) | Approved by the owner and carried out in four stages on 2026-11-22. See its [outcome](2026-11-22-top-down/outcome.md). |
+| 2026-11-22 | [Second-pass review and plan](2026-11-22-second-pass/review.md) | Written after the lessons were re-ordered. Waiting for the owner to approve its plan. |
 
 ## What a review folder holds
 
@@ -19,4 +20,6 @@ A review judges and proposes. It makes no decision by itself: what is carried ou
 | `data.md` | What was run, read, measured, and searched. Facts only, with a "Not verified" section. |
 | `outcome.md` | Written when the plan has been carried out: what changed at each stage, what was left alone and why, and what is still open |
 
-For 2026-11-22: [review.md](2026-11-22-top-down/review.md), [prompt.md](2026-11-22-top-down/prompt.md), [data.md](2026-11-22-top-down/data.md), [outcome.md](2026-11-22-top-down/outcome.md).
+For the first review of 2026-11-22: [review.md](2026-11-22-top-down/review.md), [prompt.md](2026-11-22-top-down/prompt.md), [data.md](2026-11-22-top-down/data.md), [outcome.md](2026-11-22-top-down/outcome.md).
+
+For the second pass of 2026-11-22: [review.md](2026-11-22-second-pass/review.md), [prompt.md](2026-11-22-second-pass/prompt.md), [data.md](2026-11-22-second-pass/data.md).

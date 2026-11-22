@@ -44,6 +44,7 @@ The book is not publishable yet. Every check passes, but no printer, store, or r
 | ISBNs and prices | One ISBN for each printed format sold beyond the printer's own shop, and one for the EPUB if a store needs it. Costs are in [covers, costs, and store rules](../../docs/research/2026-11-22-covers-costs-and-store-rules.md). |
 | Cover finish, glossy or matte | Chosen when uploading |
 | Whether "30 Tricks That Stick for Life!" is already in use | Not checked |
+| Approval of the [second-pass plan](reviews/2026-11-22-second-pass/review.md), and its two questions | Stage 2 of that review waits for it |
 | The declarations of AI-generated artwork | Made by the owner when uploading. [ADR 0015](../../docs/adrs/0015-declare-ai-generated-artwork.md) says what to answer. |
 | Uploading, the printed proof, and the decision that the book is finished | Only the owner can do these |
 
@@ -99,6 +100,16 @@ Smaller choices, not worth an ADR each:
 | The cover uses the jar picture from "Righty tighty", not a new painting | It is the hero cover.md proposed, and it was already reviewed |
 
 ## Log
+
+### 2026-11-22: second-pass review, stage 1
+
+No page was changed and no image was requested.
+
+- At the owner's request the book was reviewed again from the top down, after the lessons were re-ordered. The artwork was already pulled, and the build passed 797 checks and failed none.
+- Read all 34 spreads and the cover in order, and the first review and its outcome.
+- Wrote the [second-pass review and plan](reviews/2026-11-22-second-pass/review.md), with its [data](reviews/2026-11-22-second-pass/data.md). It found no fault of the size the first review found. Its plan: a new order inside the first nine lessons so that three hygiene spreads do not open the book, a sentence on page 3 that points to the notes, and a lower size limit for words on pictures. No artwork.
+- It asks the owner two questions: the order of the first nine, and the text of page 2, where the copyright line is "2027" alone.
+- Waiting for the owner to approve the plan before stage 2.
 
 ### 2026-11-22: lessons re-ordered from easiest to most advanced
 

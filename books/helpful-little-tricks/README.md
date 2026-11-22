@@ -59,7 +59,7 @@ After the lessons come a chart of all thirty tricks across two pages, with a sta
 | Path | Contents |
 |---|---|
 | [progress.md](progress.md) | Working log: done, next, decisions, spend, waiting on the owner |
-| [reviews/](reviews/README.md) | Dated reviews of the whole book. The [top-down review of 2026-11-22](reviews/2026-11-22-top-down/review.md) judges it from the buyer's, the reader's, and the child's side and ends with a plan, which the owner approved. Its folder also holds the owner's [prompt](reviews/2026-11-22-top-down/prompt.md), the [data](reviews/2026-11-22-top-down/data.md) behind it, and the [outcome](reviews/2026-11-22-top-down/outcome.md). |
+| [reviews/](reviews/README.md) | Dated reviews of the whole book. The [top-down review of 2026-11-22](reviews/2026-11-22-top-down/review.md) judges it from the buyer's, the reader's, and the child's side and ends with a plan, which the owner approved. Its folder also holds the owner's [prompt](reviews/2026-11-22-top-down/prompt.md), the [data](reviews/2026-11-22-top-down/data.md) behind it, and the [outcome](reviews/2026-11-22-top-down/outcome.md). A [second-pass review](reviews/2026-11-22-second-pass/review.md) of the same day waits for the owner's approval. |
 | [book.yaml](book.yaml) | Title, the owner's text, trim, type, colors, layout, printers, art settings, cover, and page order |
 | [lessons/](lessons/) | One folder per lesson: its text, art prompts, and master artwork |
 | [matter/](matter/) | Front and back matter pages: the title page, "This book belongs to", a note for grown-ups, the two chart pages, and the notes for grown-ups |
