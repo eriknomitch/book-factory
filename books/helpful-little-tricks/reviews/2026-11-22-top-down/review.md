@@ -4,6 +4,8 @@ Written: 2026-11-22, by an agent, at the owner's request. Status: waiting for th
 
 How it was done: the book was built, and all 33 spreads were read in order with the words said aloud. The owner's four original pages and original cover were looked at beside the built ones. Books that sit near this one were looked up. Small faults were not collected. They belong to a later stage.
 
+The owner's request is kept word for word in [prompt.md](prompt.md). What was run, read, measured, and searched is in [data.md](data.md).
+
 ## The short version
 
 The idea is good and there is room for it. The books of memory tricks that exist are for ages 8 to 12 and are about school facts. A picture book of the sayings that parents still use themselves, for a child who is about to need them, was not found.
@@ -76,9 +78,9 @@ There is no reason to turn the page other than habit, and no reason to come back
 | System | Verdict |
 |---|---|
 | Layout | Clear and consistent. Sixty pages of the same layout need a small marker of progress. |
-| The pictures and the letters | The artwork has no lettering, by [ADR 0003](../../docs/adrs/0003-text-free-master-artwork-with-live-text.md). That rule is right for printing. Its cost was not noticed: the compass has no N, E, S, W. The knuckles have no months. The planets have no names. The paint pots are not marked R, O, Y, G, B, I, V. The camels have no D and B. The three shoes are not marked loop, swoop, pull. A parent cannot teach these from the page. |
+| The pictures and the letters | The artwork has no lettering, by [ADR 0003](../../../../docs/adrs/0003-text-free-master-artwork-with-live-text.md). That rule is right for printing. Its cost was not noticed: the compass has no N, E, S, W. The knuckles have no months. The planets have no names. The paint pots are not marked R, O, Y, G, B, I, V. The camels have no D and B. The three shoes are not marked loop, swoop, pull. A parent cannot teach these from the page. |
 | Voice | Good. Short, plain, and it sounds right aloud. 17 of the 30 right-hand pages begin "I can". Line-by-line work belongs to stage 3. |
-| The child | Consistent and likeable. He stays unnamed, which lets "I" be the listener. The friend appears on four spreads and is welcome each time. |
+| The child | Consistent and likeable. He stays unnamed, which lets "I" be the listener. The friend appears on three spreads and is welcome each time. |
 | Art style | Soft and even. Quieter than the owner's originals, which had more colour. Not worth the cost of changing. |
 | Type | Fredoka reads well at these sizes. Keep. |
 
@@ -161,8 +163,8 @@ Anything stage 3 finds beyond that will be priced and listed under "Waiting on t
 
 Not part of the plan. The owner should know them.
 
-- Price. One Lulu hardcover costs about US$24.73 to print, and one KDP paperback about US$6.12 ([costs](../../docs/research/2026-11-22-covers-costs-and-store-rules.md)). A hardcover that must sell for well over US$30 is a keepsake. The paperback is the edition that can sell widely.
-- The artwork is AI-generated and will be declared ([ADR 0015](../../docs/adrs/0015-declare-ai-generated-artwork.md)). Some buyers avoid such books. Nothing in the book changes that.
+- Price. One Lulu hardcover costs about US$24.73 to print, and one KDP paperback about US$6.12 ([costs](../../../../docs/research/2026-11-22-covers-costs-and-store-rules.md)). A hardcover that must sell for well over US$30 is a keepsake. The paperback is the edition that can sell widely.
+- The artwork is AI-generated and will be declared ([ADR 0015](../../../../docs/adrs/0015-declare-ai-generated-artwork.md)). Some buyers avoid such books. Nothing in the book changes that.
 - Whether "Tricks That Stick for Life" is in use was not searched, because a search sends the title outside. Say if you want it done.
 
 ## Questions for the owner
@@ -174,7 +176,7 @@ Not part of the plan. The owner should know them.
 
 ## Comparable books looked at
 
-Found by search on 2026-11-22. Listings were read, not the books.
+Found by search on 2026-11-22. The search summaries were read, not the listings and not the books. The queries and everything they returned are in [data.md](data.md#searches-for-comparable-books).
 
 - [Never Eat Soggy Waffles](https://www.enslow.com/node/121393), Patricia J. Murphy, Enslow, 48 pages, elementary series
 - [365 Cool Ways to Remember Stuff](https://www.barnesandnoble.com/w/365-cool-ways-to-remember-stuff-lauren-holowaty/1142733356), Lauren Holowaty, ages 9 to 12
