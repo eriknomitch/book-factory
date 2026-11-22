@@ -43,7 +43,7 @@ layout:
   title_pt: 88
   subtitle_top: 3.15
   subtitle_pt: 26
-  author_top: 3.8        # title page, under the subtitle; printed once owner.author is set
+  author_top: 3.85       # title page and cover, under the catchphrase; printed once owner.author is set
   author_pt: 20
   # Text pages (front and back matter)
   body_margin: 1.1
@@ -72,11 +72,11 @@ art:
 # from the top-left of the trimmed page on that panel. Panel sizes are in factory/profiles.yaml.
 cover:
   spine_text: false       # 64 pages is below every printer's minimum for spine text
-  front:
+  front:                  # sized and placed so the author line fits between the catchphrase and the child
     art: lessons/righty-tighty/benefit.jpg
-    width: 7.0
-    x: 0.75
-    y: 1.6
+    width: 5.7
+    x: 1.4
+    y: 2.57
   back:
     margin: 1.0
     headline_top: 0.85

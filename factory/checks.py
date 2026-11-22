@@ -86,9 +86,8 @@ def text_zone_bottom(book: Book, page: Page) -> float:
     """Bottom of the area the type occupies, in inches from the trim top."""
     L = book.cfg["layout"]
     if page.kind == "title":
-        if owner_text(book.cfg, "author"):
-            return L["author_top"] + L["author_pt"] * 1.3 / 72
-        return L["subtitle_top"] + L["subtitle_pt"] * 1.65 / 72
+        # the author line is counted even while the owner has not supplied a name, so the room is kept
+        return L["author_top"] + L["author_pt"] * 1.3 / 72
     if page.kind == "text" and page.body:
         return body_bottom(book, page)
     if page.caption:

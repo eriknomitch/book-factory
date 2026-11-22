@@ -166,6 +166,18 @@ def build_print_cover(book: Book, name: str, cov: dict, pages: int, out: Path, r
     r.ok(not low, f"{name} cover: every image is at least {PPI} ppi", ", ".join(low))
 
     L = book.cfg["layout"]
+    # The front picture must leave the title, the catchphrase and the author line clear.
+    # The author line is counted even while the owner has not supplied a name.
+    import numpy as np
+    fx, fy = g.front_trim
+    zone = sheet.crop((round((fx + L["side_margin"]) * PPI), round((fy + L["title_top"] - 0.1) * PPI),
+                       round((fx + g.trim_w - L["side_margin"]) * PPI),
+                       round((fy + L["author_top"] + L["author_pt"] * 1.3 / 72 + 0.1) * PPI)))
+    zone = zone.resize((max(1, zone.width // 8), max(1, zone.height // 8)), Image.BOX)
+    px = np.asarray(zone, dtype=np.int16)
+    busy = float((np.abs(px - np.median(px.reshape(-1, 3), axis=0)).max(axis=2) > 22).mean())
+    r.ok(busy <= 0.01, f"{name} cover: the picture leaves the front type clear",
+         f"{busy:.1%} of the type area is painted, limit 1%")
     inset = (g.panel_w - g.trim_w) / 2 + min(L["side_margin"], L["title_top"])
     r.ok(inset >= g.safety, f"{name} cover: type stays inside the safety margin",
          f"type is {inset:.3f} in inside the panel edge, safety {g.safety} in")

@@ -24,6 +24,8 @@ Usage:
         size, and saves a JPEG inside the book folder. --fade-top fades the picture
         into blank paper above that height, for a render that let a tree trunk or a
         wall grow up into the headline area when its draft had stopped short.
+        --shrink makes the whole picture that percent of its size, standing on the
+        bottom edge with blank paper around it, when the type needs more room above.
     python3 -m factory.art paper BOOK MASTER
         Makes the blank paper image for text-only pages from the empty top of a master.
     python3 -m factory.art spend BOOK
@@ -295,6 +297,21 @@ def fade_top(im: Image.Image, paper: Image.Image, percent: float) -> Image.Image
     return Image.composite(im, paper.resize(im.size, Image.LANCZOS), mask)
 
 
+def shrink(im: Image.Image, paper: Image.Image, percent: float) -> Image.Image:
+    """The picture at percent% of its size, centred on the bottom edge of a sheet of blank paper, edges faded in."""
+    from PIL import ImageDraw, ImageFilter
+    w = round(im.width * percent / 100)
+    small = im.resize((w, w), Image.LANCZOS)
+    out = paper.resize(im.size, Image.LANCZOS)
+    edge = max(12, w // 40)
+    mask = Image.new("L", small.size, 0)
+    # no fade along the bottom, where the picture still meets the page edge
+    ImageDraw.Draw(mask).rectangle((edge, edge, w - edge, w + edge), fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(edge / 2.5))
+    out.paste(small, ((im.width - w) // 2, im.height - w), mask)
+    return out
+
+
 def cmd_promote(a) -> None:
     """Copy a reviewed candidate into the book as a master (JPEG, quality 95, full chroma)."""
     cfg = yaml.safe_load((book_dir(a.book) / "book.yaml").read_text())
@@ -306,6 +323,8 @@ def cmd_promote(a) -> None:
     if not a.keep_paper:
         im = match_paper(im, cfg["colors"]["paper"])
     im = im.resize((size, size), Image.LANCZOS)
+    if a.shrink:
+        im = shrink(im, Image.open(book_dir(a.book) / cfg["art"]["paper"]).convert("RGB"), a.shrink)
     if a.fade_top:
         im = fade_top(im, Image.open(book_dir(a.book) / cfg["art"]["paper"]).convert("RGB"), a.fade_top)
     dst.parent.mkdir(parents=True, exist_ok=True)
@@ -393,6 +412,7 @@ def main() -> None:
     m.add_argument("master", help="path inside the book folder")
     m.add_argument("--size", type=int, default=None, help="square size in px; default is art.master_px in book.yaml")
     m.add_argument("--keep-paper", action="store_true", help="do not correct the paper tone")
+    m.add_argument("--shrink", type=float, default=None, help="make the picture this percent of its size, standing on the bottom edge")
     m.add_argument("--fade-top", type=float, default=None, help="fade the picture into blank paper above this percent of the height")
     m.set_defaults(fn=cmd_promote)
     cl = sub.add_parser("clear")
