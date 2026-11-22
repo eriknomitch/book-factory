@@ -15,6 +15,7 @@ One file per decision. A record states the context, the decision, and the conseq
 | [0007](0007-generated-artwork-through-an-image-api.md) | Generated artwork through an image API | Accepted | 2026-11-22 |
 | [0008](0008-square-8-5-inch-trim-for-helpful-little-tricks.md) | Square 8.5 inch trim for Helpful Little Tricks | Accepted | 2026-11-22 |
 | [0009](0009-fredoka-typeface-for-helpful-little-tricks.md) | Fredoka typeface for Helpful Little Tricks | Accepted | 2026-11-22 |
+| [0010](0010-artwork-requests-only-through-the-art-tool.md) | Artwork requests only through the art tool | Accepted | 2026-11-22 |
 
 ## Statuses
 

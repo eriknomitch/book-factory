@@ -9,6 +9,7 @@ Facts gathered from official documentation. Each note states the date it was che
 | [2026-11-21 Tooling comparison](2026-11-21-tooling-comparison.md) | Design apps and code libraries for print PDF and fixed-layout EPUB |
 | [2026-11-22 Build environment](2026-11-22-build-environment.md) | What runs in a Claude Code cloud session: WeasyPrint, EPUBCheck, fonts, Git LFS, and what was tested |
 | [2026-11-22 Image generation APIs](2026-11-22-image-generation-apis.md) | Image models compared for picture-book artwork, and what was measured through OpenRouter |
+| [2026-11-22 Cloud session re-check](2026-11-22-cloud-session-recheck.md) | A fresh cloud session: the OpenRouter plugin for Claude Code, the key, Git LFS, and what image models accept. Supersedes part of the build environment note. |
 
 ## How these notes were produced
 

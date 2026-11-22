@@ -2,6 +2,8 @@
 
 Checked: 2026-11-22. Method: commands run in a cloud session on the `book-factory` environment. Figures are what those commands printed.
 
+Superseded in part by the [re-check of a fresh session](2026-11-22-cloud-session-recheck.md), for the OpenRouter key variable, the setup script, and Git LFS.
+
 ## Summary
 
 Everything the pipeline needs runs in the cloud container. The only thing that had to be supplied from outside was an image API key.
