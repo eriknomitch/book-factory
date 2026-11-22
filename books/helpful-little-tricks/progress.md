@@ -55,6 +55,15 @@ Smaller choices, not worth an ADR each:
 
 ## Log
 
+### 2026-11-22: tooling after the pilot
+
+No pages were added and no image was requested.
+
+- The masters were pointer files when this session started: the setup script's Git LFS step had failed. They were pulled by hand and the build gave the same result as the pilot, 52 checks passed and 2 failed for page count. The setup script was changed. A fresh session has not yet confirmed it ([re-check note](../../docs/research/2026-11-22-cloud-session-recheck.md)).
+- `factory.art` now asks OpenRouter what a model accepts before it sends a request, and `python3 -m factory.art model` prints it.
+- The owner decided that artwork is requested only through `factory.art`, and that the OpenRouter plugin is used for lookups ([ADR 0010](../../docs/adrs/0010-artwork-requests-only-through-the-art-tool.md)).
+- The account showed US$15.00 of credit bought and US$1.86 used.
+
 ### 2026-11-22: setup and two-lesson pilot
 
 Done:

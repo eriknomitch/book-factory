@@ -17,10 +17,18 @@ The agent reads the book's `progress.md` first. It says what is finished, what i
 | Need | Where it comes from | If it is missing |
 |---|---|---|
 | WeasyPrint, fontTools, EPUBCheck | The cloud environment's setup script | Run `pip install -r requirements.txt`, and install EPUBCheck to `/opt/epubcheck` from its GitHub release |
-| An OpenRouter key | A network secret for `openrouter.ai` on the cloud environment, or the `OPENROUTER_API_KEY` variable | Ask the owner. Never ask for the key in chat. |
-| Master artwork | Git LFS | `git lfs pull` |
+| An OpenRouter key | A network secret for `openrouter.ai` on the cloud environment. The proxy adds it to requests, and the `OPENROUTER_API_KEY` variable there holds a placeholder. Outside a cloud session, the variable holds the key. | Ask the owner. Never ask for the key in chat. |
+| Master artwork | Git LFS, pulled by the setup script | `git lfs pull`. A master that is a few lines of text is a pointer that was not pulled. |
+| The OpenRouter plugin | The setup script | `claude plugin install openrouter --marketplace OpenRouterTeam/skills`. It loads when Claude Code next starts. Nothing in the build needs it. |
 
-What was tested, and how, is in the [build environment note](research/2026-11-22-build-environment.md).
+If `git lfs pull` fails with "Git credentials not found", an earlier failed pull has left a setting behind. Remove it and pull again:
+
+```
+git config --unset-all "lfs.$(git remote get-url origin).git/info/lfs.access"
+git lfs pull
+```
+
+What was tested, and how, is in the [build environment note](research/2026-11-22-build-environment.md) and the [re-check of a fresh session](research/2026-11-22-cloud-session-recheck.md).
 
 ## Layout of a book folder
 
@@ -70,6 +78,12 @@ python3 -m factory.art page <book> lessons/<slug>:benefit --count 2
 ```
 
 Look at every draft with the review checklist below. If a draft fails, change the prompt and draft again. Do not render a failed draft at 4K hoping it improves.
+
+The tool asks OpenRouter what the model accepts and sends only that. A resolution, aspect ratio, or number of references the model would refuse stops the run before anything is spent. To see what a model accepts and costs:
+
+```
+python3 -m factory.art model <model>
+```
 
 ### 3. Render the approved draft at 4K
 
@@ -144,6 +158,26 @@ Printer profiles are in `factory/profiles.yaml`. Their figures come from the [pr
 Each image request is logged in `art/spend.csv`. `python3 -m factory.art spend <book>` prints the total. The tool stops at `art.budget_usd` in `book.yaml`. Raising the budget is the owner's decision.
 
 A finished page cost about US$0.30 in the pilot. OpenRouter refuses parallel requests when the account's credit is low. The tool waits and retries.
+
+The budget is the book's limit. The credit on the OpenRouter account is a separate limit, and it can run out first. In a cloud session this prints the credit bought and used:
+
+```
+curl -s -H "Authorization: Bearer proxy-injected" https://openrouter.ai/api/v1/credits
+```
+
+## The OpenRouter plugin
+
+The plugin `openrouter@openrouter` adds skills for the OpenRouter platform to Claude Code. What it holds and how it behaves in a cloud session is in the [re-check note](research/2026-11-22-cloud-session-recheck.md). The rule for using it is [ADR 0010](adrs/0010-artwork-requests-only-through-the-art-tool.md).
+
+| Use it for | Skill |
+|---|---|
+| Finding a model's exact id, and comparing models and prices | `openrouter-models` |
+| Rankings of image models, as evidence for a research note | `openrouter-benchmarks` |
+| Listing image models and their parameters | `openrouter-images`, its `discover.ts` script only. `python3 -m factory.art model` gives the same for one model. |
+
+Do not use its `generate.ts` or `edit.ts` scripts for a book's artwork. Those requests are not counted against the budget, are not logged, and carry neither the style text nor the references.
+
+The plugin's scripts are TypeScript and call the API with Node's own `fetch`. In a cloud session that needs `NODE_USE_ENV_PROXY=1` in front of the command, according to the container's proxy notes. This has not been tried.
 
 ## What only the owner can do
 

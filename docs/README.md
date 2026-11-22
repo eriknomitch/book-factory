@@ -20,8 +20,8 @@ Documentation shared by every book in the factory. Documentation for a single bo
 
 ## Current state (2026-11-22)
 
-- Research is filed for print requirements, ebook requirements, tooling, the build environment, and image generation APIs.
-- ADRs 0001 to 0009 are accepted. 0006 lets an agent make a book's decisions and record them.
+- Research is filed for print requirements, ebook requirements, tooling, the build environment, image generation APIs, and a re-check of the cloud session.
+- ADRs 0001 to 0010 are accepted. 0006 lets an agent make a book's decisions and record them.
 - The build exists, in `factory/` at the repository root. It makes an interior PDF per printer profile and a fixed-layout EPUB, and runs the checks listed in the runbook.
 - One book is in progress: [Helpful Little Tricks](../books/helpful-little-tricks/README.md). A pilot of two lessons is built. See its [progress.md](../books/helpful-little-tricks/progress.md).
 - Not built: covers, CMYK output for IngramSpark, and anything for reflowable books.

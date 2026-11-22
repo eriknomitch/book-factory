@@ -21,11 +21,12 @@ python3 -m factory.art page <book> lessons/<slug>:trick   Draft an illustration 
 python3 -m factory.art finalize <book> <target> <draft>   Re-render an approved draft at 4K
 python3 -m factory.art promote <book> <candidate> <path>  Make a reviewed 4K image a master
 python3 -m factory.art spend <book>                       Image spend so far
+python3 -m factory.art model [<model>]                    What an image model accepts and costs
 ```
 
 There is no linter and no test suite. The build's checks are the tests: `python3 -m factory.build <book>` exits 1 if any fails.
 
-The cloud environment's setup script installs WeasyPrint, fontTools, and EPUBCheck. If a tool is missing, see "What a session needs" in the runbook. Image requests need the OpenRouter key that is saved on the cloud environment. The key is added by the network proxy and is not visible in the container.
+The cloud environment's setup script installs WeasyPrint, fontTools, EPUBCheck, and the OpenRouter plugin for Claude Code, and pulls the artwork from Git LFS. If a tool is missing, or a master image turns out to be a few lines of text, see "What a session needs" in the runbook. Image requests need the OpenRouter key that is saved on the cloud environment. The key is added by the network proxy and is not visible in the container. The `OPENROUTER_API_KEY` variable holds a placeholder, not the key.
 
 ## You may decide. Record it.
 
@@ -43,6 +44,7 @@ When something only the owner can supply is missing, carry on with everything el
 
 ## While working
 
+- Make and edit artwork only with `factory.art`. The OpenRouter plugin has an image skill that offers itself when an illustration is asked for. Do not use it for a book: it skips the budget, the spend ledger, the style text, and the reference images ([ADR 0010](docs/adrs/0010-artwork-requests-only-through-the-art-tool.md)). The plugin is for looking things up, as described in the runbook.
 - Look at every image you generate before using it. A script cannot tell whether an arrow turns the right way or a hand has five fingers. Use the review checklist in the runbook.
 - Send the owner preview images as spreads are finished. Previews are written to `books/<book>/previews/` by every build.
 - Add to `progress.md`, commit, and push after each finished lesson. The container is temporary.
@@ -76,4 +78,5 @@ All cross-references are relative Markdown links, and files in `books/` and `doc
 - ADRs 0002 and 0003 are factory decisions but were written for the first book: 0002 uses "lesson" as the unit of content, 0003 gives pixel sizes for an 8.5 x 8.5 in trim, and both link into `books/helpful-little-tricks/`. The build code has the same limit: `factory/book.py` knows lessons with a "trick" and a "benefit" page, and nothing else.
 - ADR 0004 expects fonts embedded in full. WeasyPrint 70.0 subsets them even with `full_fonts=True`. They are embedded, which is what the printers require.
 - The research so far covers picture books only (fixed-layout EPUB, full-page artwork with bleed). Reflowable, text-heavy books have not been researched.
+- `.claude/settings.json` turns on the OpenRouter plugin, but a cloud session does not load plugins from that file. In cloud sessions the plugin comes from the environment's setup script. As of 2026-11-22 that has not been seen to work in a fresh session ([re-check note](docs/research/2026-11-22-cloud-session-recheck.md)).
 - `books/helpful-little-tricks/cover.md` proposes a square cover with cookies in the jar and no lettering in the art. The cover image the owner made is portrait, has toy bricks in the jar, and has the title painted in.

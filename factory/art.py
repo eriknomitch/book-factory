@@ -22,6 +22,9 @@ Usage:
     python3 -m factory.art paper BOOK MASTER
         Makes the blank paper image for text-only pages from the empty top of a master.
     python3 -m factory.art spend BOOK
+    python3 -m factory.art model [ID]
+        What an image model accepts and what it costs, per provider. Needs no key
+        and spends nothing. The same lookup decides what each request sends.
 """
 from __future__ import annotations
 
@@ -30,6 +33,7 @@ import base64
 import concurrent.futures
 import csv
 import datetime
+import functools
 import io
 import os
 import sys
@@ -89,18 +93,66 @@ def as_data_url(path: Path, max_side: int = 1536) -> str:
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
-def call(prompt: str, refs: list[Path], model: str, resolution: str, aspect: str, quality: str | None):
-    payload = {"model": model, "prompt": prompt, "aspect_ratio": aspect}
-    if model.startswith("openai/"):
-        # OpenAI image models take a quality tier, not a resolution tier
-        payload["quality"] = quality or "high"
-        payload["output_format"] = "png"
-    else:
+@functools.lru_cache(maxsize=None)
+def endpoints(model: str) -> list:
+    """What each provider of an image model accepts and charges. This lookup is public."""
+    r = requests.get(f"{API}/models/{model}/endpoints", timeout=60)
+    if r.status_code == 404:
+        sys.exit(f"No such image model: {model}. The list is at {API}/models")
+    r.raise_for_status()
+    return r.json().get("endpoints") or []
+
+
+def accepted(model: str) -> dict:
+    """The parameters a model accepts, merged over its providers."""
+    merged: dict = {}
+    for e in endpoints(model):
+        for name, spec in (e.get("supported_parameters") or {}).items():
+            have = merged.setdefault(name, dict(spec))
+            if spec.get("type") == "enum":
+                have["values"] = have["values"] + [v for v in spec["values"] if v not in have["values"]]
+            elif spec.get("type") == "range":
+                have["max"] = max(have["max"], spec["max"])
+    return merged
+
+
+def build_payload(prompt: str, refs: list[Path], model: str, resolution: str, aspect: str, quality: str | None) -> dict:
+    """The request for one image, holding only parameters the model accepts.
+
+    Models differ: on 2026-11-22 the Gemini and Flux models took a resolution tier
+    and the OpenAI models took a quality tier instead. The model's own parameter
+    list decides, so a value the model would refuse stops the run before any spend.
+    """
+    params = accepted(model)
+
+    def takes(name: str, value: str) -> bool:
+        spec = params.get(name)
+        if spec is None:
+            return False
+        if spec.get("type") == "enum" and value not in spec["values"]:
+            sys.exit(f"{model} does not accept {name} {value!r}. It accepts: {', '.join(spec['values'])}")
+        return True
+
+    payload = {"model": model, "prompt": prompt}
+    if takes("aspect_ratio", aspect):
+        payload["aspect_ratio"] = aspect
+    if takes("resolution", resolution):
         payload["resolution"] = resolution
+    if "quality" in params and (quality or "resolution" not in params) and takes("quality", quality or "high"):
+        payload["quality"] = quality or "high"
+    if "png" in params.get("output_format", {}).get("values", []):
+        payload["output_format"] = "png"
     if refs:
+        most = params.get("input_references", {}).get("max", 0)
+        if len(refs) > most:
+            sys.exit(f"{model} takes at most {most} reference images. {len(refs)} were given.")
         payload["input_references"] = [
             {"type": "image_url", "image_url": {"url": as_data_url(r)}} for r in refs
         ]
+    return payload
+
+
+def call(payload: dict):
     # In cloud sessions the network proxy injects the real key; the variable is
     # only read when the tool runs somewhere without that proxy.
     key = os.environ.get("OPENROUTER_API_KEY", "proxy-injected")
@@ -117,7 +169,7 @@ def call(prompt: str, refs: list[Path], model: str, resolution: str, aspect: str
         if r.status_code in (400, 401, 402, 403) and not in_flight:
             break  # a retry cannot fix these
         time.sleep(20 if in_flight else 10 * (attempt + 1))
-    raise RuntimeError(f"Image API failed ({model}) {last}")
+    raise RuntimeError(f"Image API failed ({payload['model']}) {last}")
 
 
 def page_spec(book: str, target: str) -> tuple[str, dict]:
@@ -165,13 +217,14 @@ def cmd_generate(a) -> None:
         sys.exit(f"Art budget used up: ${total:.2f} of ${cap:.2f}. Raising it is the owner's decision.")
     prompt = getattr(a, "prompt_text", None) or Path(a.prompt_file).read_text().strip()
     refs = [Path(r) for r in a.ref]
+    payload = build_payload(prompt, refs, a.model, a.resolution, a.aspect, a.quality)
     out_dir = REPO / "build" / a.book / "art" / a.name
     out_dir.mkdir(parents=True, exist_ok=True)
     existing = len(list(out_dir.glob("*.png")))
     tag = a.model.split("/")[-1]
 
     def one(i: int):
-        data, cost = call(prompt, refs, a.model, a.resolution, a.aspect, a.quality)
+        data, cost = call(payload)
         im = Image.open(io.BytesIO(data)).convert("RGB")
         out = out_dir / f"{existing + i + 1:02}-{tag}-{a.resolution}.png"
         im.save(out)
@@ -255,6 +308,24 @@ def cmd_spend(a) -> None:
     print(f"${spent(a.book):.2f} of ${budget(a.book):.2f}")
 
 
+def cmd_model(a) -> None:
+    def show(spec: dict) -> str:
+        if spec.get("type") == "enum":
+            return " | ".join(spec["values"])
+        if spec.get("type") == "range":
+            return f"{spec['min']} to {spec['max']}"
+        return "accepted"
+
+    print(a.model)
+    for e in endpoints(a.model):
+        print(f"\n  Provider: {e.get('provider_name')}")
+        for name, spec in (e.get("supported_parameters") or {}).items():
+            print(f"    {name}: {show(spec)}")
+        for line in e.get("pricing") or []:
+            variant = f" at {line['variant']}" if line.get("variant") else ""
+            print(f"    price: US${line['cost_usd']:g} per {line['unit']} of {line['billable']}{variant}")
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -298,6 +369,9 @@ def main() -> None:
     s = sub.add_parser("spend")
     s.add_argument("book")
     s.set_defaults(fn=cmd_spend)
+    md = sub.add_parser("model")
+    md.add_argument("model", nargs="?", default=DEFAULT_MODEL)
+    md.set_defaults(fn=cmd_model)
     a = p.parse_args()
     a.fn(a)
 

@@ -1,4 +1,12 @@
 {
+  "extraKnownMarketplaces": {
+    "openrouter": {
+      "source": {
+        "source": "github",
+        "repo": "OpenRouterTeam/skills"
+      }
+    }
+  },
   "enabledPlugins": {
     "openrouter@openrouter": true
   }
