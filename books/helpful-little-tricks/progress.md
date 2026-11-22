@@ -10,7 +10,7 @@ Last updated: 2026-11-22.
 |---|---|
 | Stage | Complete in draft, and reviewed from the top down in four stages. The owner's text and the owner's steps remain. |
 | Pages | 66: title page, "This book belongs to", a note for grown-ups, 60 lesson pages, a chart of the thirty tricks on two pages, and notes for grown-ups |
-| Build | Runs. 794 checks pass. 2 fail, both because the author name and the copyright line are empty in [book.yaml](book.yaml). |
+| Build | Runs. 797 checks pass and none fail. |
 | Files built | Interior PDF and cover PDF for Lulu hardcover and for KDP paperback, a fixed-layout EPUB, and a square ebook cover image |
 | Image spend | US$12.46 of a US$60 budget, 148 requests. The OpenRouter account had US$1.63 of credit left on 2026-11-22. |
 | Review | A top-down [review and plan](reviews/2026-11-22-top-down/review.md) was written on 2026-11-22. The owner approved the plan the same day, and all four stages were carried out. Its [outcome](reviews/2026-11-22-top-down/outcome.md) says what changed, what did not, and what is open. |
@@ -20,7 +20,7 @@ Last updated: 2026-11-22.
 
 ![Cover for the Lulu hardcover](previews/cover-lulu-hardcover.jpg)
 
-The book is not publishable yet. Two checks fail, and no printer, store, or reader has seen it.
+The book is not publishable yet. Every check passes, but no printer, store, or reader has seen it.
 
 ## Next
 
@@ -65,6 +65,7 @@ Made by an agent under [ADR 0006](../../docs/adrs/0006-agents-decide-under-deleg
 | 2026-11-22 | Approved by the owner: where a trick lives in letters, the build sets them on the picture | [ADR 0017](../../docs/adrs/0017-words-on-pictures-are-set-as-live-type.md) |
 | 2026-11-22 | Approved by the owner: the front cover gains small pictures from inside, the back names three sayings and says "Ages 4 to 8" | [ADR 0018](../../docs/adrs/0018-cover-with-pictures-from-inside-for-helpful-little-tricks.md) |
 | 2026-11-22 | Approved by the owner: each lesson has its number in a badge, and its right-hand page has a "Your turn" line | [ADR 0019](../../docs/adrs/0019-numbered-lessons-and-a-line-for-the-child.md) |
+| 2026-11-22 | Asked for by the owner: the lessons run from the easiest and most needed to the most advanced. An agent placed each lesson. | [ADR 0021](../../docs/adrs/0021-lessons-ordered-from-easiest-to-most-advanced-for-helpful-little-tricks.md) |
 
 Smaller choices, not worth an ADR each:
 
@@ -95,9 +96,18 @@ Smaller choices, not worth an ADR each:
 | Kerning is off on the ROY G. BIV and planets pages | The typeface pulls a capital V into the letter or space before it |
 | The sayings made of first letters have no full stop | Three of the four had none |
 | The title page child was made 15% smaller | The author line did not fit above the child's hair |
-| The cover uses the jar picture from the first lesson, not a new painting | It is the hero cover.md proposed, and it was already reviewed |
+| The cover uses the jar picture from "Righty tighty", not a new painting | It is the hero cover.md proposed, and it was already reviewed |
 
 ## Log
+
+### 2026-11-22: lessons re-ordered from easiest to most advanced
+
+No picture was changed and no image was requested.
+
+- At the owner's request, the thirty lessons were put in a new order, from everyday habits to facts from school ([ADR 0021](../../docs/adrs/0021-lessons-ordered-from-easiest-to-most-advanced-for-helpful-little-tricks.md)). Hand washing is now number 1 and the planets are still number 30.
+- The numbers in the notes on page 66 were changed to match. The note on page 3 now says the tricks start easy and grow harder.
+- The build passes 797 checks and fails none. The owner's author name and copyright line are now in `book.yaml`.
+- The place of each lesson is an agent's judgment. The owner should look at the order in the [contact sheet](previews/contact-sheet.jpg).
 
 ### 2026-11-22: the review process kept as a skill
 

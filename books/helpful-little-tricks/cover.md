@@ -12,7 +12,7 @@ The cover design was decided in [ADR 0018](../../docs/adrs/0018-cover-with-pictu
 
 | Part | What is on it |
 |---|---|
-| Front | The title, the catchphrase with "30" in a yellow badge, and room for the author, set as on the title page. Below them, the child holding up the jar lid, from the first lesson. Around the child, five small pictures cut from the lesson pages: the rainbow, an elephant in underpants, planets, a camel, and a tied shoe. |
+| Front | The title, the catchphrase with "30" in a yellow badge, and room for the author, set as on the title page. Below them, the child holding up the jar lid, from the "Righty tighty" lesson. Around the child, five small pictures cut from the lesson pages: the rainbow, an elephant in underpants, planets, a camel, and a tied shoe. |
 | Spine | Empty. 66 pages is below both printers' minimum for spine text. |
 | Back | "Tricky things made easy.", three sayings in red, two short paragraphs for the adult buying the book, "Ages 4 to 8", and six small pictures from inside in two rows. The barcode area is left clear. |
 | Ebook cover | The front panel alone, square, 2560 px |
@@ -79,7 +79,7 @@ Checked 2026-11-22. The owner's cover is in [images/cover/](images/cover/): `cov
 #### Why the hero is the jar lid
 
 - A child facing the reader shows their palm, so the "L" made by their left hand reads backwards to the reader. The interior art draws the hands from the child's own viewpoint, which a cover portrait cannot do.
-- The prompt asks for no arrows and no twisting motion, because a lid drawn turning the wrong way would contradict the first lesson.
+- The prompt asks for no arrows and no twisting motion, because a lid drawn turning the wrong way would contradict the "Righty tighty" lesson.
 
 ### Image generator prompt, not used
 

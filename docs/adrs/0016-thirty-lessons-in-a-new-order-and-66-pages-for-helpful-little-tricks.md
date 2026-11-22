@@ -1,6 +1,6 @@
 # 0016. Thirty lessons in a new order, and 66 pages, for Helpful Little Tricks
 
-- Status: Accepted
+- Status: Accepted. Its order of lessons is superseded by [0021](0021-lessons-ordered-from-easiest-to-most-advanced-for-helpful-little-tricks.md).
 - Date: 2026-11-22
 - Decided by: the owner, who approved an agent's plan. Supersedes [0011](0011-thirty-lessons-and-64-pages-for-helpful-little-tricks.md).
 
