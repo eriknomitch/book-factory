@@ -1,0 +1,55 @@
+# Helpful Little Tricks: everything the build needs to know about this book.
+title: Helpful Little Tricks
+title_lines: ["Helpful", "Little *Tricks*"]     # as set on the title page; *word* takes the accent colour
+subtitle: 30 Tricks That Stick for Life!        # a leading number is set in a round badge
+language: en
+identifier: urn:uuid:6f0f4a0e-6a1c-4d0b-9a55-0c1d4f3f2b11   # replaced by the ISBN when one exists
+
+# Trim size in inches (ADR 0008)
+trim: {width: 8.5, height: 8.5}
+
+# Typeface (ADR 0009). The file lives in fonts/ with its license.
+font:
+  family: Fredoka
+  bold: Fredoka-SemiBold.ttf
+  regular: Fredoka-Regular.ttf
+
+colors:
+  paper: "#fbf4e9"      # every master is corrected to this tone when it is promoted
+  blue: "#1f55a5"
+  red: "#d8362b"
+  yellow: "#f7c531"
+
+# Printer profiles to build, defined in factory/profiles.yaml. Previews come from the first.
+printers: [lulu-hardcover, kdp-paperback]
+
+# Type positions in inches from the top-left of the trimmed page; sizes in points.
+layout:
+  side_margin: 0.6
+  headline_top: 0.55
+  headline_pt: 44
+  headline_leading: 1.08
+  caption_margin: 0.7
+  caption_top: 1.97
+  caption_pt: 21
+  title_top: 0.6
+  title_pt: 88
+  subtitle_top: 3.15
+  subtitle_pt: 26
+
+art:
+  budget_usd: 60          # the image tool refuses to spend past this; raising it is the owner's decision
+  master_px: 2700         # square masters; 8.75 in at 300 ppi needs 2625
+  model: google/gemini-nano-banana-2.1
+  paper: art/paper.jpg    # blank paper, the background of text-only pages
+  clear_top: 40           # percent asked for in the prompt; models overshoot, and the type needs about 31
+  references:             # sent with every page so the child and the painting style stay the same
+    - art/references/character-sheet.jpg
+    - art/references/child-with-jar.jpg
+    - art/references/jar-diagram.jpg
+
+# Page order: front matter, then one entry per lesson folder under lessons/.
+pages:
+  - title-page
+  - lesson: righty-tighty
+  - lesson: left-hand-l
