@@ -7,8 +7,8 @@ identifier: urn:uuid:6f0f4a0e-6a1c-4d0b-9a55-0c1d4f3f2b11   # replaced by the IS
 
 # Text only the owner can supply. The build fails its "owner" checks while author or copyright is empty.
 owner:
-  author: ""        # as it should appear on the title page and the cover
-  copyright: ""     # the copyright line, printed on the copyright page
+  author: "Erik Nomitch"        # as it should appear on the title page and the cover
+  copyright: "2027"     # the copyright line, printed on the copyright page
   rights: ""        # any further legal text for the copyright page
   dedication: ""    # optional
 
