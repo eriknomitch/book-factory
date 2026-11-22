@@ -161,6 +161,14 @@ labels:
 
 Add an entry to `progress.md`, commit the lesson with its masters and previews, and push. The container is temporary, and a pushed commit is the only thing that survives it. Send the owner the new spread.
 
+## Reviewing a book
+
+The loop above makes pages. It does not ask whether the book is good. Once a book has pages, review it from the top down with the `review-book` skill in [.claude/skills/review-book/](../.claude/skills/review-book/SKILL.md) ([ADR 0020](adrs/0020-books-are-reviewed-top-down-in-four-stages.md)).
+
+- It works in four stages: the whole book and a plan the owner approves, the top-level changes, the parts, the small details.
+- Each review is filed in `books/<book>/reviews/YYYY-MM-DD-topic/`.
+- Its scripts are useful outside a review as well: `quick_pages.py` renders a few pages in seconds, `zoom.py` cuts a region of a master with inch rulers, `art_room.py` shows how much clear paper each page has, and `kerning_scan.py` finds letter pairs the typeface pulls too close.
+
 ## Front matter, back matter, and the owner's text
 
 A page under `matter/` uses one of three templates.

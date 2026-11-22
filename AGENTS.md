@@ -12,6 +12,7 @@ A "book factory": shared tooling and documentation for producing books, plus one
 
 1. Read the book's `progress.md`. It says what is finished, what is next, and what is waiting on the owner.
 2. Follow [docs/producing-a-book.md](docs/producing-a-book.md). It has the working loop, the artwork review checklist, and the list of what the build checks.
+3. To review or improve a book that already has pages, use the `review-book` skill in [.claude/skills/review-book/](.claude/skills/review-book/SKILL.md) ([ADR 0020](docs/adrs/0020-books-are-reviewed-top-down-in-four-stages.md)). It works in four stages, from the whole book down to the small details, and files each review in the book's `reviews/` folder.
 
 ## Commands
 

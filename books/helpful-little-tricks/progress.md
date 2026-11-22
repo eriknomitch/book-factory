@@ -99,6 +99,14 @@ Smaller choices, not worth an ADR each:
 
 ## Log
 
+### 2026-11-22: the review process kept as a skill
+
+No page was changed and no image was requested.
+
+- At the owner's request, the process of the top-down review was written as a skill, [.claude/skills/review-book/](../../.claude/skills/review-book/SKILL.md), for any book in `books/` ([ADR 0020](../../docs/adrs/0020-books-are-reviewed-top-down-in-four-stages.md)). It holds the four stages, templates for the four review documents, and seven scripts. It holds nothing about this book.
+- Each script was run against this book and ran without error.
+- The skill has not been used on a second book, and has not been run from start to finish by an agent that did not write it.
+
 ### 2026-11-22: top-down review, stages 3 and 4
 
 Stage 3, the parts. Each lesson was asked whether a parent can teach it from the page, whether the picture carries the trick, and whether the right-hand page is worth its space.

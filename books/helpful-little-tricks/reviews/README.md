@@ -2,6 +2,8 @@
 
 Reviews of the whole book. Each review has its own folder, named `YYYY-MM-DD-topic`, and is not rewritten once its plan is approved. A later review gets a new folder.
 
+A review is carried out with the `review-book` skill in [.claude/skills/review-book/](../../../.claude/skills/review-book/SKILL.md), which was written from the first review here ([ADR 0020](../../../docs/adrs/0020-books-are-reviewed-top-down-in-four-stages.md)).
+
 A review judges and proposes. It makes no decision by itself: what is carried out is recorded as ADRs in [docs/adrs/](../../../docs/adrs/README.md) and in the book's [progress.md](../progress.md).
 
 | Date | Review | Status |
