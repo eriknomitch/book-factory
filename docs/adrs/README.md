@@ -16,6 +16,11 @@ One file per decision. A record states the context, the decision, and the conseq
 | [0008](0008-square-8-5-inch-trim-for-helpful-little-tricks.md) | Square 8.5 inch trim for Helpful Little Tricks | Accepted | 2026-11-22 |
 | [0009](0009-fredoka-typeface-for-helpful-little-tricks.md) | Fredoka typeface for Helpful Little Tricks | Accepted | 2026-11-22 |
 | [0010](0010-artwork-requests-only-through-the-art-tool.md) | Artwork requests only through the art tool | Accepted | 2026-11-22 |
+| [0011](0011-thirty-lessons-and-64-pages-for-helpful-little-tricks.md) | Thirty lessons and 64 pages for Helpful Little Tricks | Accepted | 2026-11-22 |
+| [0012](0012-lulu-hardcover-and-kdp-paperback-for-helpful-little-tricks.md) | Lulu hardcover and KDP paperback for Helpful Little Tricks | Accepted | 2026-11-22 |
+| [0013](0013-one-fixed-layout-epub-for-four-stores.md) | One fixed-layout EPUB for Apple Books, Kindle, Google Play Books, and Kobo | Accepted | 2026-11-22 |
+| [0014](0014-cover-for-helpful-little-tricks.md) | Cover for Helpful Little Tricks | Accepted | 2026-11-22 |
+| [0015](0015-declare-ai-generated-artwork.md) | Declare the artwork as AI-generated wherever a store asks | Accepted | 2026-11-22 |
 
 ## Statuses
 

@@ -19,9 +19,11 @@ Usage:
     python3 -m factory.art clear BOOK TARGET IMAGE [IMAGE ...]
         How much of the page's text area a draft or a render has painted, measured
         the way the build measures a master. Spends nothing.
-    python3 -m factory.art promote BOOK CANDIDATE MASTER
+    python3 -m factory.art promote BOOK CANDIDATE MASTER [--fade-top PERCENT]
         Corrects the paper tone to the book's paper colour, resizes to the master
-        size, and saves a JPEG inside the book folder.
+        size, and saves a JPEG inside the book folder. --fade-top fades the picture
+        into blank paper above that height, for a render that let a tree trunk or a
+        wall grow up into the headline area when its draft had stopped short.
     python3 -m factory.art paper BOOK MASTER
         Makes the blank paper image for text-only pages from the empty top of a master.
     python3 -m factory.art spend BOOK
@@ -282,6 +284,17 @@ def cmd_clear(a) -> None:
     sys.exit(1 if bad else 0)
 
 
+def fade_top(im: Image.Image, paper: Image.Image, percent: float) -> Image.Image:
+    """Blank paper above (percent - 5)% of the height, the untouched picture below percent%, a soft ramp between."""
+    import numpy as np
+    h = im.height
+    y = np.arange(h, dtype=np.float32) / h * 100
+    ramp = np.clip((y - (percent - 5)) / 5, 0, 1)
+    ramp = ramp * ramp * (3 - 2 * ramp)  # ease in and out, like a wash running dry
+    mask = Image.fromarray((np.repeat(ramp[:, None], im.width, axis=1) * 255).astype(np.uint8))
+    return Image.composite(im, paper.resize(im.size, Image.LANCZOS), mask)
+
+
 def cmd_promote(a) -> None:
     """Copy a reviewed candidate into the book as a master (JPEG, quality 95, full chroma)."""
     cfg = yaml.safe_load((book_dir(a.book) / "book.yaml").read_text())
@@ -293,6 +306,8 @@ def cmd_promote(a) -> None:
     if not a.keep_paper:
         im = match_paper(im, cfg["colors"]["paper"])
     im = im.resize((size, size), Image.LANCZOS)
+    if a.fade_top:
+        im = fade_top(im, Image.open(book_dir(a.book) / cfg["art"]["paper"]).convert("RGB"), a.fade_top)
     dst.parent.mkdir(parents=True, exist_ok=True)
     im.save(dst, "JPEG", quality=95, subsampling=0)
     print(f"{dst.relative_to(REPO)}  {im.size[0]}x{im.size[1]}  {dst.stat().st_size / 1e6:.1f} MB")
@@ -378,6 +393,7 @@ def main() -> None:
     m.add_argument("master", help="path inside the book folder")
     m.add_argument("--size", type=int, default=None, help="square size in px; default is art.master_px in book.yaml")
     m.add_argument("--keep-paper", action="store_true", help="do not correct the paper tone")
+    m.add_argument("--fade-top", type=float, default=None, help="fade the picture into blank paper above this percent of the height")
     m.set_defaults(fn=cmd_promote)
     cl = sub.add_parser("clear")
     cl.add_argument("book")
