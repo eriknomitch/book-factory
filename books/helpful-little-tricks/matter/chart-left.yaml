@@ -1,0 +1,12 @@
+# The left half of the ending: a chart of the first fifteen tricks.
+# The small pictures, names and crops come from `chart` in each lesson.yaml.
+template: chart
+nav_label: Now you know thirty tricks!
+headline: |
+  Now you know
+  *thirty* tricks!
+first: 1
+last: 15
+alt: >-
+  A chart of tricks one to fifteen. Each has a small picture from its page, its
+  number, its name, and an empty star to color in.

@@ -8,12 +8,12 @@ Last updated: 2026-11-22.
 
 | | |
 |---|---|
-| Stage | Complete in draft: all 30 lessons, front matter, closing page, and covers are built. The owner's text and the owner's steps remain. |
-| Pages | 64: title page, "This book belongs to", a note for grown-ups, 60 lesson pages, closing page |
-| Build | Runs. 601 checks pass. 2 fail, both because the author name and the copyright line are empty in [book.yaml](book.yaml). |
+| Stage | Complete in draft, and under review. Stage 2 of the top-down review, the top-level changes, is done. Stages 3 and 4 remain: the spreads one by one, then the small details. The owner's text and the owner's steps remain after that. |
+| Pages | 66: title page, "This book belongs to", a note for grown-ups, 60 lesson pages, a chart of the thirty tricks on two pages, and notes for grown-ups |
+| Build | Runs. 790 checks pass. 2 fail, both because the author name and the copyright line are empty in [book.yaml](book.yaml). |
 | Files built | Interior PDF and cover PDF for Lulu hardcover and for KDP paperback, a fixed-layout EPUB, and a square ebook cover image |
-| Image spend | US$11.93 of a US$60 budget, 142 requests. The OpenRouter account had US$2.84 of credit left. |
-| Review | A top-down [review and plan](reviews/2026-11-22-top-down/review.md) was written on 2026-11-22. The owner approved the plan the same day. Stage 2 is under way. |
+| Image spend | US$12.28 of a US$60 budget, 146 requests. The OpenRouter account had US$1.81 of credit left after stage 2. |
+| Review | A top-down [review and plan](reviews/2026-11-22-top-down/review.md) was written on 2026-11-22. The owner approved the plan the same day. Stage 2 is done. |
 | Previews | [previews/](previews/contact-sheet.jpg) |
 
 ![All spreads](previews/contact-sheet.jpg)
@@ -24,7 +24,7 @@ The book is not publishable yet. Two checks fail, and no printer, store, or read
 
 ## Next
 
-0. The agent carries out the approved [plan](reviews/2026-11-22-top-down/review.md) in stages 2 to 4.
+0. The agent carries out stages 3 and 4 of the approved [plan](reviews/2026-11-22-top-down/review.md).
 1. The owner fills in `owner` in [book.yaml](book.yaml): author, copyright line, any further legal text, and a dedication if wanted. Then run the build. It should report no failed check.
 2. The owner looks through the previews and says what to change. Every page was reviewed by the agent that made it, and by nobody else.
 3. Upload the interior and cover PDFs to each printer's previewer and read what it reports. Order a printed proof.
@@ -39,27 +39,32 @@ The book is not publishable yet. Two checks fail, and no printer, store, or read
 | Copyright line and any legal text | Page 2. A line about the AI-made illustrations belongs here ([ADR 0015](../../docs/adrs/0015-declare-ai-generated-artwork.md)). Its wording is the owner's. |
 | Dedication | Optional. Printed on page 2 if given. |
 | A look at every spread | The lessons, their wording, and the pictures were chosen and reviewed by an agent |
-| The back cover text | Written by an agent for buyers. The owner may want other words. |
+| The back cover text | Rewritten by an agent after the review: three sayings, how the book is used, and "Ages 4 to 8". The owner may want other words. |
+| The notes for grown-ups on the last page | Written by an agent from the [fact check](research/2026-11-22-notes-for-grown-ups.md). They give safety advice, so the owner should read them. |
 | ISBNs and prices | One ISBN for each printed format sold beyond the printer's own shop, and one for the EPUB if a store needs it. Costs are in [covers, costs, and store rules](../../docs/research/2026-11-22-covers-costs-and-store-rules.md). |
 | Cover finish, glossy or matte | Chosen when uploading |
 | Whether "30 Tricks That Stick for Life!" is already in use | Not checked |
 | The declarations of AI-generated artwork | Made by the owner when uploading. [ADR 0015](../../docs/adrs/0015-declare-ai-generated-artwork.md) says what to answer. |
 | Uploading, the printed proof, and the decision that the book is finished | Only the owner can do these |
 
-## Decisions made by the agent
+## Decisions
 
-Made under [ADR 0006](../../docs/adrs/0006-agents-decide-under-delegation.md). The owner can reverse any of them.
+Made by an agent under [ADR 0006](../../docs/adrs/0006-agents-decide-under-delegation.md), unless the row says the owner approved it. The owner can reverse any of them.
 
 | Date | Decision | Record |
 |---|---|---|
 | 2026-11-22 | All artwork is regenerated with an image model, text-free, with the originals as style references | [ADR 0007](../../docs/adrs/0007-generated-artwork-through-an-image-api.md) |
 | 2026-11-22 | Trim is 8.5 x 8.5 in | [ADR 0008](../../docs/adrs/0008-square-8-5-inch-trim-for-helpful-little-tricks.md) |
 | 2026-11-22 | Type is Fredoka, blue with red accents | [ADR 0009](../../docs/adrs/0009-fredoka-typeface-for-helpful-little-tricks.md) |
-| 2026-11-22 | The 22 lessons added to the owner's eight, their order, and 64 pages | [ADR 0011](../../docs/adrs/0011-thirty-lessons-and-64-pages-for-helpful-little-tricks.md) |
+| 2026-11-22 | The 22 lessons added to the owner's eight, their order, and 64 pages. Replaced by ADR 0016. | [ADR 0011](../../docs/adrs/0011-thirty-lessons-and-64-pages-for-helpful-little-tricks.md) |
 | 2026-11-22 | Lulu hardcover and KDP paperback. No IngramSpark for the first edition. | [ADR 0012](../../docs/adrs/0012-lulu-hardcover-and-kdp-paperback-for-helpful-little-tricks.md) |
 | 2026-11-22 | One EPUB for Apple Books, Kindle, Google Play Books, and Kobo | [ADR 0013](../../docs/adrs/0013-one-fixed-layout-epub-for-four-stores.md) |
 | 2026-11-22 | The cover: the title page's type over the child with the jar, a back with three pictures from inside, an empty spine | [ADR 0014](../../docs/adrs/0014-cover-for-helpful-little-tricks.md) |
 | 2026-11-22 | The artwork is declared as AI-generated wherever a store asks | [ADR 0015](../../docs/adrs/0015-declare-ai-generated-artwork.md) |
+| 2026-11-22 | Approved by the owner: "Eat a rainbow" replaces "Port means left", the elephants lose "Very", a new order in seven groups, a chart of all thirty tricks as the ending, a page of notes for grown-ups, and 66 pages | [ADR 0016](../../docs/adrs/0016-thirty-lessons-in-a-new-order-and-66-pages-for-helpful-little-tricks.md) |
+| 2026-11-22 | Approved by the owner: where a trick lives in letters, the build sets them on the picture | [ADR 0017](../../docs/adrs/0017-words-on-pictures-are-set-as-live-type.md) |
+| 2026-11-22 | Approved by the owner: the front cover gains small pictures from inside, the back names three sayings and says "Ages 4 to 8" | [ADR 0018](../../docs/adrs/0018-cover-with-pictures-from-inside-for-helpful-little-tricks.md) |
+| 2026-11-22 | Approved by the owner: each lesson has its number in a badge, and its right-hand page has a "Your turn" line | [ADR 0019](../../docs/adrs/0019-numbered-lessons-and-a-line-for-the-child.md) |
 
 Smaller choices, not worth an ADR each:
 
@@ -76,11 +81,70 @@ Smaller choices, not worth an ADR each:
 | The shoelace caption begins with the starting knot | "Loop, swoop, and pull" covers the bow only |
 | The tag caption reads "If there is a tag" | Not every garment has one |
 | Page 2 has a "This book belongs to" line | The page is otherwise nearly empty until the owner's lines exist |
-| The closing page uses the title page's picture again | The child who waved hello waves goodbye. It also saved an image request. |
+| The closing page used the title page's picture again. Since ADR 0016 the ending is the chart, and that page is gone. | The child who waved hello waved goodbye. It also saved an image request. |
+| The lesson number sits at the bottom outside corner of the left page | The top of every page is full of type, and long headlines fill the line |
+| The compass letters are paper-coloured, on the blue ring | Nothing else on that picture has room for them, and it looks like a real compass |
+| The months are short forms, red above the knuckles and blue under the dips | Twelve names in three inches. The colours match the yellow knuckles and blue dips only by position, so the caption says which is which. |
+| "D" and "B" are set large and turned a quarter turn above the camels | The trick is the letter lying on its back |
+| The chart's names are short forms of the sayings | A cell holds two lines of about fifteen letters |
+| Six right-hand pictures were made 5% to 9% smaller | The "Your turn" line needs clear paper under the headline |
+| The plate for "Eat a rainbow" has no grapes, and the notes tell adults to cut small round fruit and raw vegetables for children under four | The CDC and the American Academy of Pediatrics list both as choking risks |
+| American spelling | The owner's choice, 2026-11-22 |
 | The title page child was made 15% smaller | The author line did not fit above the child's hair |
 | The cover uses the jar picture from the first lesson, not a new painting | It is the hero cover.md proposed, and it was already reviewed |
 
 ## Log
+
+### 2026-11-22: top-down review, stage 2, the top-level changes
+
+Done, as the owner approved:
+
+- Replaced "Port means left" with "Eat a rainbow": fact check, text, two drafts, two 4K renders, two masters. Both pages passed on the first draft.
+- Dropped "Very" from the angry elephants.
+- Reordered the lessons into seven groups ([ADR 0016](../../docs/adrs/0016-thirty-lessons-in-a-new-order-and-66-pages-for-helpful-little-tricks.md)).
+- Numbered every lesson and wrote a "Your turn" line for every right-hand page ([ADR 0019](../../docs/adrs/0019-numbered-lessons-and-a-line-for-the-child.md)).
+- Set words on thirteen pictures ([ADR 0017](../../docs/adrs/0017-words-on-pictures-are-set-as-live-type.md)): tight and loose, loop swoop pull, fork knife spoon, dessert and desert, hour and minutes, the twelve months, stop drop roll, N E S W, R O Y G B I V, D and B, the eight planet initials, morning and night, and "because".
+- Replaced the closing page with a chart of all thirty tricks across two pages, with a star to color for each, and added a page of notes for grown-ups with its own [fact check](research/2026-11-22-notes-for-grown-ups.md).
+- Rewrote the note for grown-ups on page 3.
+- Rebuilt the covers ([ADR 0018](../../docs/adrs/0018-cover-with-pictures-from-inside-for-helpful-little-tricks.md)).
+- Extended the build: lesson numbers, the "turn" line, labels, chart pages made from crops of the masters, per-page body settings for text pages, small pictures on the front cover, a small line on the back cover, and checks for each of these.
+- Read all 34 spreads again in order. The book is better as a whole: it counts its tricks, the pictures carry their letters, each spread gives the child a turn, no stretch is all one kind, and it has an ending.
+
+Caught and fixed:
+
+| Fault | Fix |
+|---|---|
+| The stars on the chart printed solid black | The PDF renderer ignores page CSS inside an inline SVG. The star's colours are now attributes of the shape. |
+| The "Your turn" line touched the hair or the picture on seven right-hand pages | Six masters were made 5% to 9% smaller, and the new "Eat a rainbow" page was promoted at 93% |
+| The letter S on the compass ring fell outside the safety margin | The four letters sit toward the inner edge of the ring, at 13 pt |
+| A back cover paragraph with a colon in it was read as a YAML mapping | Quoted |
+| The first note on the short shadow said more than its sources | Rewritten to what the EPA page says |
+
+Seen and left for stage 3 or 4:
+
+| Page | What |
+|---|---|
+| ROY G. BIV | In the headline and on the chart the letters "IV" run together |
+| The alligator | No numbers and no sign yet |
+| Stalactites | No "c" and "g" on the picture yet |
+| "Clean hands are ready to eat!" | Reads as if the hands are eaten |
+| The paper with a star, the cardigan's buttons, the firefighter page | As listed in the review |
+
+Image requests:
+
+| | Requests | Cost |
+|---|---|---|
+| 1K drafts | 2 | US$0.10 |
+| 4K renders | 2 | US$0.25 |
+| Total for this entry | 4 | US$0.35 |
+
+The ledger total is US$12.28. OpenRouter reported US$13.19 used of US$15.00 bought, which leaves US$1.81.
+
+Not done, and not checked:
+
+- Stages 3 and 4 of the review.
+- No printer's previewer, no store, no reader, and nobody but the agent has seen the new pages.
+- The EPUB was checked by EPUBCheck only. The chart's stars are inline SVG, which has not been opened in Apple Books or Kindle Previewer.
 
 ### 2026-11-22: top-down review, stage 1
 
@@ -124,7 +188,7 @@ Known and left as it is:
 |---|---|
 | Start with the bottom button | The cardigan has five buttons on the left page and four on the right |
 | Short hand, hour, trick | The clock's rim comes within 0.2 in of the bottom trim |
-| Port means left, trick | The boat is meant to be seen from behind. Nothing in the picture proves it, apart from the facing page. |
+| Port means left, trick | The boat is meant to be seen from behind. Nothing in the picture proves it, apart from the facing page. The lesson was removed on 2026-11-22. |
 | Stalactites, trick | More than five spikes hang from the ceiling. The prompt asked for five. |
 | Smell the flower | The cupcake on the right page is a muffin with a candle |
 | Stalactites and the planets, benefit | The picture starts close under the headline |

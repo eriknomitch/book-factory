@@ -1,11 +1,19 @@
 title: Dessert has two S's
 teaches: Spelling dessert and desert
 
+chart:
+  name: Dessert or desert
+  page: trick
+  crop: [0.05, 0.44, 0.53, 0.9]
+
 trick:
   headline: |
     De*ss*ert has two S's.
     *S*econds, please!
   caption: A desert is dry and sandy. It has only one.
+  labels:   # the two words, with the letter that differs
+    - {text: "de*ss*ert", x: 2.5, y: 3.6, pt: 22}
+    - {text: "de*s*ert", x: 6.5, y: 4.05, pt: 22}
   alt: >-
     On the left, a slice of strawberry shortcake with two strawberries on top.
     On the right, a sand dune with one cactus under a small sun.
@@ -17,6 +25,8 @@ benefit:
   headline: |
     I always know
     which one to *eat!*
+  turn: |
+    What is your favorite dessert?
   alt: >-
     A child with whipped cream on the nose holds up a spoon over a slice of
     strawberry shortcake.

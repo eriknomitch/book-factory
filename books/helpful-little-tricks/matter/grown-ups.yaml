@@ -1,4 +1,4 @@
-# Page 3. Wording decided by an agent under ADR 0006.
+# Page 3. Wording decided by an agent under ADR 0006, rewritten after the top-down review of 2026-11-22.
 template: text
 nav_label: A note for grown-ups
 headline: |
@@ -9,11 +9,11 @@ body:
     Every trick in this book is a small thing to say or do that makes a
     tricky thing easy to remember.
   - >-
-    Read the left-hand page aloud, then try the trick together. Turn a real
-    lid. Hold up your hands. Count across your knuckles.
+    Read the left-hand page aloud, then try the trick together. The
+    right-hand page shows what it is good for, and gives your child a turn.
   - >-
-    The right-hand page shows what the trick is good for. Ask where else it
-    might help.
+    Some tricks are for now and some are for later. Tying a bow comes long
+    before spelling “because.” The book will wait.
   - >-
-    There is no need to go in order, and no hurry. One trick a day is
-    plenty. The good ones stick for life.
+    There is no need to go in order, and no hurry. One trick a day makes a
+    month. The chart at the back keeps count, and the good ones stick for life.

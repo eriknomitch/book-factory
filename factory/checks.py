@@ -73,7 +73,7 @@ def wrapped_lines(text: str, font: ImageFont.FreeTypeFont, size_pt: float, width
 
 def body_bottom(book: Book, page: Page) -> float:
     """Bottom of a text page's body, in inches from the trim top."""
-    L = book.cfg["layout"]
+    L = book.cfg["layout"] | page.opts   # a text page may set its own body size and position
     tw, _ = book.trim
     regular = ImageFont.truetype(str(book.dir / "fonts" / book.cfg["font"]["regular"]), size=1000)
     width = (tw - 2 * L["body_margin"]) * 72
@@ -147,9 +147,17 @@ def check_sources(book: Book, r: Report) -> None:
     if promised.isdigit():
         r.ok(len(lessons) == int(promised), "lesson count matches the number in the subtitle",
              f"{len(lessons)} lessons, the subtitle says {promised}")
+    charted = [c["number"] for p in book.pages if p.kind == "chart" for c in p.cells]
+    if any(p.kind == "chart" for p in book.pages):
+        r.ok(charted == list(range(1, len(lessons) + 1)), "the chart shows every lesson once, in order",
+             f"{len(charted)} cells for {len(lessons)} lessons")
+    turns = [p for p in book.pages if p.kind == "lesson" and not p.trick_no]
+    if any(p.caption_lead for p in turns):
+        without = [p.source for p in turns if not p.caption_lead]
+        r.ok(not without, 'every right-hand lesson page has its "turn" line', ", ".join(without))
 
     for p in book.pages:
-        if p.kind in ("lesson", "text") and (p.headline or p.kind == "lesson"):
+        if p.kind in ("lesson", "text", "chart") and (p.headline or p.kind != "text"):
             size = p.headline_pt or L["headline_pt"]
             r.ok(bool(p.headline), f"{p.source}: has a headline")
             r.ok(len(p.headline) <= 2, f"{p.source}: headline is at most two lines", f"{len(p.headline)} lines")
@@ -162,8 +170,9 @@ def check_sources(book: Book, r: Report) -> None:
         if p.kind == "lesson" and p.caption:
             r.ok(len(p.caption) <= 2, f"{p.source}: caption is at most two lines", f"{len(p.caption)} lines")
             room = (tw - 2 * L["caption_margin"]) * 72
-            for line in p.caption:
-                width = regular.getlength(line) / 1000 * L["caption_pt"]
+            lead = bold.getlength(p.caption_lead + " ") / 1000 * L["caption_pt"] if p.caption_lead else 0
+            for i, line in enumerate(p.caption):
+                width = regular.getlength(line) / 1000 * L["caption_pt"] + (lead if i == 0 else 0)
                 r.ok(width <= room, f"{p.source}: caption line fits",
                      f'"{line}" is {width:.0f} pt wide, {room:.0f} pt available')
         if p.kind == "text" and p.body:
@@ -173,6 +182,32 @@ def check_sources(book: Book, r: Report) -> None:
             if not p.art:
                 r.ok(body_bottom(book, p) <= floor, f"{p.source}: body text fits the page",
                      f"ends {body_bottom(book, p):.2f} in from the top, room to {floor:.2f} in")
+        safe = 0.5   # the widest safety margin of the printers in factory/profiles.yaml
+        for l in p.labels:
+            size = l["pt"] or L["label_pt"]
+            half = (regular if l["regular"] else bold).getlength(l["text"]) / 1000 * size / 72 / 2
+            tall = size * 0.6 / 72
+            if l["rotate"] % 180:
+                half, tall = tall, half
+            inside = (safe <= l["x"] - half and l["x"] + half <= tw - safe
+                      and safe <= l["y"] - tall and l["y"] + tall <= book.trim[1] - safe)
+            r.ok(inside, f'{p.source}: label "{l["text"]}" is inside the safety margin',
+                 f'centre {l["x"]} x {l["y"]} in, {2 * half:.2f} in wide')
+        if p.kind == "chart":
+            C = cfg["layout"]["chart"]
+            col_w = (tw - 2 * C["margin"]) / C["cols"]
+            rows = -(-len(p.cells) // C["cols"])
+            r.ok(C["top"] + rows * C["row_h"] <= book.trim[1] - safe, f"{p.source}: the chart ends inside the safety margin",
+                 f'{len(p.cells)} cells end {C["top"] + rows * C["row_h"]:.2f} in from the top')
+            room = (col_w - C["text_x"] - 0.05) * 72
+            for c in p.cells:
+                lines = wrapped_lines(c["name"], bold, C["name_pt"], room)
+                r.ok(lines <= 2, f'{p.source}: the name of trick {c["number"]} fits two lines', f'"{c["name"]}" takes {lines}')
+                if c["art"].exists():
+                    w, h = Image.open(c["art"]).size
+                    x0, y0, x1, y1 = c["crop"]
+                    got = max((x1 - x0) * w, (y1 - y0) * h) / C["thumb"]
+                    r.ok(got >= 300, f'{p.source}: the small picture of trick {c["number"]} is at least 300 ppi', f"{got:.0f} ppi")
         if p.art:
             r.ok(bool(p.alt), f"{p.source}: has alt text")
             if not p.art.exists():
@@ -217,10 +252,20 @@ def check_pdf(book: Book, pdf: Path, prof: dict, name: str, r: Report) -> None:
 
     L = book.cfg["layout"]
     sizes = [L[k] for k in ("caption_pt", "headline_pt", "subtitle_pt", "author_pt", "body_pt", "small_pt", "write_in_pt")]
+    sizes += [l["pt"] or L["label_pt"] for p in book.pages for l in p.labels]
+    sizes += [p.opts["body_pt"] for p in book.pages if "body_pt" in p.opts]
+    if any(p.trick_no for p in book.pages):
+        sizes.append(L["number"]["pt"])
+    if any(p.kind == "chart" for p in book.pages):
+        sizes += [L["chart"]["name_pt"], L["chart"]["badge_pt"]]
     smallest = min(sizes + [p.headline_pt for p in book.pages if p.headline_pt])
     r.ok(smallest >= prof["min_font_pt"], f"{name}: smallest type size", f"{smallest} pt, minimum {prof['min_font_pt']} pt")
     r.ok(L["side_margin"] >= prof["safety"] and L["headline_top"] >= prof["safety"],
          f"{name}: type stays inside the safety margin", f"margin {L['side_margin']} in, safety {prof['safety']} in")
+    if any(p.trick_no for p in book.pages):
+        N = L["number"]
+        r.ok(min(N["x"], N["bottom"]) >= prof["safety"], f"{name}: the lesson number stays inside the safety margin",
+             f"{min(N['x'], N['bottom'])} in from the trim, safety {prof['safety']} in")
 
 
 # --------------------------------------------------------------------- EPUB

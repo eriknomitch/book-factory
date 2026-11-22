@@ -1,6 +1,11 @@
 title: Lost? Hug a tree
 teaches: What to do if you are lost outdoors
 
+chart:
+  name: Hug a tree
+  page: trick
+  crop: [0.2, 0.36, 0.85, 1.0]
+
 trick:
   headline: |
     Lost?
@@ -17,6 +22,8 @@ benefit:
   headline: |
     I stay put, and
     grown-ups can *find* me.
+  turn: |
+    Show me your biggest tree hug.
   alt: >-
     A child standing by a big tree waves to a grown-up who hurries along the
     forest path with open arms.

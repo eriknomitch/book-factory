@@ -1,6 +1,11 @@
 title: Short shadow? Seek shade
 teaches: Knowing when the sun is strongest
 
+chart:
+  name: Short shadow
+  page: trick
+  crop: [0.2, 0.3, 0.85, 0.98]
+
 trick:
   headline: |
     Short shadow?
@@ -17,6 +22,8 @@ benefit:
   headline: |
     I stay *cool*
     under a tree.
+  turn: |
+    Is your shadow short or long today?
   alt: >-
     A child in a sun hat sits in the shade under a small round tree and drinks
     from a water bottle.

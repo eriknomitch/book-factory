@@ -17,10 +17,15 @@ REPO = Path(__file__).resolve().parent.parent
 
 @dataclass
 class Page:
-    kind: str                 # "lesson", "title", "text" or "blank"
+    kind: str                 # "lesson", "title", "text", "chart" or "blank"
     source: str               # where the page comes from, for error messages
     headline: list[str] = field(default_factory=list)   # lines, *word* marks the accent colour
     caption: list[str] = field(default_factory=list)    # lines, at most two
+    caption_lead: str = ""                              # words set bold in the accent colour before the caption, e.g. "Your turn:"
+    trick_no: int | None = None                         # the lesson's number, printed in a badge on its first page
+    labels: list[dict] = field(default_factory=list)    # words set in live type on top of the picture
+    cells: list[dict] = field(default_factory=list)     # a chart page: one cell per lesson
+    opts: dict = field(default_factory=dict)            # per-page layout overrides of a text page: body_pt, body_top, ...
     headline_pt: float | None = None                    # set only where a saying is too long for the book's size
     body: list[str] = field(default_factory=list)       # paragraphs of a text page
     small: list[str] = field(default_factory=list)      # small print at the foot of a text page
@@ -41,7 +46,8 @@ class Page:
 
     @property
     def caption_html(self) -> str:
-        return "<br/>".join(html.escape(line) for line in self.caption)
+        lead = f'<span class="lead">{html.escape(self.caption_lead)}</span> ' if self.caption_lead else ""
+        return lead + "<br/>".join(html.escape(line) for line in self.caption)
 
     @property
     def body_html(self) -> list[str]:
@@ -90,24 +96,65 @@ def owner_text(cfg: dict, key: str) -> str:
     return str((cfg.get("owner") or {}).get(key) or "").strip()
 
 
-def lesson_pages(d: Path, slug: str) -> list[Page]:
+def label_list(value, where: str) -> list[dict]:
+    """Labels are words set by the build on top of a picture, because the artwork carries no lettering.
+    Each has text (*word* takes the accent colour), x and y (inches from the top-left of the trimmed page, at
+    the label's centre), and may have
+    pt, color ("blue", "red" or "paper"), rotate (degrees), plate (a paper-coloured patch behind the word) and width."""
+    out = []
+    for i, l in enumerate(value or []):
+        missing = [k for k in ("text", "x", "y") if k not in l]
+        if missing:
+            raise ValueError(f"{where}: label {i + 1} has no {', '.join(missing)}")
+        out.append({"text": str(l["text"]).replace("*", ""), "html": accent(str(l["text"])),
+                    "x": float(l["x"]), "y": float(l["y"]), "pt": l.get("pt"),
+                    "color": l.get("color", "blue"), "rotate": float(l.get("rotate", 0)),
+                    "plate": bool(l.get("plate", False)), "width": l.get("width"), "regular": bool(l.get("regular", False))})
+    return out
+
+
+def lesson_pages(d: Path, slug: str, cfg: dict | None = None, number: int | None = None) -> list[Page]:
     ldir = d / "lessons" / slug
     lesson = yaml.safe_load((ldir / "lesson.yaml").read_text())
+    turn_lead = ((cfg or {}).get("layout") or {}).get("turn_lead", "")
     pages = []
     for part in ("trick", "benefit"):
         p = lesson[part]
+        turn = _lines(p.get("turn"))
         pages.append(Page(
             kind="lesson", source=f"lessons/{slug}:{part}",
-            headline=_lines(p["headline"]), caption=_lines(p.get("caption")),
+            headline=_lines(p["headline"]), caption=turn or _lines(p.get("caption")),
+            caption_lead=turn_lead if turn else "",
             headline_pt=p.get("headline_pt"),
+            trick_no=number if part == "trick" else None,
+            labels=label_list(p.get("labels"), f"lessons/{slug}:{part}"),
             alt=" ".join(p.get("alt", "").split()), art=ldir / p["art"],
             nav_label=lesson["title"] if part == "trick" else None,
         ))
     return pages
 
 
+def chart_cells(d: Path, cfg: dict, first: int, last: int) -> list[dict]:
+    """One cell per lesson from `first` to `last`, counted in page order: its number, its short name, and
+    the square piece of one of its masters that stands for it. These come from `chart` in each lesson.yaml."""
+    cells = []
+    slugs = [e["lesson"] for e in cfg["pages"] if isinstance(e, dict) and "lesson" in e]
+    for n, slug in enumerate(slugs, 1):
+        if not first <= n <= last:
+            continue
+        ldir = d / "lessons" / slug
+        lesson = yaml.safe_load((ldir / "lesson.yaml").read_text())
+        c = lesson.get("chart")
+        if not c:
+            raise ValueError(f"lessons/{slug}: lesson.yaml has no `chart` entry, which the chart page needs")
+        cells.append({"number": n, "slug": slug, "name": str(c["name"]),
+                      "art": ldir / lesson[c.get("page", "trick")]["art"], "crop": [float(x) for x in c["crop"]]})
+    return cells
+
+
 def matter_page(d: Path, cfg: dict, entry: str) -> Page:
     m = yaml.safe_load((d / "matter" / f"{entry}.yaml").read_text())
+    cells = chart_cells(d, cfg, int(m["first"]), int(m["last"])) if m["template"] == "chart" else []
     return Page(
         kind=m["template"], source=f"matter/{entry}",
         headline=_lines(m.get("headline", "")), caption=_lines(m.get("caption")),
@@ -118,6 +165,8 @@ def matter_page(d: Path, cfg: dict, entry: str) -> Page:
         alt=" ".join(m.get("alt", "").split()),
         art=(d / "matter" / m["art"]) if m.get("art") else None,
         nav_label=m.get("nav_label", cfg["title"] if m["template"] == "title" else None),
+        labels=label_list(m.get("labels"), f"matter/{entry}"), cells=cells,
+        opts={k: m[k] for k in ("body_pt", "body_top", "body_margin", "body_leading", "body_gap", "body_align") if k in m},
     )
 
 
@@ -125,9 +174,11 @@ def load(name: str) -> Book:
     d = REPO / "books" / name
     cfg = yaml.safe_load((d / "book.yaml").read_text())
     pages: list[Page] = []
+    lesson_no = 0
     for entry in cfg["pages"]:
         if isinstance(entry, dict) and "lesson" in entry:
-            pages += lesson_pages(d, entry["lesson"])
+            lesson_no += 1
+            pages += lesson_pages(d, entry["lesson"], cfg, lesson_no)
         else:
             pages.append(matter_page(d, cfg, entry))
     for i, p in enumerate(pages, 1):
@@ -139,7 +190,7 @@ def page_for(book: Book, target: str) -> Page:
     """The page for lessons/SLUG:trick, lessons/SLUG:benefit or matter/NAME, whether or not it is in the page order yet."""
     path, _, part = target.partition(":")
     if part:
-        return next(p for p in lesson_pages(book.dir, path.split("/", 1)[1]) if p.source == target)
+        return next(p for p in lesson_pages(book.dir, path.split("/", 1)[1], book.cfg) if p.source == target)
     return matter_page(book.dir, book.cfg, path.split("/", 1)[1])
 
 

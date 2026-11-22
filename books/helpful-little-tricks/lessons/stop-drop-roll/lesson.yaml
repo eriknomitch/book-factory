@@ -1,11 +1,20 @@
 title: Stop, drop, and roll
 teaches: What to do if your clothes catch fire
 
+chart:
+  name: Stop, drop, roll
+  page: trick
+  crop: [0.64, 0.6, 1.0, 0.96]
+
 trick:
   headline: |
     Stop, drop,
     and *roll*.
   caption: Clothes on fire? Cover your face and roll.
+  labels:   # the three steps
+    - {text: "stop", x: 1.2, y: 3.42, pt: 20}
+    - {text: "drop", x: 4.0, y: 5.72, pt: 20}
+    - {text: "roll", x: 7.1, y: 5.15, pt: 20}
   alt: >-
     The same child three times in a row: standing still, lying on the ground
     with hands over the face, and rolling over on the ground.
@@ -17,6 +26,8 @@ benefit:
   headline: |
     I know how to
     keep myself *safe*.
+  turn: |
+    Show me: stop, drop, and roll!
   alt: >-
     A kneeling firefighter in a yellow helmet gives a thumbs-up to a proud
     child. A small red fire engine stands behind them.

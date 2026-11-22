@@ -1,0 +1,35 @@
+title: Eat a rainbow
+teaches: Eating fruit and vegetables of many colors
+
+chart:
+  name: Eat a rainbow
+  page: trick
+  crop: [0.1, 0.4, 0.9, 1.0]
+
+trick:
+  headline: |
+    Eat a
+    *rainbow*.
+  caption: |
+    Try a fruit or vegetable of every color.
+  alt: >-
+    A plate with six kinds of fruit and vegetables laid out in an arc like a
+    rainbow: strawberries, carrot sticks, banana slices, broccoli, blueberries
+    and plum halves.
+  art: trick.jpg
+  references: [lessons/fork-left/trick.jpg]   # the plate with the blue rim, as first painted
+  prompt: |
+    One large round white dinner plate with a thin blue rim, the same plate as in the reference image of a place setting, seen from directly above. On the plate, six groups of fruit and vegetables are laid out side by side in one wide arc, like a rainbow, in this exact order from left to right: three red strawberries; a few orange carrot sticks; a few round slices of peeled yellow banana next to a small yellow banana; three green broccoli florets; a small heap of blue blueberries; two halves of a purple plum. Each group is clearly a different colour, so the arc runs red, orange, yellow, green, blue, purple from left to right. There are no grapes. There are no people and no hands, no fork, knife or spoon. Plain cream paper background, nothing else. The plate and everything on it stay in the lower 58 percent of the image.
+
+benefit:
+  headline: |
+    Every color helps
+    me grow *strong!*
+  turn: |
+    What colors did you eat today?
+  alt: >-
+    A child at a table bites a carrot stick and raises the other arm to show a
+    strong muscle, with a plate of colorful fruit and vegetables in front.
+  art: benefit.jpg
+  prompt: |
+    The child sits at a wooden table, seen from the waist up and facing the viewer, smiling with bright eyes. One hand, a closed fist, holds an orange carrot stick up near the mouth, with a bite taken out of it. The other arm is raised and bent at the elbow to show off a strong muscle, the hand a closed fist. On the table in front of the child is a white plate with a thin blue rim holding a few red strawberries, green broccoli florets, blueberries and banana slices. Both hands are closed fists. Plain cream paper background.

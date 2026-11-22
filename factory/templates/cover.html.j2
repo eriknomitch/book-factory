@@ -23,12 +23,17 @@ html, body { margin: 0; padding: 0; }
 .back-headline { top: {{ by + cover.back.headline_top }}in; font-weight: 600; font-size: {{ cover.back.headline_pt }}pt; line-height: 1.08; }
 .back-body { top: {{ by + cover.back.body_top }}in; font-weight: 400; font-size: {{ cover.back.body_pt }}pt; line-height: 1.45; }
 .back-body p { margin: 0 0 {{ cover.back.body_pt * 0.7 }}pt 0; }
+.back-small { top: {{ by + cover.back.get("small_top", 0) }}in; font-weight: 600; font-size: {{ cover.back.get("small_pt", 12) }}pt; line-height: 1.4; }
+.back-small p { margin: 0; }
 </style></head>
 <body><div class="sheet">
 <img class="bg" src="{{ bg }}" alt=""/>
 {%- if back %}
 <h2 class="t back back-headline">{{ back_headline }}</h2>
 <div class="t back back-body">{% for para in back_body %}<p>{{ para }}</p>{% endfor %}</div>
+{%- if back_small %}
+<div class="t back back-small">{% for line in back_small %}<p>{{ line }}</p>{% endfor %}</div>
+{%- endif %}
 {%- endif %}
 <h1 class="t front title">{{ title_html }}</h1>
 <p class="t front subtitle">{{ subtitle_html }}</p>

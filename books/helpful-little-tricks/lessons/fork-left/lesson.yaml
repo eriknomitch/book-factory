@@ -1,11 +1,20 @@
 title: Fork and left have four letters
 teaches: Where the fork, knife and spoon go
 
+chart:
+  name: Fork on the left
+  page: trick
+  crop: [0.0, 0.4, 1.0, 0.97]
+
 trick:
   headline: |
     *Fork* and *left*
     have four letters.
   caption: Knife, spoon and right all have five.
+  labels:   # the words whose letters are counted
+    - {text: "*fork*", x: 1.12, y: 3.95, pt: 16}
+    - {text: "knife", x: 6.5, y: 3.75, pt: 16}
+    - {text: "spoon", x: 7.55, y: 3.95, pt: 16}
   alt: >-
     A place setting seen from above. The fork lies to the left of the plate. The
     knife and the spoon lie to the right.
@@ -17,6 +26,8 @@ benefit:
   headline: |
     I can set the table
     for *dinner!*
+  turn: |
+    Which hand would pick up the fork?
   alt: >-
     Seen from behind, a child at a dinner table lays a fork to the left of a
     plate. The knife and spoon are on the right.

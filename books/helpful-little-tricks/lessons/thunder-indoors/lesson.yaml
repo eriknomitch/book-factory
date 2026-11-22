@@ -1,6 +1,11 @@
 title: When thunder roars, go indoors
 teaches: What to do when a thunderstorm is near
 
+chart:
+  name: Thunder roars
+  page: trick
+  crop: [0.0, 0.4, 0.62, 0.98]
+
 trick:
   headline: |
     When thunder roars,
@@ -20,6 +25,8 @@ benefit:
   headline: |
     I stay *safe* and dry
     until the storm is gone.
+  turn: |
+    Roar like thunder! Now, where do you go?
   alt: >-
     Seen from behind, a child wrapped in a blanket kneels on a window seat with
     a teddy bear and watches the rain outside.

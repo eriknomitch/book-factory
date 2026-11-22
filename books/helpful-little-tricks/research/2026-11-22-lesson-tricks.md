@@ -1,5 +1,7 @@
 # Fact check of the lesson tricks
 
+Later the same day: "Port means left" was replaced by "Eat a rainbow" ([its fact check](2026-11-22-eat-a-rainbow.md)), the angry elephants lost the word "Very", and a page of notes for grown-ups was added ([its fact check](2026-11-22-notes-for-grown-ups.md)). The findings below are left as written.
+
 Checked: 2026-11-22. Each trick was checked before its artwork was drafted, as the [runbook](../../../docs/producing-a-book.md) requires. This note records what was found. The choice of lessons is [ADR 0011](../../../docs/adrs/0011-thirty-lessons-and-64-pages-for-helpful-little-tricks.md).
 
 "Opened" means the page was fetched that day and the quoted wording was read. Where no official body covers a trick, the note says so.

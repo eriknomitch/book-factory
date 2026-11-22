@@ -1,6 +1,11 @@
 title: Stop, look, listen, think
 teaches: What to do before crossing a road
 
+chart:
+  name: Stop, look, listen
+  page: trick
+  crop: [0.2, 0.36, 0.82, 0.98]
+
 trick:
   headline: |
     Stop. Look.
@@ -18,6 +23,8 @@ benefit:
   headline: |
     I can cross the road
     *safely*.
+  turn: |
+    What can you hear right now?
   alt: >-
     Seen from behind, a child and a grown-up walk hand in hand across a zebra
     crossing on an empty road.

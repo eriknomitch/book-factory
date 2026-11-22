@@ -21,7 +21,7 @@ Documentation shared by every book in the factory. Documentation for a single bo
 ## Current state (2026-11-22)
 
 - Research is filed for print requirements, ebook requirements, tooling, the build environment, image generation APIs, a re-check of the cloud session, and cover sizes, printing cost, and store rules.
-- ADRs 0001 to 0015 are accepted. 0006 lets an agent make a book's decisions and record them. 0011 to 0015 are decisions for Helpful Little Tricks: its lessons, printers, ebook stores, cover, and how its AI-generated artwork is declared.
+- ADRs 0001 to 0019 are recorded. 0006 lets an agent make a book's decisions and record them. 0011 to 0015 are decisions for Helpful Little Tricks: its lessons, printers, ebook stores, cover, and how its AI-generated artwork is declared. 0016 to 0019 came from the top-down review of that book: 0016 replaces 0011 and 0018 replaces 0014, 0017 lets the build set words on pictures, and 0019 numbers each lesson and gives its second page a line for the child.
 - The build is in `factory/` at the repository root. It makes an interior PDF and a cover PDF per printer profile, a fixed-layout EPUB, and an ebook cover image, and runs the checks listed in the runbook.
-- One book is in progress: [Helpful Little Tricks](../books/helpful-little-tricks/README.md). All 64 pages and the covers are built. It waits on the owner's text and the owner's steps. See its [progress.md](../books/helpful-little-tricks/progress.md).
+- One book is in progress: [Helpful Little Tricks](../books/helpful-little-tricks/README.md). All 66 pages and the covers are built, and a top-down [review](../books/helpful-little-tricks/reviews/README.md) of it is being carried out. It waits on the owner's text and the owner's steps. See its [progress.md](../books/helpful-little-tricks/progress.md).
 - Not built: CMYK output for IngramSpark, a cover on Lulu's distribution template, Kindle text pop-ups, and anything for reflowable books.

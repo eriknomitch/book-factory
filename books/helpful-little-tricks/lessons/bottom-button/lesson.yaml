@@ -1,6 +1,11 @@
 title: Start with the bottom button
 teaches: Buttoning up so the buttons and holes line up
 
+chart:
+  name: Bottom button
+  page: trick
+  crop: [0.04, 0.28, 0.96, 0.98]
+
 trick:
   headline: |
     Start with the
@@ -17,6 +22,8 @@ benefit:
   headline: |
     My buttons all
     line up *straight!*
+  turn: |
+    Point to the button that goes first.
   alt: >-
     A child stands tall in a neatly buttoned red cardigan with five yellow
     buttons in a straight row.

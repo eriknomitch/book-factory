@@ -124,7 +124,8 @@ def cover_vars(book: Book) -> dict:
         "title_html": "<br/>".join(accent(l) for l in cfg["title_lines"]), "subtitle_html": subtitle,
         "author": html.escape(owner_text(cfg, "author")),
         "back_headline": "<br/>".join(accent(l) for l in c["back"]["headline"]),
-        "back_body": [html.escape(" ".join(p.split())) for p in c["back"]["body"]],
+        "back_body": [accent(" ".join(p.split())) for p in c["back"]["body"]],
+        "back_small": [html.escape(" ".join(str(p).split())) for p in c["back"].get("small", [])],
         "font_dir": (book.dir / "fonts").as_uri(),
         "lang": cfg["language"], "book_title": html.escape(cfg["title"]),
     }
@@ -144,6 +145,8 @@ def build_print_cover(book: Book, name: str, cov: dict, pages: int, out: Path, r
     c = book.cfg["cover"]
     sheet = paper_sheet(book, round(g.width * PPI), round(g.height * PPI))
     place(sheet, book, c["front"], g.front_trim)
+    for item in c["front"].get("pictures", []):   # small pictures from inside the book, around the main one
+        place(sheet, book, item, g.front_trim)
     boxes = [place(sheet, book, item, g.back_trim) for item in c["back"].get("pictures", [])]
     bg = out / f"cover-{name}-background.jpg"
     sheet.save(bg, "JPEG", quality=95, subsampling=0, dpi=(PPI, PPI))
@@ -202,6 +205,8 @@ def build_ebook_cover(book: Book, out: Path, r: checks.Report) -> tuple[Path, Pa
                  trim_w=tw, trim_h=th, safety=0)
     sheet = paper_sheet(book, round(tw * PPI), round(th * PPI))
     place(sheet, book, book.cfg["cover"]["front"], (0, 0))
+    for item in book.cfg["cover"]["front"].get("pictures", []):
+        place(sheet, book, item, (0, 0))
     bg = out / "cover-ebook-background.jpg"
     sheet.save(bg, "JPEG", quality=95, subsampling=0, dpi=(PPI, PPI))
     pdf = out / "cover-ebook.pdf"

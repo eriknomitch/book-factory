@@ -1,6 +1,11 @@
 title: The alligator eats the bigger number
 teaches: Which way the greater-than and less-than signs point
 
+chart:
+  name: Alligator mouth
+  page: trick
+  crop: [0.0, 0.52, 0.62, 0.98]
+
 trick:
   headline: |
     The alligator eats
@@ -17,6 +22,8 @@ benefit:
   headline: |
     I can tell which
     side has *more!*
+  turn: |
+    Which bowl would the alligator pick?
   alt: >-
     A child hugs a glass bowl heaped with strawberries. A second bowl beside it
     holds only three.

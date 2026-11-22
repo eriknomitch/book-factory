@@ -1,6 +1,11 @@
 title: Stalactites and stalagmites
 teaches: Which cave formation hangs down and which grows up
 
+chart:
+  name: Stalactites
+  page: trick
+  crop: [0.0, 0.3, 1.0, 0.98]
+
 trick:
   headline: |
     Stala*c*tites: *c*eiling.
@@ -17,6 +22,8 @@ benefit:
   headline: |
     I can explore a cave
     like a *scientist!*
+  turn: |
+    Which ones hang from the ceiling?
   alt: >-
     A child in a yellow helmet with a headlamp stands in a cave and looks up in
     wonder at the stone spikes hanging from the ceiling.

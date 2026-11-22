@@ -6,20 +6,20 @@ This file describes the cover as built and keeps the proposal that came before i
 
 ## As built
 
-The cover design was decided in [ADR 0014](../../docs/adrs/0014-cover-for-helpful-little-tricks.md) and is made by the build from `cover` in [book.yaml](book.yaml).
+The cover design was decided in [ADR 0018](../../docs/adrs/0018-cover-with-pictures-from-inside-for-helpful-little-tricks.md), after the [top-down review](reviews/2026-11-22-top-down/review.md), and is made by the build from `cover` in [book.yaml](book.yaml). It replaced the design of [ADR 0014](../../docs/adrs/0014-cover-for-helpful-little-tricks.md).
 
 ![Cover for the Lulu hardcover](previews/cover-lulu-hardcover.jpg)
 
 | Part | What is on it |
 |---|---|
-| Front | The title, the catchphrase with "30" in a yellow badge, and room for the author, set as on the title page. Below them, the child holding up the jar lid, from the first lesson. |
-| Spine | Empty. 64 pages is below both printers' minimum for spine text. |
-| Back | "Tricky things made easy.", two short paragraphs for the adult buying the book, and three small pictures from inside: the shoelaces, the elephants, and the alligator. The barcode area is left clear. |
+| Front | The title, the catchphrase with "30" in a yellow badge, and room for the author, set as on the title page. Below them, the child holding up the jar lid, from the first lesson. Around the child, five small pictures cut from the lesson pages: the rainbow, an elephant in underpants, planets, a camel, and a tied shoe. |
+| Spine | Empty. 66 pages is below both printers' minimum for spine text. |
+| Back | "Tricky things made easy.", three sayings in red, two short paragraphs for the adult buying the book, "Ages 4 to 8", and six small pictures from inside in two rows. The barcode area is left clear. |
 | Ebook cover | The front panel alone, square, 2560 px |
 
-Still the owner's: the author name, the ISBN and barcode, the price, and the finish ([open decision 7](open-decisions.md#7-isbns-prices-and-cover-finish)).
+Still the owner's: the author name, the ISBN and barcode, the price, and the finish ([open decision 7](open-decisions.md#7-isbns-prices-and-cover-finish)). The owner chose "Ages 4 to 8" for the back on 2026-11-22.
 
-The rest of this file is the earlier proposal. It was not followed in two ways: no new cover painting was generated, and no lesson objects surround the child.
+The rest of this file is the earlier proposal. The cover follows it in part: lesson objects surround the child, as proposed, but they are cut from the pages and no new cover painting was generated.
 
 ## Catchphrase
 
