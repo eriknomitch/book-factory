@@ -4,7 +4,7 @@ A picture book for children. It teaches practical everyday skills using simple t
 
 ## Status (2026-11-22)
 
-All 30 lessons, the front matter, the ending, and the covers are built: 66 pages, with text-free artwork at print resolution and live type. A top-down review of the book is being carried out in four stages. Its plan was approved by the owner, and stage 2, the top-level changes, is done. The build fails two checks, because the author name and the copyright line are the owner's to supply. The current state, the next steps, and what is waiting on the owner are in [progress.md](progress.md).
+All 30 lessons, the front matter, the ending, and the covers are built: 66 pages, with text-free artwork at print resolution and live type. A top-down review of the book was carried out in four stages on 2026-11-22, on a plan the owner approved: see its [outcome](reviews/2026-11-22-top-down/outcome.md). The build fails two checks, because the author name and the copyright line are the owner's to supply. The current state, the next steps, and what is waiting on the owner are in [progress.md](progress.md).
 
 ![All spreads](previews/contact-sheet.jpg)
 
@@ -59,7 +59,7 @@ After the lessons come a chart of all thirty tricks across two pages, with a sta
 | Path | Contents |
 |---|---|
 | [progress.md](progress.md) | Working log: done, next, decisions, spend, waiting on the owner |
-| [reviews/](reviews/README.md) | Dated reviews of the whole book. The [top-down review of 2026-11-22](reviews/2026-11-22-top-down/review.md) judges it from the buyer's, the reader's, and the child's side and ends with a plan, which the owner approved. Its folder also holds the owner's [prompt](reviews/2026-11-22-top-down/prompt.md) and the [data](reviews/2026-11-22-top-down/data.md) behind it. |
+| [reviews/](reviews/README.md) | Dated reviews of the whole book. The [top-down review of 2026-11-22](reviews/2026-11-22-top-down/review.md) judges it from the buyer's, the reader's, and the child's side and ends with a plan, which the owner approved. Its folder also holds the owner's [prompt](reviews/2026-11-22-top-down/prompt.md), the [data](reviews/2026-11-22-top-down/data.md) behind it, and the [outcome](reviews/2026-11-22-top-down/outcome.md). |
 | [book.yaml](book.yaml) | Title, the owner's text, trim, type, colors, layout, printers, art settings, cover, and page order |
 | [lessons/](lessons/) | One folder per lesson: its text, art prompts, and master artwork |
 | [matter/](matter/) | Front and back matter pages: the title page, "This book belongs to", a note for grown-ups, the two chart pages, and the notes for grown-ups |

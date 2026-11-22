@@ -13,6 +13,7 @@ from pathlib import Path
 import yaml
 
 REPO = Path(__file__).resolve().parent.parent
+NO_KERN = 'font-kerning: none; font-feature-settings: "kern" 0'
 
 
 @dataclass
@@ -27,6 +28,7 @@ class Page:
     cells: list[dict] = field(default_factory=list)     # a chart page: one cell per lesson
     opts: dict = field(default_factory=dict)            # per-page layout overrides of a text page: body_pt, body_top, ...
     headline_pt: float | None = None                    # set only where a saying is too long for the book's size
+    kern: bool = True                                   # False where the typeface's kerning ruins a pair of letters on this page
     body: list[str] = field(default_factory=list)       # paragraphs of a text page
     small: list[str] = field(default_factory=list)      # small print at the foot of a text page
     write_in: str | None = None                         # a label with a line to write on, e.g. "This book belongs to"
@@ -43,6 +45,15 @@ class Page:
     @property
     def headline_html(self) -> str:
         return "<br/>".join(accent(line) for line in self.headline)
+
+    @property
+    def headline_style(self) -> str:
+        css = []
+        if self.headline_pt:
+            css.append("font-size: {pt}")
+        if not self.kern:
+            css.append(NO_KERN)
+        return "; ".join(css)
 
     @property
     def caption_html(self) -> str:
@@ -125,7 +136,7 @@ def lesson_pages(d: Path, slug: str, cfg: dict | None = None, number: int | None
             kind="lesson", source=f"lessons/{slug}:{part}",
             headline=_lines(p["headline"]), caption=turn or _lines(p.get("caption")),
             caption_lead=turn_lead if turn else "",
-            headline_pt=p.get("headline_pt"),
+            headline_pt=p.get("headline_pt"), kern=bool(p.get("kern", True)),
             trick_no=number if part == "trick" else None,
             labels=label_list(p.get("labels"), f"lessons/{slug}:{part}"),
             alt=" ".join(p.get("alt", "").split()), art=ldir / p["art"],

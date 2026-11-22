@@ -11,6 +11,9 @@ trick:
     Stala*c*tites: *c*eiling.
     Stala*g*mites: *g*round.
   caption: C hangs from the ceiling. G grows from the ground.
+  labels:   # the two words with their letter, on the rim of the cave
+    - {text: "*c*eiling", x: 4.25, y: 3.12, pt: 15, plate: true}
+    - {text: "*g*round", x: 4.25, y: 7.7, pt: 15, plate: true}
   alt: >-
     A cave cut open to show stone spikes hanging from its ceiling and stone
     cones rising from its floor. A drop of water falls from one spike.

@@ -15,7 +15,7 @@ The build exists and the first book has been through it from the first page to t
 
 - The factory builds an interior PDF and a cover PDF per printer profile, a fixed-layout EPUB, and an ebook cover from one set of source files, and checks them.
 - Artwork is generated through an image API, reviewed, and stored as text-free masters. All text is live type.
-- One book is in progress: [Helpful Little Tricks](books/helpful-little-tricks/README.md). All 66 pages and its covers are built, and a top-down review of the book is being carried out. It waits on the owner's text and the owner's steps.
+- One book is in progress: [Helpful Little Tricks](books/helpful-little-tricks/README.md). All 66 pages and its covers are built, and a top-down review of the book has been carried out. It waits on the owner's text and the owner's steps.
 - ADRs 0001 to 0015 are accepted.
 - Not built yet: CMYK output for IngramSpark. The research covers picture books only; text-heavy books with reflowable EPUB have not been researched.
 
@@ -50,7 +50,7 @@ The repository is set up so that a coding agent can carry a book forward from on
 
 | Book | Kind | Stage |
 |---|---|---|
-| [Helpful Little Tricks](books/helpful-little-tricks/README.md) | Children's picture book | All 66 pages and the covers are built. A top-down review is being carried out. Waiting on the owner's text and steps. See its [progress log](books/helpful-little-tricks/progress.md). |
+| [Helpful Little Tricks](books/helpful-little-tricks/README.md) | Children's picture book | All 66 pages and the covers are built. A top-down review has been carried out. Waiting on the owner's text and steps. See its [progress log](books/helpful-little-tricks/progress.md). |
 
 ## The factory
 

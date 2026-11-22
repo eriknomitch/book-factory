@@ -13,7 +13,7 @@ trick:
   caption: |
     The first letters are the vowels: A, E, I, O, U.
   alt: >-
-    Two grumpy grey elephants stand side by side, each wearing big orange
+    Two grumpy gray elephants stand side by side, each wearing big orange
     underpants.
   art: trick.jpg
   prompt: |
@@ -27,7 +27,7 @@ benefit:
     Is there a vowel in your name?
   alt: >-
     A child lies on a rug reading a picture book that shows an apple, an egg, an
-    igloo, an octopus and an umbrella. A toy elephant in orange shorts sits
+    igloo, an octopus, and an umbrella. A toy elephant in orange shorts sits
     nearby.
   art: benefit.jpg
   prompt: |

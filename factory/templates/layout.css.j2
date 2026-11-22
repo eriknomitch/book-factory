@@ -43,7 +43,7 @@ html, body { margin: 0; padding: 0; }
 .star { position: absolute; left: {{ u(chart.text_x + chart.badge + chart.star_gap) }}; top: {{ u(chart.badge_y + (chart.badge - chart.star) / 2) }};
   width: {{ u(chart.star) }}; height: {{ u(chart.star) }}; }
 .cname { left: {{ u(chart.text_x) }}; top: {{ u(chart.name_y) }}; width: {{ u(chart.col_w - chart.text_x - 0.05) }};
-  font-weight: 600; font-size: {{ pt(chart.name_pt) }}; line-height: 1.15; }
+  font-weight: 600; font-size: {{ pt(chart.name_pt) }}; line-height: 1.15; {{ no_kern }}; }
 
 /* Title page */
 .title { left: {{ u(layout.side_margin) }}; right: {{ u(layout.side_margin) }}; top: {{ u(layout.title_top) }};

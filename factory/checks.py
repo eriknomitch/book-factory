@@ -71,6 +71,12 @@ def wrapped_lines(text: str, font: ImageFont.FreeTypeFont, size_pt: float, width
     return lines
 
 
+def line_width(text: str, font: ImageFont.FreeTypeFont, size_pt: float, kern: bool = True) -> float:
+    """Width of one line in points. `font` is loaded at 1000 units. With kerning off, the letters' own widths add up."""
+    units = font.getlength(text) if kern else sum(font.getlength(ch) for ch in text)
+    return units / 1000 * size_pt
+
+
 def body_bottom(book: Book, page: Page) -> float:
     """Bottom of a text page's body, in inches from the trim top."""
     L = book.cfg["layout"] | page.opts   # a text page may set its own body size and position
@@ -164,7 +170,7 @@ def check_sources(book: Book, r: Report) -> None:
             r.ok(size <= L["headline_pt"], f"{p.source}: headline is not larger than the book's size", f"{size} pt")
             avail = (tw - 2 * L["side_margin"]) * 72
             for line in p.headline:
-                width = bold.getlength(line.replace("*", "")) / 1000 * size
+                width = line_width(line.replace("*", ""), bold, size, p.kern)
                 r.ok(width <= avail, f"{p.source}: headline line fits",
                      f'"{line}" is {width:.0f} pt wide, {avail:.0f} pt available')
         if p.kind == "lesson" and p.caption:
@@ -172,7 +178,7 @@ def check_sources(book: Book, r: Report) -> None:
             room = (tw - 2 * L["caption_margin"]) * 72
             lead = bold.getlength(p.caption_lead + " ") / 1000 * L["caption_pt"] if p.caption_lead else 0
             for i, line in enumerate(p.caption):
-                width = regular.getlength(line) / 1000 * L["caption_pt"] + (lead if i == 0 else 0)
+                width = line_width(line, regular, L["caption_pt"], p.kern) + (lead if i == 0 else 0)
                 r.ok(width <= room, f"{p.source}: caption line fits",
                      f'"{line}" is {width:.0f} pt wide, {room:.0f} pt available')
         if p.kind == "text" and p.body:

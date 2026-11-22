@@ -24,7 +24,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from weasyprint import HTML
 
 from . import checks, cover
-from .book import REPO, Book, Page, load, owner_text
+from .book import NO_KERN, REPO, Book, Page, load, owner_text
 
 TEMPLATES = Path(__file__).parent / "templates"
 PROFILES = yaml.safe_load((Path(__file__).parent / "profiles.yaml").read_text())
@@ -49,6 +49,7 @@ def common_vars(book: Book) -> dict:
     subtitle = f'<span class="badge">{html.escape(badge)}</span>{html.escape(rest)}' if badge.isdigit() else html.escape(cfg["subtitle"])
     return {
         "font": cfg["font"], "colors": cfg["colors"], "layout": cfg["layout"], "chart": chart_layout(book),
+        "no_kern": NO_KERN,
         "title_html": "<br/>".join(title_lines), "subtitle_html": subtitle,
         "author": html.escape(owner_text(cfg, "author")),
     }

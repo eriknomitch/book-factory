@@ -70,6 +70,7 @@ Create `lessons/<slug>/lesson.yaml`. Add the lesson to `pages` in `book.yaml` on
 
 - Check the trick itself is true before drawing it. A mnemonic that is wrong, or that only works in one country, does not belong in the book. Record what was found, with sources, in a dated note in the book's `research/` folder.
 - Headline: at most two lines. `*word*` sets a word in the accent color, and `*N*ever` sets one letter. If a saying is too long for the book's headline size, give that page a smaller `headline_pt`.
+- Kerning: if the typeface pulls two letters together until one disappears, give that page `kern: false`. Its headline and caption are then set without kerning, and the build measures them that way. A line without kerning is wider, so it may need a smaller `headline_pt`.
 - Caption: one short line, on the trick page. It says how to do the trick. A second line is allowed. Give the page a larger `clear_top` when it has one.
 - Turn: one short line on the benefit page, in `turn`. It asks the child to do or answer something now. The build sets the book's `layout.turn_lead` before it, such as "Your turn:" ([ADR 0019](adrs/0019-numbered-lessons-and-a-line-for-the-child.md)).
 - Number: nothing to write. The build numbers the lessons in page order and prints the number in a badge on the trick page.

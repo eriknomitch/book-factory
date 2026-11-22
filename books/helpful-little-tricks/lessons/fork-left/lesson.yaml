@@ -10,7 +10,7 @@ trick:
   headline: |
     *Fork* and *left*
     have four letters.
-  caption: Knife, spoon and right all have five.
+  caption: Knife, spoon, and right all have five.
   labels:   # the words whose letters are counted
     - {text: "*fork*", x: 1.12, y: 3.95, pt: 16}
     - {text: "knife", x: 6.5, y: 3.75, pt: 16}

@@ -1,6 +1,6 @@
 # Review and plan: Helpful Little Tricks
 
-Written: 2026-11-22, by an agent, at the owner's request. Status: the owner approved the plan on 2026-11-22. The answers are under "The owner's answers".
+Written: 2026-11-22, by an agent, at the owner's request. Status: the owner approved the plan on 2026-11-22. The answers are under "The owner's answers". The plan has been carried out: see the [outcome](outcome.md).
 
 How it was done: the book was built, and all 33 spreads were read in order with the words said aloud. The owner's four original pages and original cover were looked at beside the built ones. Books that sit near this one were looked up. Small faults were not collected. They belong to a later stage.
 

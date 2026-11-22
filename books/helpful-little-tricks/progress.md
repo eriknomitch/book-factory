@@ -8,12 +8,12 @@ Last updated: 2026-11-22.
 
 | | |
 |---|---|
-| Stage | Complete in draft, and under review. Stage 2 of the top-down review, the top-level changes, is done. Stages 3 and 4 remain: the spreads one by one, then the small details. The owner's text and the owner's steps remain after that. |
+| Stage | Complete in draft, and reviewed from the top down in four stages. The owner's text and the owner's steps remain. |
 | Pages | 66: title page, "This book belongs to", a note for grown-ups, 60 lesson pages, a chart of the thirty tricks on two pages, and notes for grown-ups |
-| Build | Runs. 790 checks pass. 2 fail, both because the author name and the copyright line are empty in [book.yaml](book.yaml). |
+| Build | Runs. 794 checks pass. 2 fail, both because the author name and the copyright line are empty in [book.yaml](book.yaml). |
 | Files built | Interior PDF and cover PDF for Lulu hardcover and for KDP paperback, a fixed-layout EPUB, and a square ebook cover image |
-| Image spend | US$12.28 of a US$60 budget, 146 requests. The OpenRouter account had US$1.81 of credit left after stage 2. |
-| Review | A top-down [review and plan](reviews/2026-11-22-top-down/review.md) was written on 2026-11-22. The owner approved the plan the same day. Stage 2 is done. |
+| Image spend | US$12.46 of a US$60 budget, 148 requests. The OpenRouter account had US$1.63 of credit left on 2026-11-22. |
+| Review | A top-down [review and plan](reviews/2026-11-22-top-down/review.md) was written on 2026-11-22. The owner approved the plan the same day, and all four stages were carried out. Its [outcome](reviews/2026-11-22-top-down/outcome.md) says what changed, what did not, and what is open. |
 | Previews | [previews/](previews/contact-sheet.jpg) |
 
 ![All spreads](previews/contact-sheet.jpg)
@@ -24,7 +24,6 @@ The book is not publishable yet. Two checks fail, and no printer, store, or read
 
 ## Next
 
-0. The agent carries out stages 3 and 4 of the approved [plan](reviews/2026-11-22-top-down/review.md).
 1. The owner fills in `owner` in [book.yaml](book.yaml): author, copyright line, any further legal text, and a dedication if wanted. Then run the build. It should report no failed check.
 2. The owner looks through the previews and says what to change. Every page was reviewed by the agent that made it, and by nobody else.
 3. Upload the interior and cover PDFs to each printer's previewer and read what it reports. Order a printed proof.
@@ -38,7 +37,8 @@ The book is not publishable yet. Two checks fail, and no printer, store, or read
 | Author name | Title page and front cover. Room is kept for one line under the catchphrase. |
 | Copyright line and any legal text | Page 2. A line about the AI-made illustrations belongs here ([ADR 0015](../../docs/adrs/0015-declare-ai-generated-artwork.md)). Its wording is the owner's. |
 | Dedication | Optional. Printed on page 2 if given. |
-| A look at every spread | The lessons, their wording, and the pictures were chosen and reviewed by an agent |
+| A look at every spread | The lessons, their wording, the "Your turn" lines, and the pictures were chosen and reviewed by an agent |
+| Whether to print the names of the bodies whose advice the notes follow | The plan said the notes would name them. They are not printed. They are listed in the [fact check](research/2026-11-22-notes-for-grown-ups.md). |
 | The back cover text | Rewritten by an agent after the review: three sayings, how the book is used, and "Ages 4 to 8". The owner may want other words. |
 | The notes for grown-ups on the last page | Written by an agent from the [fact check](research/2026-11-22-notes-for-grown-ups.md). They give safety advice, so the owner should read them. |
 | ISBNs and prices | One ISBN for each printed format sold beyond the printer's own shop, and one for the EPUB if a store needs it. Costs are in [covers, costs, and store rules](../../docs/research/2026-11-22-covers-costs-and-store-rules.md). |
@@ -90,10 +90,58 @@ Smaller choices, not worth an ADR each:
 | Six right-hand pictures were made 5% to 9% smaller | The "Your turn" line needs clear paper under the headline |
 | The plate for "Eat a rainbow" has no grapes, and the notes tell adults to cut small round fruit and raw vegetables for children under four | The CDC and the American Academy of Pediatrics list both as choking risks |
 | American spelling | The owner's choice, 2026-11-22 |
+| "10 > 2" is set above the alligator | The page is about the sign, and the piles hold ten apples and two |
+| "ceiling" and "ground" sit on paper-coloured patches on the cave's rim | Paper-coloured letters on the tan rock could not be read |
+| Kerning is off on the ROY G. BIV and planets pages | The typeface pulls a capital V into the letter or space before it |
+| The sayings made of first letters have no full stop | Three of the four had none |
 | The title page child was made 15% smaller | The author line did not fit above the child's hair |
 | The cover uses the jar picture from the first lesson, not a new painting | It is the hero cover.md proposed, and it was already reviewed |
 
 ## Log
+
+### 2026-11-22: top-down review, stages 3 and 4
+
+Stage 3, the parts. Each lesson was asked whether a parent can teach it from the page, whether the picture carries the trick, and whether the right-hand page is worth its space.
+
+- Set "10 > 2" above the alligator, "ceiling" and "ground" on the cave, and "my friend" on the card.
+- Redrew the buttoned cardigan with five buttons, to match the facing page. It passed on the first draft.
+- Reworded four lines: the cuffs caption, "Clean hands! Now I can eat!", the "friend" caption, and the stop, drop, and roll turn line.
+- Left 23 lessons as they were after stage 2.
+
+Stage 4, the small details.
+
+- Kerning: the typeface pulled the I of "BIV" into the V, and closed the space in "My Very" and ", Venus". A page can now set `kern: false`. Every pair of letters in the printed text was then checked against the kerning tables of both weights. No other pair loses a letter or a space.
+- The planets headline is 42 pt, because without kerning its first line filled the page at 44. The headline check now measures a line the way it is printed.
+- Punctuation: no full stop after "Never Eat Soggy Waffles", and a comma in "Knife, spoon, and right".
+- Alt text: American words in five places, and the knuckles described as they are painted.
+- Counts on facing pages were compared: buttons, clock times, strawberries on the cake, brownie halves, rainbow bands, and cutlery.
+- Opened four EPUB pages in a browser: labels, turned letters, and stars show as in print.
+- Wrote the review's [outcome](reviews/2026-11-22-top-down/outcome.md).
+
+Known and left as it is:
+
+| Page | What |
+|---|---|
+| Smell the flower | The cupcake on the right page is still a muffin with a candle |
+| Angry elephants, right page | The picture book in the picture shows six things, not five: an orange as well |
+| Start with the bottom button, right page | The top button sits on the slope of the collar, a little left of the other four |
+| The compass | The letter S is 0.52 in from the bottom trim, just inside the margin |
+
+Image requests:
+
+| | Requests | Cost |
+|---|---|---|
+| 1K draft | 1 | US$0.06 |
+| 4K render | 1 | US$0.12 |
+| Total for this entry | 2 | US$0.18 |
+
+The ledger total is US$12.46. OpenRouter reported US$13.37 used of US$15.00 bought, which leaves US$1.63.
+
+Not done, and not checked:
+
+- No printer's previewer, no store, no reader, and nobody but the agent has seen the changed pages.
+- The EPUB in Apple Books and Kindle Previewer.
+- Whether "Tricks That Stick for Life" is in use elsewhere.
 
 ### 2026-11-22: top-down review, stage 2, the top-level changes
 
@@ -124,10 +172,10 @@ Seen and left for stage 3 or 4:
 
 | Page | What |
 |---|---|
-| ROY G. BIV | In the headline and on the chart the letters "IV" run together |
-| The alligator | No numbers and no sign yet |
-| Stalactites | No "c" and "g" on the picture yet |
-| "Clean hands are ready to eat!" | Reads as if the hands are eaten |
+| ROY G. BIV | In the headline and on the chart the letters "IV" run together. Fixed in stage 4. |
+| The alligator | No numbers and no sign yet. Added in stage 3. |
+| Stalactites | No "c" and "g" on the picture yet. Added in stage 3. |
+| "Clean hands are ready to eat!" | Reads as if the hands are eaten. Reworded in stage 3. |
 | The paper with a star, the cardigan's buttons, the firefighter page | As listed in the review |
 
 Image requests:
@@ -186,7 +234,7 @@ Known and left as it is:
 
 | Page | What |
 |---|---|
-| Start with the bottom button | The cardigan has five buttons on the left page and four on the right |
+| Start with the bottom button | The cardigan has five buttons on the left page and four on the right. Redrawn with five on 2026-11-22. |
 | Short hand, hour, trick | The clock's rim comes within 0.2 in of the bottom trim |
 | Port means left, trick | The boat is meant to be seen from behind. Nothing in the picture proves it, apart from the facing page. The lesson was removed on 2026-11-22. |
 | Stalactites, trick | More than five spikes hang from the ceiling. The prompt asked for five. |

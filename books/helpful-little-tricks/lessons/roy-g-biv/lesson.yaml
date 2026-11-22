@@ -10,6 +10,7 @@ trick:
   headline: |
     *ROY G. BIV*
     paints the rainbow.
+  kern: false   # the typeface pulls I and V together until the I disappears
   caption: Red, orange, yellow, green, blue, indigo, violet.
   labels:   # one initial above each pot of paint
     - {text: "R", x: 2.5, y: 7.25, pt: 16}

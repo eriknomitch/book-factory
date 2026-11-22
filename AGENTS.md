@@ -6,7 +6,7 @@ This file provides guidance to coding agents when working in this repository.
 
 A "book factory": shared tooling and documentation for producing books, plus one folder per book. Each book is built into a print-ready PDF per printer and a fixed-layout EPUB.
 
-`books/helpful-little-tricks/` is the only book. As of 2026-11-22 all 66 pages and the covers are built, and a top-down review is being carried out in four stages ([reviews](books/helpful-little-tricks/reviews/README.md)). It waits on the owner's text (author, copyright line) and the owner's steps.
+`books/helpful-little-tricks/` is the only book. As of 2026-11-22 all 66 pages and the covers are built, and a top-down review has been carried out ([reviews](books/helpful-little-tricks/reviews/README.md)). It waits on the owner's text (author, copyright line) and the owner's steps.
 
 ## Start here
 
@@ -84,4 +84,5 @@ All cross-references are relative Markdown links, and files in `books/` and `doc
 - The cover image the owner made is portrait, has toy bricks in the jar, and has the title painted in. The cover that is built is square, has cookies in the jar, and sets the title as type ([ADR 0018](docs/adrs/0018-cover-with-pictures-from-inside-for-helpful-little-tricks.md)). The owner's image is kept and not printed.
 - Lulu describes a casewrap cover in two ways that disagree on board size, wrap, and hinge. `factory/profiles.yaml` follows Lulu's generated template ([covers, costs, and store rules](docs/research/2026-11-22-covers-costs-and-store-rules.md)).
 - Three masters of Helpful Little Tricks were changed when they were promoted, with `--fade-top` or `--shrink`: both hug-a-tree pages and the title page. Their 4K sources are in `build/`, which is not tracked, so those three cannot be re-promoted in a fresh session without rendering them again. Six more right-hand masters were made smaller on 2026-11-22 by promoting the master itself with `--shrink`, to make room for the "Your turn" line. The larger versions are in the repository's history.
+- Fredoka's kerning table pulls a capital V into the letter or space before it. "BIV" lost its I, and "My Very" and ", Venus" lost their space. Two lesson pages of Helpful Little Tricks set `kern: false` for that. Check any new line that has a capital V after an I or after a space.
 - Label positions in a `lesson.yaml` are tied to the master they were set on. A master that is redrawn or made smaller needs its labels looked at again ([ADR 0017](docs/adrs/0017-words-on-pictures-are-set-as-live-type.md)).

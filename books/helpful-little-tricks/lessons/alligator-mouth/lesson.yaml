@@ -11,6 +11,8 @@ trick:
     The alligator eats
     the *bigger* number.
   caption: Its open mouth always points at more.
+  labels:   # the apples counted, and the sign the open mouth stands for
+    - {text: "10 *>* 2", x: 4.25, y: 3.65, pt: 60}
   alt: >-
     A green alligator opens its jaws wide toward a big heap of apples on the
     left and turns its tail to just two apples on the right.

@@ -10,6 +10,8 @@ trick:
   headline: |
     *M*y *V*ery *E*ducated *M*other
     *J*ust *S*erved *U*s *N*achos
+  kern: false   # the typeface pulls a V into the space before it: "My Very", ", Venus"
+  headline_pt: 42   # without kerning the first line is as wide as the page allows at 44
   caption: |
     Mercury, Venus, Earth, Mars,
     Jupiter, Saturn, Uranus, Neptune.
@@ -25,7 +27,7 @@ trick:
     - {text: "N", x: 7.9, y: 7.03, pt: 18, color: "red"}
   alt: >-
     Part of the Sun on the left, then the eight planets in a row in order:
-    Mercury, Venus, Earth, Mars, big striped Jupiter, ringed Saturn, Uranus and
+    Mercury, Venus, Earth, Mars, big striped Jupiter, ringed Saturn, Uranus, and
     Neptune.
   art: trick.jpg
   prompt: |

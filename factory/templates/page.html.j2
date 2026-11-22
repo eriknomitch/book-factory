@@ -3,15 +3,15 @@
     screen reader meets the words first. -#}
 <div class="trim">
 {%- if page.kind == "lesson" %}
-<h1 class="headline"{% if page.headline_pt %} style="font-size: {{ pt(page.headline_pt) }}"{% endif %}>{{ page.headline_html }}</h1>
+<h1 class="headline"{% if page.headline_style %} style="{{ page.headline_style.replace('{pt}', pt(page.headline_pt or 0)) | e }}"{% endif %}>{{ page.headline_html }}</h1>
 {%- if page.caption %}
-<p class="caption">{{ page.caption_html }}</p>
+<p class="caption"{% if not page.kern %} style="{{ no_kern | e }}"{% endif %}>{{ page.caption_html }}</p>
 {%- endif %}
 {%- if page.trick_no %}
 <p class="num">{{ page.trick_no }}</p>
 {%- endif %}
 {%- elif page.kind == "chart" %}
-<h1 class="headline"{% if page.headline_pt %} style="font-size: {{ pt(page.headline_pt) }}"{% endif %}>{{ page.headline_html }}</h1>
+<h1 class="headline"{% if page.headline_style %} style="{{ page.headline_style.replace('{pt}', pt(page.headline_pt or 0)) | e }}"{% endif %}>{{ page.headline_html }}</h1>
 {%- for c in page.cells %}
 {%- set col = loop.index0 % chart.cols %}{% set row = loop.index0 // chart.cols %}
 <div class="cell" style="left: {{ u(chart.margin + col * chart.col_w) }}; top: {{ u(chart.top + row * chart.row_h) }}">
@@ -28,7 +28,7 @@
 {%- endif %}
 {%- elif page.kind == "text" %}
 {%- if page.headline %}
-<h1 class="headline"{% if page.headline_pt %} style="font-size: {{ pt(page.headline_pt) }}"{% endif %}>{{ page.headline_html }}</h1>
+<h1 class="headline"{% if page.headline_style %} style="{{ page.headline_style.replace('{pt}', pt(page.headline_pt or 0)) | e }}"{% endif %}>{{ page.headline_html }}</h1>
 {%- endif %}
 {%- if page.write_in %}
 <p class="write-in">{{ page.write_in }}<span class="rule"></span></p>
