@@ -1,0 +1,10 @@
+# The right half of the ending: tricks sixteen to thirty.
+template: chart
+headline: |
+  Color a *star* for
+  each one you can do.
+first: 16
+last: 30
+alt: >-
+  A chart of tricks sixteen to thirty. Each has a small picture from its page,
+  its number, its name, and an empty star to color in.

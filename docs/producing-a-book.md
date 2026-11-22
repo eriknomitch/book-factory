@@ -39,11 +39,12 @@ books/<book>/
   progress.md            Log of the work: done, next, decisions, spend, waiting on the owner
   open-decisions.md      Decisions still pending
   lessons/<slug>/
-    lesson.yaml          Headline, caption, alt text and art prompt for the two pages
+    lesson.yaml          Headline, caption, "turn" line, labels, alt text and art prompt for the two pages,
+                         and the lesson's entry on the chart
     trick.jpg            Master artwork (Git LFS)
     benefit.jpg
   matter/
-    <page>.yaml          One front or back matter page: template (title or text), text, art prompt
+    <page>.yaml          One front or back matter page: template (title, text or chart), text, art prompt
     <page>.jpg           Its master artwork, if it has any. A page may name another page's image.
   art/
     style.txt            The painting style and the recurring character, in words
@@ -53,6 +54,7 @@ books/<book>/
     spend.csv            Every image request and its cost
   fonts/                 Font files and their license
   research/              Dated research notes that concern this book only
+  reviews/               Dated reviews of the whole book: the review, the owner's request, and its data
   previews/              Small images of every spread and of the covers, rebuilt by each build
 ```
 
@@ -68,8 +70,13 @@ Create `lessons/<slug>/lesson.yaml`. Add the lesson to `pages` in `book.yaml` on
 
 - Check the trick itself is true before drawing it. A mnemonic that is wrong, or that only works in one country, does not belong in the book. Record what was found, with sources, in a dated note in the book's `research/` folder.
 - Headline: at most two lines. `*word*` sets a word in the accent color, and `*N*ever` sets one letter. If a saying is too long for the book's headline size, give that page a smaller `headline_pt`.
-- Caption: one short line, on the trick page only. It says how to do the trick. A second line is allowed. Give the page a larger `clear_top` when it has one.
+- Kerning: if the typeface pulls two letters together until one disappears, give that page `kern: false`. Its headline and caption are then set without kerning, and the build measures them that way. A line without kerning is wider, so it may need a smaller `headline_pt`.
+- Caption: one short line, on the trick page. It says how to do the trick. A second line is allowed. Give the page a larger `clear_top` when it has one.
+- Turn: one short line on the benefit page, in `turn`. It asks the child to do or answer something now. The build sets the book's `layout.turn_lead` before it, such as "Your turn:" ([ADR 0019](adrs/0019-numbered-lessons-and-a-line-for-the-child.md)).
+- Number: nothing to write. The build numbers the lessons in page order and prints the number in a badge on the trick page.
+- Chart: if the book has a chart page, give the lesson a `chart` entry: a short `name`, which `page` the small picture is cut from, and the `crop` as four fractions of the master.
 - Alt text: what the picture shows, for a reader who cannot see it.
+- Labels: where the trick lives in letters or numbers, the picture cannot carry them, because the artwork has no lettering. Add them as `labels` once the master exists: see "Words on a picture" below.
 - Prompt: describe the scene only. The style and the composition rule are added by the tool. Spell out anything that carries the lesson: which way an arrow turns, which hand, how many of something.
 
 ### 2. Draft the art at 1K
@@ -134,18 +141,43 @@ This writes one interior PDF and one cover PDF per printer, the EPUB, the ebook 
 
 Open `books/<book>/previews/`. The checks do not see what a reader sees: type sitting on hair, two facing pages that clash, a caption that reads badly aloud.
 
+### Words on a picture
+
+A page may carry labels: words the build sets in the book's typeface on top of the picture ([ADR 0017](adrs/0017-words-on-pictures-are-set-as-live-type.md)).
+
+```
+labels:
+  - {text: "N", x: 2.45, y: 4.345, pt: 13, color: "paper"}
+  - {text: "de*ss*ert", x: 2.5, y: 3.6, pt: 22}
+  - {text: "D", x: 1.8, y: 3.58, pt: 76, color: "red", rotate: -90}
+```
+
+- `x` and `y` are in inches from the top-left of the trimmed page, at the centre of the label. On a preview image, 100 pixels are one inch.
+- `color` is `blue`, `red`, or `paper`. `plate: true` puts a paper-coloured patch behind the word. `*word*` takes the accent colour.
+- Set them by eye. Build, look at the preview, and move them. Keep them 0.5 in inside the trim: the build checks that.
+- Look at them again whenever the master is redrawn or made smaller. The build cannot tell that a label has slid off the thing it names.
+
 ### 7. Log, commit, push
 
 Add an entry to `progress.md`, commit the lesson with its masters and previews, and push. The container is temporary, and a pushed commit is the only thing that survives it. Send the owner the new spread.
 
+## Reviewing a book
+
+The loop above makes pages. It does not ask whether the book is good. Once a book has pages, review it from the top down with the `review-book` skill in [.claude/skills/review-book/](../.claude/skills/review-book/SKILL.md) ([ADR 0020](adrs/0020-books-are-reviewed-top-down-in-four-stages.md)).
+
+- It works in four stages: the whole book and a plan the owner approves, the top-level changes, the parts, the small details.
+- Each review is filed in `books/<book>/reviews/YYYY-MM-DD-topic/`.
+- Its scripts are useful outside a review as well: `quick_pages.py` renders a few pages in seconds, `zoom.py` cuts a region of a master with inch rulers, `art_room.py` shows how much clear paper each page has, and `kerning_scan.py` finds letter pairs the typeface pulls too close.
+
 ## Front matter, back matter, and the owner's text
 
-A page under `matter/` uses one of two templates.
+A page under `matter/` uses one of three templates.
 
 | Template | What it holds |
 |---|---|
 | `title` | The book's title, subtitle, and author, over a picture |
-| `text` | Any of: a headline, body paragraphs, a line to write on (`write_in`), small print at the foot, and a picture |
+| `text` | Any of: a headline, body paragraphs, a line to write on (`write_in`), small print at the foot, and a picture. A page with much text may set its own `body_pt`, `body_top`, `body_margin`, `body_leading`, `body_gap`, and `body_align`. |
+| `chart` | A headline and one cell for each lesson from `first` to `last`: a small picture cut from a master, the lesson's number, a star to color, and the lesson's short name. Sizes are `layout.chart` in `book.yaml`. |
 
 The author name, the copyright line, further legal text, and a dedication are the owner's. They go in `owner` in `book.yaml` and nowhere else. A text page prints them when it lists them under `owner_small`. Do not write them yourself, and do not put placeholder words in `book.yaml`.
 
@@ -159,7 +191,8 @@ The build makes a cover when `book.yaml` has a `cover` section.
 
 - Each printer's cover is one PDF: back panel, spine, front panel. Its size is computed from the trim, the page count, and `covers` in `factory/profiles.yaml`.
 - The front panel repeats the title page's type. `cover.front` places one picture under it.
-- `cover.back` holds a headline, body paragraphs, and small pictures cropped from masters.
+- `cover.front.pictures` places small pictures cropped from masters around it. They must stay out of the type area.
+- `cover.back` holds a headline, body paragraphs, a small line such as an age range, and small pictures cropped from masters.
 - The ebook cover is the front panel alone.
 
 Cover figures come from the [covers, costs, and store rules](research/2026-11-22-covers-costs-and-store-rules.md) note. Lulu's two descriptions of a casewrap cover disagree in detail. The profile follows Lulu's generated template.
@@ -188,9 +221,12 @@ Mirror-image mistakes are the most common fault. A child facing the reader shows
 |---|---|
 | Master artwork | Exists, is square, and is at least the book's master size |
 | Headline area of each master | No more than 1% of it is painted |
-| Headline and caption | Fit their lines at the set type size. At most two lines each. |
+| Headline, caption, and "turn" line | Fit their lines at the set type size. At most two lines each. If one right-hand lesson page has a "turn" line, all have. |
+| Labels | Inside a 0.5 in safety margin |
+| Lesson numbers | The badge is inside the safety margin |
 | Owner's text | Author name and copyright line are set in `book.yaml` |
 | Lessons | The first lesson page is a left-hand page. The number of lessons matches a number in the subtitle. |
+| Chart | Shows every lesson once, in order. Ends inside the safety margin. Each name fits two lines. Each small picture is at least 300 ppi. |
 | Text pages | The body ends above the small print |
 | Title page and front cover | The picture leaves the title, subtitle, and author line clear |
 | Alt text | Present for every image |

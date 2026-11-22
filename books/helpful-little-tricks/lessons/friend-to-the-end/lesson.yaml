@@ -1,11 +1,16 @@
 title: A friend to the end
 teaches: Spelling the word friend
 
+chart:
+  name: Friend to the end
+  page: trick
+  crop: [0.25, 0.38, 0.8, 0.97]
+
 trick:
   headline: |
     A fri*end* is a friend
     to the *end*.
-  caption: The word “friend” finishes with “end.”
+  caption: The word “friend” ends with “end.”
   alt: >-
     Seen from behind, a child and a friend walk along a path with their arms
     around each other's shoulders, toward a low hill and a setting sun.
@@ -18,6 +23,10 @@ benefit:
   headline: |
     I can write a card
     for my *best friend!*
+  turn: |
+    Who is your friend to the end?
+  labels:   # the word the trick spells, on the card
+    - {text: "my fri*end*", x: 4.42, y: 5.2, pt: 12}
   alt: >-
     A child hands a handmade card with a big red heart on it to a smiling
     friend.

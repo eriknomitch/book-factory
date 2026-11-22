@@ -1,12 +1,20 @@
 title: D has one hump, B has two
 teaches: Telling a dromedary from a Bactrian camel
 
+chart:
+  name: Camel humps
+  page: trick
+  crop: [0.5, 0.4, 1.0, 0.92]
+
 trick:
   headline: |
     *D* has one hump.
     *B* has two.
   caption: |
     Tip the letters over: Dromedary, Bactrian.
+  labels:   # the two letters tipped over, humps up, above each camel
+    - {text: "D", x: 1.8, y: 3.58, pt: 76, color: "red", rotate: -90}
+    - {text: "B", x: 6.08, y: 3.55, pt: 76, color: "red", rotate: -90}
   alt: >-
     Two camels side by side. The one on the left has one hump. The one on the
     right has two humps and shaggier fur.
@@ -18,6 +26,8 @@ benefit:
   headline: |
     I can name the camels
     at the *zoo!*
+  turn: |
+    How many humps? So is it a D or a B?
   alt: >-
     Seen from behind, a child at a low wooden fence points up at a friendly
     camel with two humps.

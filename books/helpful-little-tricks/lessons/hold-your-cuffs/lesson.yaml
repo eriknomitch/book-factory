@@ -1,11 +1,16 @@
 title: Hold your cuffs
 teaches: Putting on a jacket without the sleeves bunching up
 
+chart:
+  name: Hold your cuffs
+  page: trick
+  crop: [0.27, 0.3, 0.87, 0.9]
+
 trick:
   headline: |
     Hold your *cuffs*,
     then slide right in.
-  caption: Grip each sleeve end as your arm goes in.
+  caption: Pinch your shirt sleeve as your arm goes in.
   alt: >-
     A child putting on a blue winter jacket grips the end of a striped shirt
     sleeve in a closed fist as that arm goes into the jacket sleeve.
@@ -17,6 +22,8 @@ benefit:
   headline: |
     No more
     *bunched-up* sleeves!
+  turn: |
+    Try it with your own coat.
   alt: >-
     A child in a blue winter jacket, red hat and red mittens stands in the snow
     with arms spread wide, next to a small snowman.

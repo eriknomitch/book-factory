@@ -1,11 +1,25 @@
 title: ROY G. BIV
 teaches: The colours of the rainbow in order
 
+chart:
+  name: ROY G. BIV
+  page: trick
+  crop: [0.02, 0.36, 1.0, 0.98]
+
 trick:
   headline: |
     *ROY G. BIV*
     paints the rainbow.
+  kern: false   # the typeface pulls I and V together until the I disappears
   caption: Red, orange, yellow, green, blue, indigo, violet.
+  labels:   # one initial above each pot of paint
+    - {text: "R", x: 2.5, y: 7.25, pt: 16}
+    - {text: "O", x: 3.07, y: 7.25, pt: 16}
+    - {text: "Y", x: 3.67, y: 7.25, pt: 16}
+    - {text: "G", x: 4.27, y: 7.25, pt: 16}
+    - {text: "B", x: 4.87, y: 7.25, pt: 16}
+    - {text: "I", x: 5.45, y: 7.25, pt: 16}
+    - {text: "V", x: 6.05, y: 7.25, pt: 16}
   alt: >-
     A rainbow with seven bands: red on the outside, then orange, yellow, green,
     blue, indigo, and violet on the inside. Seven paint pots stand under it in
@@ -18,6 +32,8 @@ benefit:
   headline: |
     I can paint a rainbow
     in the right *order!*
+  turn: |
+    Which color comes after yellow?
   alt: >-
     Seen from behind, a child at an easel paints a rainbow with red on the
     outside and violet on the inside.

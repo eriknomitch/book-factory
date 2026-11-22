@@ -56,6 +56,13 @@ layout:
   write_in_top: 2.9
   write_in_pt: 26
   write_in_rule: 4.6     # length in inches of the line to write on
+  # Lesson pages: the number badge, the "turn" line, and words set on pictures
+  number: {x: 0.5, bottom: 0.5, size: 0.56, pt: 20}   # bottom outside corner of a lesson's first page
+  turn_lead: "Your turn:"   # set before the line on each right-hand lesson page
+  label_pt: 18              # words set on top of a picture, unless a label gives its own size
+  # The chart of every lesson: columns of cells, each with a small picture, the number, a star and the name
+  chart: {margin: 0.55, top: 2.15, cols: 3, row_h: 1.15, thumb: 1.05, text_x: 1.15,
+          badge: 0.36, badge_pt: 13, badge_y: 0.14, star: 0.52, star_gap: 0.12, name_y: 0.62, name_pt: 11.5}
 
 art:
   budget_usd: 60          # the image tool refuses to spend past this; raising it is the owner's decision
@@ -68,66 +75,90 @@ art:
     - art/references/child-with-jar.jpg
     - art/references/jar-diagram.jpg
 
-# The cover (ADR 0014). The front panel repeats the title page's type. Positions are in inches
-# from the top-left of the trimmed page on that panel. Panel sizes are in factory/profiles.yaml.
+# The cover (ADR 0018, which replaced 0014). The front panel repeats the title page's type. Positions are in
+# inches from the top-left of the trimmed page on that panel. Panel sizes are in factory/profiles.yaml.
 cover:
-  spine_text: false       # 64 pages is below every printer's minimum for spine text
+  spine_text: false       # 66 pages is below every printer's minimum for spine text
   front:                  # sized and placed so the author line fits between the catchphrase and the child
     art: lessons/righty-tighty/benefit.jpg
     width: 5.7
     x: 1.4
     y: 2.57
+    pictures:             # small pictures from inside the book, around the child: they show what kind of tricks these are
+      - {art: lessons/roy-g-biv/trick.jpg, crop: [0.02, 0.37, 1.0, 0.97], width: 1.75, x: 0.4, y: 4.45}
+      - {art: lessons/angry-elephants/trick.jpg, crop: [0.04, 0.37, 0.52, 0.98], width: 1.3, x: 0.45, y: 5.75}
+      - {art: lessons/planets/trick.jpg, crop: [0.468, 0.57, 0.895, 0.85], width: 1.45, x: 6.65, y: 4.5}
+      - {art: lessons/camel-humps/trick.jpg, crop: [0.5, 0.4, 1.0, 0.92], width: 1.3, x: 6.8, y: 5.5}
+      - {art: lessons/loop-swoop-pull/trick.jpg, crop: [0.71, 0.5, 0.99, 0.98], width: 0.8, x: 7.1, y: 6.85}
   back:
     margin: 1.0
-    headline_top: 0.85
+    headline_top: 0.75
     headline_pt: 36
     headline: ["Tricky things", "made *easy*."]
-    body_top: 2.2
-    body_pt: 17
+    body_top: 2.05
+    body_pt: 15
     body:
-      - Which way does a lid turn? Which hand is my left? How many days are there in June?
-      - Here are thirty little sayings and tricks to read aloud and try out together, each with a picture of what it is good for.
-    text_bottom: 4.3      # the back text ends above this
-    pictures:             # small pictures from inside the book, in a row
-      - {art: lessons/loop-swoop-pull/trick.jpg, crop: [0.02, 0.33, 0.98, 0.95], width: 2.3, x: 0.6, y: 4.45}
-      - {art: lessons/angry-elephants/trick.jpg, crop: [0.02, 0.33, 0.98, 0.95], width: 2.3, x: 3.1, y: 4.45}
-      - {art: lessons/alligator-mouth/trick.jpg, crop: [0.02, 0.33, 0.98, 0.95], width: 2.3, x: 5.6, y: 4.45}
+      - "*Righty tighty, lefty loosey. Never Eat Soggy Waffles. When thunder roars, go indoors.*"
+      - "Here are thirty little sayings that grown-ups still use, for the child who is about to need them: to tie a bow, tell left from right, set the table, and stay safe in a storm."
+      - "Read one a day. Try it together. Color a star for every trick learned."
+    small: ["Ages 4 to 8"]   # the owner's choice, 2026-11-22
+    small_top: 4.25
+    small_pt: 14
+    text_bottom: 4.6      # the back text ends above this
+    pictures:             # small pictures from inside the book, in two rows above the barcode area
+      - {art: lessons/loop-swoop-pull/trick.jpg, crop: [0.02, 0.36, 0.98, 0.98], width: 1.6, x: 1.15, y: 4.7}
+      - {art: lessons/angry-elephants/trick.jpg, crop: [0.02, 0.36, 0.98, 0.98], width: 1.6, x: 3.45, y: 4.7}
+      - {art: lessons/alligator-mouth/trick.jpg, crop: [0.02, 0.38, 0.98, 1.0], width: 1.6, x: 5.75, y: 4.7}
+      - {art: lessons/eat-a-rainbow/trick.jpg, crop: [0.02, 0.36, 0.98, 0.98], width: 1.6, x: 1.15, y: 5.75}
+      - {art: lessons/camel-humps/trick.jpg, crop: [0.02, 0.36, 0.98, 0.98], width: 1.6, x: 3.45, y: 5.75}
+      - {art: lessons/planets/trick.jpg, crop: [0.02, 0.36, 0.98, 0.98], width: 1.6, x: 5.75, y: 5.75}
 
 # Page order: front matter, one entry per lesson folder under lessons/, back matter.
 # The front matter has an odd number of pages so that every lesson is one spread.
 # A lesson is added here when both of its masters exist.
+# The order and its groups were set by the top-down review of 2026-11-22 (ADR 0016).
 pages:
   - title-page
   - copyright
   - grown-ups
+  # My clever hands
   - lesson: righty-tighty
   - lesson: left-hand-l
   - lesson: loop-swoop-pull
   - lesson: hold-your-cuffs
   - lesson: tag-in-back
   - lesson: bottom-button
+  # Clean and fresh
+  - lesson: two-by-two
   - lesson: elbow-cough
   - lesson: scrub-twenty
-  - lesson: two-by-two
-  - lesson: clock-hands
-  - lesson: knuckle-months
-  - lesson: alligator-mouth
+  # At the table
+  - lesson: fork-left
+  - lesson: eat-a-rainbow
+  - lesson: dessert-seconds
+  - lesson: cut-and-choose
+  # Friends
+  - lesson: friend-to-the-end
+  # Letters and numbers
   - lesson: angry-elephants
   - lesson: big-elephants
-  - lesson: friend-to-the-end
-  - lesson: dessert-seconds
-  - lesson: fork-left
-  - lesson: cut-and-choose
-  - lesson: smell-the-flower
+  - lesson: alligator-mouth
+  - lesson: clock-hands
+  - lesson: knuckle-months
+  # Safe and calm
   - lesson: stop-look-listen
-  - lesson: hug-a-tree
   - lesson: short-shadow
   - lesson: thunder-indoors
+  - lesson: hug-a-tree
   - lesson: stop-drop-roll
+  - lesson: smell-the-flower
+  # The wide world
   - lesson: soggy-waffles
-  - lesson: port-left
   - lesson: roy-g-biv
   - lesson: camel-humps
   - lesson: stalactites
   - lesson: planets
-  - closing
+  # The ending: a chart of every trick across two pages, then notes for the adult
+  - chart-left
+  - chart-right
+  - notes

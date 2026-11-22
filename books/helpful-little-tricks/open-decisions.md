@@ -18,10 +18,10 @@ Numbers are kept from the first version of this list, so links to a numbered dec
 | 1 | Artwork source | [ADR 0007](../../docs/adrs/0007-generated-artwork-through-an-image-api.md): all artwork is regenerated |
 | 2 | Printer and binding | [ADR 0012](../../docs/adrs/0012-lulu-hardcover-and-kdp-paperback-for-helpful-little-tricks.md): Lulu hardcover and KDP paperback |
 | 3 | Trim size | [ADR 0008](../../docs/adrs/0008-square-8-5-inch-trim-for-helpful-little-tricks.md): 8.5 x 8.5 in |
-| 4 | Page count and contents | [ADR 0011](../../docs/adrs/0011-thirty-lessons-and-64-pages-for-helpful-little-tricks.md): 30 lessons, 64 pages |
+| 4 | Page count and contents | [ADR 0016](../../docs/adrs/0016-thirty-lessons-in-a-new-order-and-66-pages-for-helpful-little-tricks.md): 30 lessons, 66 pages. It replaced [ADR 0011](../../docs/adrs/0011-thirty-lessons-and-64-pages-for-helpful-little-tricks.md). |
 | 5 | Ebook stores | [ADR 0013](../../docs/adrs/0013-one-fixed-layout-epub-for-four-stores.md): one EPUB for four stores |
 | 6 | Typeface | [ADR 0009](../../docs/adrs/0009-fredoka-typeface-for-helpful-little-tricks.md): Fredoka |
-| 7 | Cover, in part | [ADR 0014](../../docs/adrs/0014-cover-for-helpful-little-tricks.md): the cover design. ISBNs, prices, and finish remain below. |
+| 7 | Cover, in part | [ADR 0018](../../docs/adrs/0018-cover-with-pictures-from-inside-for-helpful-little-tricks.md): the cover design, which replaced [ADR 0014](../../docs/adrs/0014-cover-for-helpful-little-tricks.md). ISBNs, prices, and finish remain below. |
 | 8 | Rules for AI-generated content | [ADR 0015](../../docs/adrs/0015-declare-ai-generated-artwork.md): declare it wherever a store asks |
 
 ADRs 0002 to 0005 were accepted on 2026-11-22.

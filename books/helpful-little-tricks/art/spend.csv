@@ -141,3 +141,9 @@ date,model,resolution,cost_usd,purpose,output
 2026-11-22,google/gemini-nano-banana-2.1,4K,0.1237,lessons/planets/benefit/final,build/helpful-little-tricks/art/lessons/planets/benefit/final/01-gemini-nano-banana-2.1-4K.png
 2026-11-22,google/gemini-nano-banana-2.1,1K,0.0518,lessons/hug-a-tree/benefit,build/helpful-little-tricks/art/lessons/hug-a-tree/benefit/02-gemini-nano-banana-2.1-1K.png
 2026-11-22,google/gemini-nano-banana-2.1,4K,0.1314,lessons/hug-a-tree/benefit/final,build/helpful-little-tricks/art/lessons/hug-a-tree/benefit/final/02-gemini-nano-banana-2.1-4K.png
+2026-11-22,google/gemini-nano-banana-2.1,1K,0.0570,lessons/eat-a-rainbow/trick,build/helpful-little-tricks/art/lessons/eat-a-rainbow/trick/01-gemini-nano-banana-2.1-1K.png
+2026-11-22,google/gemini-nano-banana-2.1,1K,0.0458,lessons/eat-a-rainbow/benefit,build/helpful-little-tricks/art/lessons/eat-a-rainbow/benefit/01-gemini-nano-banana-2.1-1K.png
+2026-11-22,google/gemini-nano-banana-2.1,4K,0.1231,lessons/eat-a-rainbow/trick/final,build/helpful-little-tricks/art/lessons/eat-a-rainbow/trick/final/01-gemini-nano-banana-2.1-4K.png
+2026-11-22,google/gemini-nano-banana-2.1,4K,0.1232,lessons/eat-a-rainbow/benefit/final,build/helpful-little-tricks/art/lessons/eat-a-rainbow/benefit/final/01-gemini-nano-banana-2.1-4K.png
+2026-11-22,google/gemini-nano-banana-2.1,1K,0.0580,lessons/bottom-button/benefit,build/helpful-little-tricks/art/lessons/bottom-button/benefit/01-gemini-nano-banana-2.1-1K.png
+2026-11-22,google/gemini-nano-banana-2.1,4K,0.1210,lessons/bottom-button/benefit/final,build/helpful-little-tricks/art/lessons/bottom-button/benefit/final/01-gemini-nano-banana-2.1-4K.png

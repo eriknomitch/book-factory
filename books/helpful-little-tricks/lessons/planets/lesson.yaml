@@ -1,17 +1,33 @@
 title: My Very Educated Mother Just Served Us Nachos
 teaches: The order of the planets from the Sun
 
+chart:
+  name: The planets
+  page: trick
+  crop: [0.44, 0.55, 0.86, 0.86]
+
 trick:
   headline: |
     *M*y *V*ery *E*ducated *M*other
     *J*ust *S*erved *U*s *N*achos
+  kern: false   # the typeface pulls a V into the space before it: "My Very", ", Venus"
+  headline_pt: 42   # without kerning the first line is as wide as the page allows at 44
   caption: |
     Mercury, Venus, Earth, Mars,
     Jupiter, Saturn, Uranus, Neptune.
   clear_top: 46   # more empty paper than usual, for the two-line caption
+  labels:   # one initial under each planet
+    - {text: "M", x: 1.66, y: 7.03, pt: 18, color: "red"}
+    - {text: "V", x: 2.23, y: 7.03, pt: 18, color: "red"}
+    - {text: "E", x: 2.97, y: 7.03, pt: 18, color: "red"}
+    - {text: "M", x: 3.69, y: 7.03, pt: 18, color: "red"}
+    - {text: "J", x: 4.7, y: 7.03, pt: 18, color: "red"}
+    - {text: "S", x: 6.14, y: 7.03, pt: 18, color: "red"}
+    - {text: "U", x: 7.24, y: 7.03, pt: 18, color: "red"}
+    - {text: "N", x: 7.9, y: 7.03, pt: 18, color: "red"}
   alt: >-
     Part of the Sun on the left, then the eight planets in a row in order:
-    Mercury, Venus, Earth, Mars, big striped Jupiter, ringed Saturn, Uranus and
+    Mercury, Venus, Earth, Mars, big striped Jupiter, ringed Saturn, Uranus, and
     Neptune.
   art: trick.jpg
   prompt: |
@@ -21,6 +37,8 @@ benefit:
   headline: |
     I can name every planet
     in the *sky!*
+  turn: |
+    Which planet do we live on?
   alt: >-
     Seen from behind, a child on a grassy hill at night looks through a small
     telescope at a starry sky with a ringed planet and a crescent moon.

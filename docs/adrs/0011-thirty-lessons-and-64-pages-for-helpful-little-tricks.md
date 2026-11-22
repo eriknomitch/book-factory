@@ -1,6 +1,6 @@
 # 0011. Thirty lessons and 64 pages for Helpful Little Tricks
 
-- Status: Accepted
+- Status: Superseded by [0016](0016-thirty-lessons-in-a-new-order-and-66-pages-for-helpful-little-tricks.md)
 - Date: 2026-11-22
 - Decided by: an agent, under [0006](0006-agents-decide-under-delegation.md)
 

@@ -1,6 +1,6 @@
 # 0014. Cover for Helpful Little Tricks
 
-- Status: Accepted
+- Status: Superseded by [0018](0018-cover-with-pictures-from-inside-for-helpful-little-tricks.md)
 - Date: 2026-11-22
 - Decided by: an agent, under [0006](0006-agents-decide-under-delegation.md)
 

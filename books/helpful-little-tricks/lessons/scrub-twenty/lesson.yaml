@@ -1,6 +1,11 @@
 title: Scrub for twenty seconds
 teaches: Washing hands for long enough
 
+chart:
+  name: Scrub with soap
+  page: trick
+  crop: [0.15, 0.3, 0.85, 1.0]
+
 trick:
   headline: |
     Scrub with soap
@@ -15,8 +20,10 @@ trick:
 
 benefit:
   headline: |
-    Clean hands are
-    ready to *eat!*
+    Clean hands!
+    Now I can *eat!*
+  turn: |
+    Pretend to scrub and hum the song.
   alt: >-
     A child at a kitchen table is about to bite a sandwich held in both hands. A
     plate of apple slices and a glass of milk are on the table.

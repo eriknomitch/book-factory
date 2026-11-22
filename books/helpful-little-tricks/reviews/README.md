@@ -1,0 +1,22 @@
+# Reviews of Helpful Little Tricks
+
+Reviews of the whole book. Each review has its own folder, named `YYYY-MM-DD-topic`, and is not rewritten once its plan is approved. A later review gets a new folder.
+
+A review is carried out with the `review-book` skill in [.claude/skills/review-book/](../../../.claude/skills/review-book/SKILL.md), which was written from the first review here ([ADR 0020](../../../docs/adrs/0020-books-are-reviewed-top-down-in-four-stages.md)).
+
+A review judges and proposes. It makes no decision by itself: what is carried out is recorded as ADRs in [docs/adrs/](../../../docs/adrs/README.md) and in the book's [progress.md](../progress.md).
+
+| Date | Review | Status |
+|---|---|---|
+| 2026-11-22 | [Top-down review and plan](2026-11-22-top-down/review.md) | Approved by the owner and carried out in four stages on 2026-11-22. See its [outcome](2026-11-22-top-down/outcome.md). |
+
+## What a review folder holds
+
+| File | Contents |
+|---|---|
+| `review.md` | What works, what does not, what stays, and the plan |
+| `prompt.md` | The owner's request, word for word |
+| `data.md` | What was run, read, measured, and searched. Facts only, with a "Not verified" section. |
+| `outcome.md` | Written when the plan has been carried out: what changed at each stage, what was left alone and why, and what is still open |
+
+For 2026-11-22: [review.md](2026-11-22-top-down/review.md), [prompt.md](2026-11-22-top-down/prompt.md), [data.md](2026-11-22-top-down/data.md), [outcome.md](2026-11-22-top-down/outcome.md).

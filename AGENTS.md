@@ -6,12 +6,13 @@ This file provides guidance to coding agents when working in this repository.
 
 A "book factory": shared tooling and documentation for producing books, plus one folder per book. Each book is built into a print-ready PDF per printer and a fixed-layout EPUB.
 
-`books/helpful-little-tricks/` is the only book. As of 2026-11-22 all 64 pages and the covers are built. It waits on the owner's text (author, copyright line) and the owner's steps.
+`books/helpful-little-tricks/` is the only book. As of 2026-11-22 all 66 pages and the covers are built, and a top-down review has been carried out ([reviews](books/helpful-little-tricks/reviews/README.md)). It waits on the owner's text (author, copyright line) and the owner's steps.
 
 ## Start here
 
 1. Read the book's `progress.md`. It says what is finished, what is next, and what is waiting on the owner.
 2. Follow [docs/producing-a-book.md](docs/producing-a-book.md). It has the working loop, the artwork review checklist, and the list of what the build checks.
+3. To review or improve a book that already has pages, use the `review-book` skill in [.claude/skills/review-book/](.claude/skills/review-book/SKILL.md) ([ADR 0020](docs/adrs/0020-books-are-reviewed-top-down-in-four-stages.md)). It works in four stages, from the whole book down to the small details, and files each review in the book's `reviews/` folder.
 
 ## Commands
 
@@ -77,10 +78,12 @@ All cross-references are relative Markdown links, and files in `books/` and `doc
 ## Known inconsistencies
 
 - ADR 0001 (Accepted) says pending decisions are kept in `docs/open-decisions.md`. That file now lives at `books/<book>/open-decisions.md`.
-- ADRs 0002 and 0003 are factory decisions but were written for the first book: 0002 uses "lesson" as the unit of content, 0003 gives pixel sizes for an 8.5 x 8.5 in trim, and both link into `books/helpful-little-tricks/`. The build code has the same limit for content: `factory/book.py` knows lessons with a "trick" and a "benefit" page. Front and back matter use a `title` or a `text` page.
+- ADRs 0002 and 0003 are factory decisions but were written for the first book: 0002 uses "lesson" as the unit of content, 0003 gives pixel sizes for an 8.5 x 8.5 in trim, and both link into `books/helpful-little-tricks/`. The build code has the same limit for content: `factory/book.py` knows lessons with a "trick" and a "benefit" page. Front and back matter use a `title`, a `text`, or a `chart` page.
 - ADR 0004 expects fonts embedded in full. WeasyPrint 70.0 subsets them even with `full_fonts=True`. They are embedded, which is what the printers require.
 - The research so far covers picture books only (fixed-layout EPUB, full-page artwork with bleed). Reflowable, text-heavy books have not been researched.
 - `.claude/settings.json` turns on the OpenRouter plugin, but a cloud session does not load plugins from that file. In cloud sessions the plugin comes from the environment's setup script. As of 2026-11-22 that has not been seen to work in a fresh session ([re-check note](docs/research/2026-11-22-cloud-session-recheck.md)).
-- The cover image the owner made is portrait, has toy bricks in the jar, and has the title painted in. The cover that is built is square, has cookies in the jar, and sets the title as type ([ADR 0014](docs/adrs/0014-cover-for-helpful-little-tricks.md)). The owner's image is kept and not printed.
+- The cover image the owner made is portrait, has toy bricks in the jar, and has the title painted in. The cover that is built is square, has cookies in the jar, and sets the title as type ([ADR 0018](docs/adrs/0018-cover-with-pictures-from-inside-for-helpful-little-tricks.md)). The owner's image is kept and not printed.
 - Lulu describes a casewrap cover in two ways that disagree on board size, wrap, and hinge. `factory/profiles.yaml` follows Lulu's generated template ([covers, costs, and store rules](docs/research/2026-11-22-covers-costs-and-store-rules.md)).
-- Three masters of Helpful Little Tricks were changed when they were promoted, with `--fade-top` or `--shrink`: both hug-a-tree pages and the title page. Their 4K sources are in `build/`, which is not tracked, so those three cannot be re-promoted in a fresh session without rendering them again.
+- Three masters of Helpful Little Tricks were changed when they were promoted, with `--fade-top` or `--shrink`: both hug-a-tree pages and the title page. Their 4K sources are in `build/`, which is not tracked, so those three cannot be re-promoted in a fresh session without rendering them again. Six more right-hand masters were made smaller on 2026-11-22 by promoting the master itself with `--shrink`, to make room for the "Your turn" line. The larger versions are in the repository's history.
+- Fredoka's kerning table pulls a capital V into the letter or space before it. "BIV" lost its I, and "My Very" and ", Venus" lost their space. Two lesson pages of Helpful Little Tricks set `kern: false` for that. Check any new line that has a capital V after an I or after a space.
+- Label positions in a `lesson.yaml` are tied to the master they were set on. A master that is redrawn or made smaller needs its labels looked at again ([ADR 0017](docs/adrs/0017-words-on-pictures-are-set-as-live-type.md)).

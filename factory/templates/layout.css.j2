@@ -11,7 +11,7 @@ html, body { margin: 0; padding: 0; }
 .verso .trim { left: {{ u(trim_left_verso) }}; }
 .art { position: absolute; left: {{ u(-art_bleed) }}; top: {{ u(-art_bleed) }}; width: {{ u(trim_w + 2 * art_bleed) }}; height: {{ u(trim_h + 2 * art_bleed) }}; z-index: 0; }
 
-.headline, .caption, .title, .subtitle, .author, .body, .small, .write-in {
+.headline, .caption, .title, .subtitle, .author, .body, .small, .write-in, .num, .label, .cell {
   position: absolute; z-index: 1; margin: 0; text-align: center; font-family: "{{ font.family }}"; color: {{ colors.blue }};
 }
 .accent { color: {{ colors.red }}; }
@@ -21,6 +21,29 @@ html, body { margin: 0; padding: 0; }
   font-weight: 600; font-size: {{ pt(layout.headline_pt) }}; line-height: {{ layout.headline_leading }}; }
 .caption { left: {{ u(layout.caption_margin) }}; right: {{ u(layout.caption_margin) }}; top: {{ u(layout.caption_top) }};
   font-weight: 400; font-size: {{ pt(layout.caption_pt) }}; line-height: 1.25; }
+
+.caption .lead { font-weight: 600; color: {{ colors.red }}; }
+/* The lesson's number, in a badge like the one on the cover, at the bottom outside corner of its first page */
+.num { left: {{ u(layout.number.x) }}; top: {{ u(trim_h - layout.number.bottom - layout.number.size) }};
+  width: {{ u(layout.number.size) }}; height: {{ u(layout.number.size) }}; line-height: {{ u(layout.number.size) }};
+  border-radius: 50%; background: {{ colors.yellow }}; font-weight: 600; font-size: {{ pt(layout.number.pt) }}; }
+/* Words set on top of a picture */
+.label { font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.label.regular { font-weight: 400; }
+.label.red { color: {{ colors.red }}; }
+.label.paper { color: {{ colors.paper }}; }
+.label .plate { background: {{ colors.paper }}; border-radius: {{ pt(6) }}; padding: 0 {{ pt(5) }}; }
+
+/* Chart pages: one cell per lesson. The small pictures are part of the page image. */
+.cell { width: {{ u(chart.col_w) }}; height: {{ u(chart.row_h) }}; text-align: left; }
+.cell p { margin: 0; position: absolute; font-family: "{{ font.family }}"; color: {{ colors.blue }}; }
+.cnum { left: {{ u(chart.text_x) }}; top: {{ u(chart.badge_y) }}; width: {{ u(chart.badge) }}; height: {{ u(chart.badge) }};
+  line-height: {{ u(chart.badge) }}; border-radius: 50%; background: {{ colors.yellow }}; text-align: center;
+  font-weight: 600; font-size: {{ pt(chart.badge_pt) }}; }
+.star { position: absolute; left: {{ u(chart.text_x + chart.badge + chart.star_gap) }}; top: {{ u(chart.badge_y + (chart.badge - chart.star) / 2) }};
+  width: {{ u(chart.star) }}; height: {{ u(chart.star) }}; }
+.cname { left: {{ u(chart.text_x) }}; top: {{ u(chart.name_y) }}; width: {{ u(chart.col_w - chart.text_x - 0.05) }};
+  font-weight: 600; font-size: {{ pt(chart.name_pt) }}; line-height: 1.15; {{ no_kern }}; }
 
 /* Title page */
 .title { left: {{ u(layout.side_margin) }}; right: {{ u(layout.side_margin) }}; top: {{ u(layout.title_top) }};
@@ -37,6 +60,7 @@ html, body { margin: 0; padding: 0; }
 .body { left: {{ u(layout.body_margin) }}; right: {{ u(layout.body_margin) }}; top: {{ u(layout.body_top) }};
   font-weight: 400; font-size: {{ pt(layout.body_pt) }}; line-height: {{ layout.body_leading }}; }
 .body p { margin: 0 0 {{ pt(layout.body_pt * layout.body_gap) }} 0; }
+.body .accent { font-weight: 600; }
 .small { left: {{ u(layout.body_margin) }}; right: {{ u(layout.body_margin) }}; bottom: {{ u(layout.small_bottom) }};
   font-weight: 400; font-size: {{ pt(layout.small_pt) }}; line-height: 1.4; }
 .small p { margin: 0; }

@@ -1,6 +1,11 @@
 title: My left hand makes an L
 teaches: Telling left from right
 
+chart:
+  name: Left hand L
+  page: trick
+  crop: [0.06, 0.31, 0.42, 0.67]
+
 trick:
   headline: |
     My *left* hand
@@ -20,6 +25,8 @@ benefit:
   headline: |
     It helps me follow
     *directions!*
+  turn: |
+    Show me your left hand. Now your right!
   alt: >-
     Seen from behind, a child with a backpack stands where a park path
     splits and holds up the left hand, making an L. A yellow arrow on the

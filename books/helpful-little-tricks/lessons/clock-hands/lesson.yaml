@@ -1,12 +1,20 @@
 title: Short hand, hour
 teaches: Which clock hand shows the hour and which the minutes
 
+chart:
+  name: Clock hands
+  page: trick
+  crop: [0.13, 0.28, 0.88, 1.0]
+
 trick:
   headline: |
     *Short* hand, hour.
     *Long* hand, minutes.
   caption: |
     “Hour” is a short word. “Minutes” is a long one.
+  labels:   # each word in the colour of its hand
+    - {text: "hour", x: 5.1, y: 5.95, color: "red"}
+    - {text: "minutes", x: 5.2, y: 4.4}
   alt: >-
     A round clock with dots instead of numbers. Its short red hand points to
     three o'clock. Its long blue hand points straight up.
@@ -18,6 +26,8 @@ benefit:
   headline: |
     I can tell when it is
     time for a *snack!*
+  turn: |
+    Find a clock. Which hand is short?
   alt: >-
     A child at a small table with an apple and crackers looks up happily at a
     wall clock showing three o'clock.

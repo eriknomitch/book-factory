@@ -1,11 +1,19 @@
 title: Two minutes, two times a day
 teaches: Brushing teeth for long enough, often enough
 
+chart:
+  name: Two minutes, twice
+  page: trick
+  crop: [0.08, 0.42, 0.95, 0.95]
+
 trick:
   headline: |
     *Two* minutes,
     *two* times a day.
   caption: Brush every morning and every night.
+  labels:
+    - {text: "morning", x: 1.85, y: 6.0, pt: 16}
+    - {text: "night", x: 6.95, y: 5.25, pt: 16}
   alt: >-
     A blue toothbrush with a stripe of toothpaste, a sand timer, a smiling sun,
     and a crescent moon.
@@ -17,6 +25,8 @@ benefit:
   headline: |
     My teeth stay
     strong and *shiny!*
+  turn: |
+    Show me your shiniest smile!
   alt: >-
     A child grins widely, showing clean white teeth, and holds up a blue
     toothbrush.

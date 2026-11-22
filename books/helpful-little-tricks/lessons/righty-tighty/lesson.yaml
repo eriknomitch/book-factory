@@ -1,11 +1,19 @@
 title: Righty tighty, lefty loosey
 teaches: Which way to turn a lid to open or close it
 
+chart:
+  name: Righty tighty
+  page: trick
+  crop: [0.15, 0.31, 0.45, 0.61]
+
 trick:
   headline: |
     Righty tighty,
     lefty loosey.
   caption: Right makes it tight. Left makes it loose.
+  labels:   # which way each lid has been turned
+    - {text: "tight", x: 3.35, y: 5.45, pt: 20}
+    - {text: "loose", x: 6.6, y: 5.45, pt: 20}
   alt: >-
     Two yellow jar lids seen from above. On the first, a red arrow turns
     clockwise, to the right, and the cookie jar below it is closed. On the
@@ -19,6 +27,8 @@ benefit:
   headline: |
     I can open jars
     and close them *tight!*
+  turn: |
+    Find a lid and give it a turn.
   alt: >-
     A smiling child in a striped shirt holds up the yellow lid just twisted
     off a big glass jar of chocolate chip cookies.

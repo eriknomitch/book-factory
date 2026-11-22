@@ -20,11 +20,11 @@ from pathlib import Path
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
 from weasyprint import HTML
 
 from . import checks, cover
-from .book import REPO, Book, Page, load, owner_text
+from .book import NO_KERN, REPO, Book, Page, load, owner_text
 
 TEMPLATES = Path(__file__).parent / "templates"
 PROFILES = yaml.safe_load((Path(__file__).parent / "profiles.yaml").read_text())
@@ -48,10 +48,62 @@ def common_vars(book: Book) -> dict:
     badge, _, rest = cfg["subtitle"].partition(" ")
     subtitle = f'<span class="badge">{html.escape(badge)}</span>{html.escape(rest)}' if badge.isdigit() else html.escape(cfg["subtitle"])
     return {
-        "font": cfg["font"], "colors": cfg["colors"], "layout": cfg["layout"],
+        "font": cfg["font"], "colors": cfg["colors"], "layout": cfg["layout"], "chart": chart_layout(book),
+        "no_kern": NO_KERN,
         "title_html": "<br/>".join(title_lines), "subtitle_html": subtitle,
         "author": html.escape(owner_text(cfg, "author")),
     }
+
+
+def chart_layout(book: Book) -> dict:
+    """Sizes of a chart page, from `layout.chart` in book.yaml, with the column width worked out."""
+    c = dict(book.cfg["layout"].get("chart") or {"margin": 0.6, "top": 2.2, "cols": 3, "row_h": 1.15, "thumb": 1.0,
+                                                 "text_x": 1.1, "badge": 0.36, "badge_pt": 13, "badge_y": 0.12,
+                                                 "star": 0.5, "star_gap": 0.1, "name_y": 0.62, "name_pt": 11.5})
+    c["col_w"] = (book.trim[0] - 2 * c["margin"]) / c["cols"]
+    return c
+
+
+def body_style(u, pt):
+    """Inline CSS for a text page that sets its own body size or position."""
+    def style(o: dict) -> str:
+        css = []
+        if "body_pt" in o:
+            css.append(f"font-size: {pt(o['body_pt'])}")
+        if "body_top" in o:
+            css.append(f"top: {u(o['body_top'])}")
+        if "body_margin" in o:
+            css.append(f"left: {u(o['body_margin'])}; right: {u(o['body_margin'])}")
+        if "body_leading" in o:
+            css.append(f"line-height: {o['body_leading']}")
+        if "body_align" in o:
+            css.append(f"text-align: {o['body_align']}")
+        return "; ".join(css)
+    return style
+
+
+def chart_art(book: Book, page: Page, out: Path) -> Path:
+    """The page image of a chart page: the book's paper with one small picture per lesson, cut from the masters.
+    The pictures fade into the paper at their edges, as on the cover. Numbers, names and stars are type, set on top."""
+    c, px = chart_layout(book), book.cfg["art"]["master_px"]
+    ppi = px / (book.trim[0] + 0.25)
+    sheet = Image.open(book.dir / book.cfg["art"]["paper"]).convert("RGB").resize((px, px), Image.LANCZOS)
+    side = round(c["thumb"] * ppi)
+    for i, cell in enumerate(page.cells):
+        im = Image.open(cell["art"]).convert("RGB")
+        x0, y0, x1, y1 = cell["crop"]
+        im = im.crop((round(x0 * im.width), round(y0 * im.height), round(x1 * im.width), round(y1 * im.height)))
+        im.thumbnail((side, side), Image.LANCZOS)
+        mask = Image.new("L", im.size, 0)
+        f = max(6, side // 14)
+        ImageDraw.Draw(mask).rectangle((f, f, im.width - f, im.height - f), fill=255)
+        mask = mask.filter(ImageFilter.GaussianBlur(f / 2.5))
+        x = (0.125 + c["margin"] + (i % c["cols"]) * c["col_w"]) * ppi + (side - im.width) / 2
+        y = (0.125 + c["top"] + (i // c["cols"]) * c["row_h"]) * ppi + (c["row_h"] * ppi - im.height) / 2
+        sheet.paste(im, (round(x), round(y)), mask)
+    dest = out / f"chart-page-{page.number:03}.jpg"
+    sheet.save(dest, "JPEG", quality=92, subsampling=0)
+    return dest
 
 
 def padded_pages(book: Book) -> list[Page]:
@@ -87,6 +139,7 @@ def build_pdf(book: Book, profile_name: str, out: Path) -> Path:
         "trim_left_verso": b,        # outside edge is on the left of a left-hand page
         "art_bleed": b, "font_dir": (book.dir / "fonts").as_uri(),
     }
+    v["body_style"] = body_style(v["u"], v["pt"])
     css = ENV.get_template("layout.css.j2").render(**v)
     css += f"\n@page {{ size: {v['page_w']}in {v['page_h']}in; margin: 0; }}\n.page {{ break-after: page; }}\n"
     page_t = ENV.get_template("page.html.j2")
@@ -142,6 +195,7 @@ def build_epub(book: Book, out: Path, cover_image: Path | None = None) -> Path:
         "trim_top": 0, "trim_left_recto": 0, "trim_left_verso": 0,
         "art_bleed": 0, "font_dir": "fonts",
     }
+    v["body_style"] = body_style(v["u"], v["pt"])
     (o / "style.css").write_text(ENV.get_template("layout.css.j2").render(**v))
     (root / "mimetype").write_text("application/epub+zip")
     (root / "META-INF/container.xml").write_text(
@@ -174,7 +228,8 @@ def build_epub(book: Book, out: Path, cover_image: Path | None = None) -> Path:
             lang=cfg["language"], title=html.escape(label), head=head,
             cls=f' class="page {p.side}"', body=page_t.render(page=p, art_src=src, **v),
         ))
-        manifest.append(f'<item id="p{p.number}" href="{name}" media-type="application/xhtml+xml"/>')
+        svg = ' properties="svg"' if p.kind == "chart" else ""   # the stars are inline SVG
+        manifest.append(f'<item id="p{p.number}" href="{name}" media-type="application/xhtml+xml"{svg}/>')
         spread = "page-spread-right" if p.side == "recto" else "page-spread-left"
         spine.append(f'<itemref idref="p{p.number}" properties="{spread}"/>')
         if p.nav_label:
@@ -284,6 +339,9 @@ def main() -> None:
     out = REPO / "build" / book.name
     out.mkdir(parents=True, exist_ok=True)
     report = checks.Report()
+    for p in book.pages:
+        if p.kind == "chart" and all(c["art"].exists() for c in p.cells):
+            p.art = chart_art(book, p, out)
 
     checks.check_sources(book, report)
     missing = [p.source for p in book.pages if p.art and not p.art.exists()]

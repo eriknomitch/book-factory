@@ -1,11 +1,19 @@
 title: Stalactites and stalagmites
 teaches: Which cave formation hangs down and which grows up
 
+chart:
+  name: Stalactites
+  page: trick
+  crop: [0.0, 0.3, 1.0, 0.98]
+
 trick:
   headline: |
     Stala*c*tites: *c*eiling.
     Stala*g*mites: *g*round.
   caption: C hangs from the ceiling. G grows from the ground.
+  labels:   # the two words with their letter, on the rim of the cave
+    - {text: "*c*eiling", x: 4.25, y: 3.12, pt: 15, plate: true}
+    - {text: "*g*round", x: 4.25, y: 7.7, pt: 15, plate: true}
   alt: >-
     A cave cut open to show stone spikes hanging from its ceiling and stone
     cones rising from its floor. A drop of water falls from one spike.
@@ -17,6 +25,8 @@ benefit:
   headline: |
     I can explore a cave
     like a *scientist!*
+  turn: |
+    Which ones hang from the ceiling?
   alt: >-
     A child in a yellow helmet with a headlamp stands in a cave and looks up in
     wonder at the stone spikes hanging from the ceiling.

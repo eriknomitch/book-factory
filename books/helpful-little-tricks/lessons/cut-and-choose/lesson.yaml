@@ -1,6 +1,11 @@
 title: I cut, you choose
 teaches: Sharing something fairly between two people
 
+chart:
+  name: I cut, you choose
+  page: trick
+  crop: [0.03, 0.28, 1.0, 0.98]
+
 trick:
   headline: |
     I *cut*.
@@ -18,6 +23,8 @@ benefit:
   headline: |
     Now sharing
     is always *fair!*
+  turn: |
+    Would you rather cut or choose?
   alt: >-
     A child and a friend sit side by side, each happily eating half a brownie.
   art: benefit.jpg

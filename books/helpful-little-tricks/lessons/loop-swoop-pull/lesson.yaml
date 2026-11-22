@@ -1,6 +1,11 @@
 title: Loop, swoop, and pull
 teaches: Tying shoelaces
 
+chart:
+  name: Loop, swoop, pull
+  page: trick
+  crop: [0.7, 0.5, 1.0, 0.86]
+
 trick:
   headline: |
     Loop, swoop,
@@ -9,6 +14,10 @@ trick:
     First cross the laces and pull. Then make one loop,
     swoop the other lace around it, and pull it through.
   clear_top: 45   # more empty paper than usual, for the two-line caption
+  labels:   # the three steps, on the toe caps
+    - {text: "loop", x: 1.65, y: 7.55}
+    - {text: "swoop", x: 4.3, y: 7.55}
+    - {text: "pull", x: 7.15, y: 7.55}
   alt: >-
     Three red sneakers in a row. On the first, the laces are crossed in a knot
     and one lace is held in a loop. On the second, the other lace wraps around
@@ -21,6 +30,8 @@ benefit:
   headline: |
     I can tie my
     own *shoes!*
+  turn: |
+    Find a lace and make one loop.
   alt: >-
     A child jumps for joy. Both red sneakers are tied with neat bows.
   art: benefit.jpg

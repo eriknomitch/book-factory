@@ -1,13 +1,18 @@
 title: The tag goes in the back
 teaches: Putting clothes on the right way round
 
+chart:
+  name: Tag in the back
+  page: trick
+  crop: [0.02, 0.38, 0.56, 0.92]
+
 trick:
   headline: |
     The tag goes
     in the *back*.
   caption: If there is a tag, it goes behind you.
   alt: >-
-    A striped shirt and a pair of tan trousers laid flat. A small white tag
+    A striped shirt and a pair of tan pants laid flat. A small white tag
     inside the back of the shirt collar, and another inside the back of the
     waistband, are each circled in yellow.
   art: trick.jpg
@@ -18,6 +23,8 @@ benefit:
   headline: |
     I can get dressed
     all by *myself!*
+  turn: |
+    Can you find the tag in your shirt?
   alt: >-
     A child stands proudly in a bedroom with fists on hips, fully dressed,
     beside a chest of drawers with a sock hanging out.

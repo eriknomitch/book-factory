@@ -1,14 +1,19 @@
-title: Very Angry Elephants In Orange Underpants
+title: Angry Elephants In Orange Underpants
 teaches: The five vowels in order
+
+chart:
+  name: Angry elephants
+  page: trick
+  crop: [0.04, 0.37, 0.52, 0.98]
 
 trick:
   headline: |
-    Very *A*ngry *E*lephants
+    *A*ngry *E*lephants
     *I*n *O*range *U*nderpants
   caption: |
     The first letters are the vowels: A, E, I, O, U.
   alt: >-
-    Two grumpy grey elephants stand side by side, each wearing big orange
+    Two grumpy gray elephants stand side by side, each wearing big orange
     underpants.
   art: trick.jpg
   prompt: |
@@ -18,9 +23,11 @@ benefit:
   headline: |
     I can find the vowels
     in every *word!*
+  turn: |
+    Is there a vowel in your name?
   alt: >-
     A child lies on a rug reading a picture book that shows an apple, an egg, an
-    igloo, an octopus and an umbrella. A toy elephant in orange shorts sits
+    igloo, an octopus, and an umbrella. A toy elephant in orange shorts sits
     nearby.
   art: benefit.jpg
   prompt: |

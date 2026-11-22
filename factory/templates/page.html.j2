@@ -3,10 +3,23 @@
     screen reader meets the words first. -#}
 <div class="trim">
 {%- if page.kind == "lesson" %}
-<h1 class="headline"{% if page.headline_pt %} style="font-size: {{ pt(page.headline_pt) }}"{% endif %}>{{ page.headline_html }}</h1>
+<h1 class="headline"{% if page.headline_style %} style="{{ page.headline_style.replace('{pt}', pt(page.headline_pt or 0)) | e }}"{% endif %}>{{ page.headline_html }}</h1>
 {%- if page.caption %}
-<p class="caption">{{ page.caption_html }}</p>
+<p class="caption"{% if not page.kern %} style="{{ no_kern | e }}"{% endif %}>{{ page.caption_html }}</p>
 {%- endif %}
+{%- if page.trick_no %}
+<p class="num">{{ page.trick_no }}</p>
+{%- endif %}
+{%- elif page.kind == "chart" %}
+<h1 class="headline"{% if page.headline_style %} style="{{ page.headline_style.replace('{pt}', pt(page.headline_pt or 0)) | e }}"{% endif %}>{{ page.headline_html }}</h1>
+{%- for c in page.cells %}
+{%- set col = loop.index0 % chart.cols %}{% set row = loop.index0 // chart.cols %}
+<div class="cell" style="left: {{ u(chart.margin + col * chart.col_w) }}; top: {{ u(chart.top + row * chart.row_h) }}">
+<p class="cnum">{{ c.number }}</p>
+<svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="A star to color in"><polygon points="50,6 61.8,36.8 94.6,38.6 69,59.2 77.6,91 50,73 22.4,91 31,59.2 5.4,38.6 38.2,36.8" fill="{{ colors.paper }}" stroke="{{ colors.blue }}" stroke-width="5" stroke-linejoin="round"/></svg>
+<p class="cname">{{ c.name }}</p>
+</div>
+{%- endfor %}
 {%- elif page.kind == "title" %}
 <h1 class="title">{{ title_html }}</h1>
 <p class="subtitle">{{ subtitle_html }}</p>
@@ -15,18 +28,22 @@
 {%- endif %}
 {%- elif page.kind == "text" %}
 {%- if page.headline %}
-<h1 class="headline"{% if page.headline_pt %} style="font-size: {{ pt(page.headline_pt) }}"{% endif %}>{{ page.headline_html }}</h1>
+<h1 class="headline"{% if page.headline_style %} style="{{ page.headline_style.replace('{pt}', pt(page.headline_pt or 0)) | e }}"{% endif %}>{{ page.headline_html }}</h1>
 {%- endif %}
 {%- if page.write_in %}
 <p class="write-in">{{ page.write_in }}<span class="rule"></span></p>
 {%- endif %}
 {%- if page.body %}
-<div class="body">{% for para in page.body_html %}<p>{{ para }}</p>{% endfor %}</div>
+<div class="body"{% if page.opts %} style="{{ body_style(page.opts) }}"{% endif %}>{% for para in page.body_html %}<p{% if page.opts.body_gap is defined %} style="margin-bottom: {{ pt((page.opts.body_pt or layout.body_pt) * page.opts.body_gap) }}"{% endif %}>{{ para }}</p>{% endfor %}</div>
 {%- endif %}
 {%- if page.small %}
 <div class="small">{% for line in page.small_html %}<p>{{ line }}</p>{% endfor %}</div>
 {%- endif %}
 {%- endif %}
+{%- for l in page.labels %}
+{%- set lpt = l.pt or layout.label_pt %}{% set w = l.width or 3.0 %}
+<p class="label{% if l.color != "blue" %} {{ l.color }}{% endif %}{% if l.regular %} regular{% endif %}" style="left: {{ u(l.x - w / 2) }}; top: {{ u(l.y - lpt * 0.6 / 72) }}; width: {{ u(w) }}; font-size: {{ pt(lpt) }}{% if l.rotate %}; transform: rotate({{ l.rotate }}deg){% endif %}">{% if l.plate %}<span class="plate">{{ l.html }}</span>{% else %}{{ l.html }}{% endif %}</p>
+{%- endfor %}
 {%- if art_src %}
 <img class="art" src="{{ art_src }}" alt="{{ page.alt }}"/>
 {%- endif %}
