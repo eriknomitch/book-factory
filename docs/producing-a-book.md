@@ -18,6 +18,7 @@ The agent reads the book's `progress.md` first. It says what is finished, what i
 |---|---|---|
 | WeasyPrint, fontTools, EPUBCheck | The cloud environment's setup script | Run `pip install -r requirements.txt`, and install EPUBCheck to `/opt/epubcheck` from its GitHub release |
 | An OpenRouter key | A network secret for `openrouter.ai` on the cloud environment. The proxy adds it to requests, and the `OPENROUTER_API_KEY` variable there holds a placeholder. Outside a cloud session, the variable holds the key. | Ask the owner. Never ask for the key in chat. |
+| `just` (optional, runs the `justfile`) | The setup script | Install a release from https://github.com/casey/just. Every recipe is a plain `python3` command, so nothing needs it. `just doctor` reports what is missing. |
 | Master artwork | Git LFS, pulled by the setup script | `git lfs pull`. A master that is a few lines of text is a pointer that was not pulled. |
 | The OpenRouter plugin | The setup script | `claude plugin install openrouter --marketplace OpenRouterTeam/skills`. It loads when Claude Code next starts. Nothing in the build needs it. |
 
