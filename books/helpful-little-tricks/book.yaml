@@ -68,6 +68,31 @@ art:
     - art/references/child-with-jar.jpg
     - art/references/jar-diagram.jpg
 
+# The cover (ADR 0014). The front panel repeats the title page's type. Positions are in inches
+# from the top-left of the trimmed page on that panel. Panel sizes are in factory/profiles.yaml.
+cover:
+  spine_text: false       # 64 pages is below every printer's minimum for spine text
+  front:
+    art: lessons/righty-tighty/benefit.jpg
+    width: 7.0
+    x: 0.75
+    y: 1.6
+  back:
+    margin: 1.0
+    headline_top: 0.85
+    headline_pt: 36
+    headline: ["Tricky things", "made *easy*."]
+    body_top: 2.2
+    body_pt: 17
+    body:
+      - Which way does a lid turn? Which hand is my left? How many days are there in June?
+      - Here are thirty little sayings and tricks to read aloud and try out together, each with a picture of what it is good for.
+    text_bottom: 4.3      # the back text ends above this
+    pictures:             # small pictures from inside the book, in a row
+      - {art: lessons/loop-swoop-pull/trick.jpg, crop: [0.02, 0.33, 0.98, 0.95], width: 2.3, x: 0.6, y: 4.45}
+      - {art: lessons/angry-elephants/trick.jpg, crop: [0.02, 0.33, 0.98, 0.95], width: 2.3, x: 3.1, y: 4.45}
+      - {art: lessons/alligator-mouth/trick.jpg, crop: [0.02, 0.33, 0.98, 0.95], width: 2.3, x: 5.6, y: 4.45}
+
 # Page order: front matter, one entry per lesson folder under lessons/, back matter.
 # The front matter has an odd number of pages so that every lesson is one spread.
 # A lesson is added here when both of its masters exist.
@@ -78,13 +103,21 @@ pages:
   - lesson: righty-tighty
   - lesson: left-hand-l
   - lesson: loop-swoop-pull
+  - lesson: hold-your-cuffs
   - lesson: tag-in-back
   - lesson: bottom-button
   - lesson: elbow-cough
   - lesson: scrub-twenty
   - lesson: two-by-two
   - lesson: clock-hands
+  - lesson: knuckle-months
   - lesson: alligator-mouth
   - lesson: angry-elephants
   - lesson: big-elephants
+  - lesson: friend-to-the-end
+  - lesson: dessert-seconds
+  - lesson: fork-left
+  - lesson: cut-and-choose
+  - lesson: smell-the-flower
+  - lesson: stop-look-listen
   - closing

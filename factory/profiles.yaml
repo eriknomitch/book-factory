@@ -22,3 +22,27 @@ lulu-hardcover:
   min_pages: 24
   min_image_ppi: 300
   min_font_pt: 7
+
+# Cover geometry, from docs/research/2026-11-22-covers-costs-and-store-rules.md.
+# The cover is one PDF: back panel, spine, front panel.
+#   edge:   what surrounds the panels: bleed on a paperback, the wrap on a casewrap
+#   panel:  how much larger than the trim one panel is (a casewrap board overhangs the pages)
+#   spine:  either inches per page, or a table of [largest page count, inches]
+#   safety: inches that type stays inside a panel's outer edges, and away from the spine
+#   spine_text_min_pages: below this the spine carries nothing
+#   barcode: an area kept clear at the bottom of the back panel, next to the spine
+covers:
+  kdp-paperback:
+    edge: 0.125
+    panel: {extra_width: 0, extra_height: 0}
+    spine: {per_page: 0.002347}
+    safety: 0.375
+    spine_text_min_pages: 80
+    barcode: {width: 2.0, height: 1.2, from_spine: 0.375, from_bottom: 0.375}
+  lulu-hardcover:
+    edge: 0.625
+    panel: {extra_width: 0.25, extra_height: 0.5}
+    spine: {table: [[84, 0.25], [140, 0.5]]}
+    safety: 0.625
+    spine_text_min_pages: 81
+    barcode: {width: 3.622, height: 1.26, from_spine: 0.625, from_bottom: 0.625}

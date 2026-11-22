@@ -11,7 +11,7 @@ trick:
     shadow at their feet.
   art: trick.jpg
   prompt: |
-    The child stands on warm sandy ground in bright midday light, full body, seen from the front and slightly to the side, quite small on the page (about half the image height), wearing a wide-brimmed straw sun hat, looking down in surprise at their own shadow. The shadow is a short, squat, soft grey-blue shape on the ground that starts at the child's feet and reaches only a little way to one side: it is clearly much shorter than the child is tall. Both arms hang relaxed at the sides with loosely closed hands. A small round sunny-yellow sun with short rays sits directly above the child, just below the empty headline area. Nothing else in the picture. Plain cream paper background.
+    The child stands on warm sandy ground in bright midday light, full body, seen from the front and slightly to the side, quite small on the page (about half the image height), wearing a wide-brimmed straw sun hat, looking down in surprise at their own shadow. The shadow LIES FLAT ON THE GROUND like a dark puddle: a short, squat, soft grey-blue blob that is joined to the child's feet and spreads only a little way to one side across the sand, about as long as the child's leg. The shadow does not stand up and is not shaped like a standing figure. Both arms hang relaxed at the sides with loosely closed hands. A small round sunny-yellow sun with short rays sits directly above the child, just below the empty headline area. Nothing else in the picture. Plain cream paper background.
 
 benefit:
   headline: |

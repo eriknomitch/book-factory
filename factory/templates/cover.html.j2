@@ -1,0 +1,38 @@
+{#- A cover: one page holding the back panel, the spine and the front panel, or the front alone for the ebook.
+    Every position is in inches from the top-left corner of the file. fx, fy and bx, by are the corners of the
+    trimmed-page squares on the front and the back. -#}
+<!doctype html>
+<html lang="{{ lang }}"><head><meta charset="utf-8"/><title>{{ book_title }}</title>
+<style>
+@font-face { font-family: "{{ font.family }}"; font-weight: 600; src: url("{{ font_dir }}/{{ font.bold }}"); }
+@font-face { font-family: "{{ font.family }}"; font-weight: 400; src: url("{{ font_dir }}/{{ font.regular }}"); }
+@page { size: {{ g.width }}in {{ g.height }}in; margin: 0; }
+html, body { margin: 0; padding: 0; }
+.sheet { position: relative; width: {{ g.width }}in; height: {{ g.height }}in; overflow: hidden; background: {{ colors.paper }}; }
+.bg { position: absolute; left: 0; top: 0; width: {{ g.width }}in; height: {{ g.height }}in; z-index: 0; }
+.t { position: absolute; z-index: 1; margin: 0; text-align: center; font-family: "{{ font.family }}"; color: {{ colors.blue }}; }
+.accent { color: {{ colors.red }}; }
+.front { left: {{ fx + layout.side_margin }}in; width: {{ g.trim_w - 2 * layout.side_margin }}in; }
+.back { left: {{ bx + cover.back.margin }}in; width: {{ g.trim_w - 2 * cover.back.margin }}in; }
+.title { top: {{ fy + layout.title_top }}in; font-weight: 600; font-size: {{ layout.title_pt }}pt; line-height: 1.02; }
+.subtitle { top: {{ fy + layout.subtitle_top }}in; font-weight: 600; font-size: {{ layout.subtitle_pt }}pt; color: {{ colors.red }}; }
+.badge { display: inline-block; width: {{ layout.subtitle_pt * 1.65 }}pt; height: {{ layout.subtitle_pt * 1.65 }}pt;
+  line-height: {{ layout.subtitle_pt * 1.65 }}pt; border-radius: 50%; background: {{ colors.yellow }};
+  color: {{ colors.blue }}; margin-right: {{ layout.subtitle_pt * 0.25 }}pt; }
+.author { top: {{ fy + layout.author_top }}in; font-weight: 400; font-size: {{ layout.author_pt }}pt; }
+.back-headline { top: {{ by + cover.back.headline_top }}in; font-weight: 600; font-size: {{ cover.back.headline_pt }}pt; line-height: 1.08; }
+.back-body { top: {{ by + cover.back.body_top }}in; font-weight: 400; font-size: {{ cover.back.body_pt }}pt; line-height: 1.45; }
+.back-body p { margin: 0 0 {{ cover.back.body_pt * 0.7 }}pt 0; }
+</style></head>
+<body><div class="sheet">
+<img class="bg" src="{{ bg }}" alt=""/>
+{%- if back %}
+<h2 class="t back back-headline">{{ back_headline }}</h2>
+<div class="t back back-body">{% for para in back_body %}<p>{{ para }}</p>{% endfor %}</div>
+{%- endif %}
+<h1 class="t front title">{{ title_html }}</h1>
+<p class="t front subtitle">{{ subtitle_html }}</p>
+{%- if author %}
+<p class="t front author">{{ author }}</p>
+{%- endif %}
+</div></body></html>
