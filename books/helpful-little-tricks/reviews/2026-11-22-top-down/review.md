@@ -1,6 +1,6 @@
 # Review and plan: Helpful Little Tricks
 
-Written: 2026-11-22, by an agent, at the owner's request. Status: waiting for the owner to approve the plan at the end.
+Written: 2026-11-22, by an agent, at the owner's request. Status: the owner approved the plan on 2026-11-22. The answers are under "The owner's answers".
 
 How it was done: the book was built, and all 33 spreads were read in order with the words said aloud. The owner's four original pages and original cover were looked at beside the built ones. Books that sit near this one were looked up. Small faults were not collected. They belong to a later stage.
 
@@ -173,6 +173,18 @@ Not part of the plan. The owner should know them.
 2. Drop "Very" from "Very Angry Elephants In Orange Underpants"? I recommend it. This one is yours.
 3. The age on the cover. Yours said "Ages 3+". I recommend "Ages 4 to 8" on the back cover and no age on the front.
 4. American spelling ("color a star")? The sayings are the American ones (ROY G. BIV, Soggy Waffles, nachos), so I assume yes.
+
+## The owner's answers
+
+Given on 2026-11-22, one question at a time.
+
+| # | Question | Answer |
+|---|---|---|
+| 1 | "Port means left" out, "Eat a rainbow" in? | Replace it |
+| 2 | Drop "Very" from the elephants? | Drop "Very" and keep the trick. The owner first answered "remove this trick entirely", then corrected that. |
+| 3 | The age on the cover | "Ages 4 to 8" on the back cover, none on the front |
+| 4 | American spelling? | American |
+| | The rest of the plan as written | Approved. Start stage 2. |
 
 ## Comparable books looked at
 

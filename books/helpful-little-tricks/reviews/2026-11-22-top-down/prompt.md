@@ -100,4 +100,18 @@ After the review was sent, the owner wrote:
 Add the review (dated or indexed) to the book's directory and commit and make a PR. Include all data including my initial prompt.
 ```
 
-This folder is the answer to that message. The owner had not yet answered the review's four questions or approved its plan when this file was written.
+This folder is the answer to that message.
+
+The owner then wrote:
+
+```
+Ask me the questions one by one.
+```
+
+The questions were asked one at a time, with choices. The answers are in the [review](review.md#the-owners-answers). To the second question the owner chose "Let's remove this trick entirely.", and then wrote:
+
+```
+Actually, Just drop "Very" - keep the trick.
+```
+
+The owner approved the plan with the choice "Approved, start stage 2".

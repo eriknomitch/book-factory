@@ -13,7 +13,7 @@ Last updated: 2026-11-22.
 | Build | Runs. 601 checks pass. 2 fail, both because the author name and the copyright line are empty in [book.yaml](book.yaml). |
 | Files built | Interior PDF and cover PDF for Lulu hardcover and for KDP paperback, a fixed-layout EPUB, and a square ebook cover image |
 | Image spend | US$11.93 of a US$60 budget, 142 requests. The OpenRouter account had US$2.84 of credit left. |
-| Review | A top-down [review and plan](reviews/2026-11-22-top-down/review.md) was written on 2026-11-22. Its plan waits for the owner's approval. Nothing in the book has been changed yet. |
+| Review | A top-down [review and plan](reviews/2026-11-22-top-down/review.md) was written on 2026-11-22. The owner approved the plan the same day. Stage 2 is under way. |
 | Previews | [previews/](previews/contact-sheet.jpg) |
 
 ![All spreads](previews/contact-sheet.jpg)
@@ -24,7 +24,7 @@ The book is not publishable yet. Two checks fail, and no printer, store, or read
 
 ## Next
 
-0. The owner reads the [review and plan](reviews/2026-11-22-top-down/review.md), answers its four questions, and approves or changes the plan. The agent then carries it out in stages 2 to 4.
+0. The agent carries out the approved [plan](reviews/2026-11-22-top-down/review.md) in stages 2 to 4.
 1. The owner fills in `owner` in [book.yaml](book.yaml): author, copyright line, any further legal text, and a dedication if wanted. Then run the build. It should report no failed check.
 2. The owner looks through the previews and says what to change. Every page was reviewed by the agent that made it, and by nobody else.
 3. Upload the interior and cover PDFs to each printer's previewer and read what it reports. Order a printed proof.
@@ -35,7 +35,6 @@ The book is not publishable yet. Two checks fail, and no printer, store, or read
 
 | Item | Why it is needed |
 |---|---|
-| Approval of the plan in [review.md](reviews/2026-11-22-top-down/review.md), and answers to its four questions | Stage 2 of the review starts when the plan is approved |
 | Author name | Title page and front cover. Room is kept for one line under the catchphrase. |
 | Copyright line and any legal text | Page 2. A line about the AI-made illustrations belongs here ([ADR 0015](../../docs/adrs/0015-declare-ai-generated-artwork.md)). Its wording is the owner's. |
 | Dedication | Optional. Printed on page 2 if given. |

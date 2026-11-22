@@ -6,7 +6,7 @@ A review judges and proposes. It makes no decision by itself: what is carried ou
 
 | Date | Review | Status |
 |---|---|---|
-| 2026-11-22 | [Top-down review and plan](2026-11-22-top-down/review.md) | Stage 1 written. The plan waits for the owner's approval and for answers to four questions. |
+| 2026-11-22 | [Top-down review and plan](2026-11-22-top-down/review.md) | Stage 1 written. The owner answered its four questions and approved the plan on 2026-11-22. |
 
 ## What a review folder holds
 
