@@ -26,9 +26,11 @@ python3 -m factory.art spend <book>                       Image spend so far
 python3 -m factory.art model [<model>]                    What an image model accepts and costs
 ```
 
+The `justfile` at the root wraps these (`just` lists the recipes; `just build`, `just draft lessons/<slug>:trick 2`, `just spend`), and adds `just doctor` to check a session's tools and `just links` to check every relative link in the `.md` files.
+
 There is no linter and no test suite. The build's checks are the tests: `python3 -m factory.build <book>` exits 1 if any fails.
 
-The cloud environment's setup script installs WeasyPrint, fontTools, EPUBCheck, and the OpenRouter plugin for Claude Code, and pulls the artwork from Git LFS. If a tool is missing, or a master image turns out to be a few lines of text, see "What a session needs" in the runbook. Image requests need the OpenRouter key that is saved on the cloud environment. The key is added by the network proxy and is not visible in the container. The `OPENROUTER_API_KEY` variable holds a placeholder, not the key.
+The cloud environment's setup script installs WeasyPrint, fontTools, EPUBCheck, `just`, and the OpenRouter plugin for Claude Code, and pulls the artwork from Git LFS. If a tool is missing, or a master image turns out to be a few lines of text, see "What a session needs" in the runbook. Image requests need the OpenRouter key that is saved on the cloud environment. The key is added by the network proxy and is not visible in the container. The `OPENROUTER_API_KEY` variable holds a placeholder, not the key.
 
 ## You may decide. Record it.
 
