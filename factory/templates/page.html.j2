@@ -8,7 +8,7 @@
 <p class="caption"{% if not page.kern %} style="{{ no_kern | e }}"{% endif %}>{{ page.caption_html }}</p>
 {%- endif %}
 {%- if page.trick_no %}
-<p class="num">{{ page.trick_no }}</p>
+<p class="num"{% if page.number_bottom %} style="top: {{ u(trim_h - page.number_bottom - layout.number.size) }}"{% endif %}>{{ page.trick_no }}</p>
 {%- endif %}
 {%- elif page.kind == "chart" %}
 <h1 class="headline"{% if page.headline_style %} style="{{ page.headline_style.replace('{pt}', pt(page.headline_pt or 0)) | e }}"{% endif %}>{{ page.headline_html }}</h1>

@@ -12,4 +12,22 @@ The request names no goal and no readers of its own. The review uses the ones in
 
 ## Later messages
 
-None yet.
+The owner typed no further message. The questions were asked one at a time with choices, and the owner answered by choosing. The choices taken, word for word:
+
+```
+Open with a famous saying
+```
+
+```
+Righty tighty, then Left hand L (Recommended)
+```
+
+```
+Leave it for now, list it as open (Recommended)
+```
+
+```
+Approved, start stage 2 (Recommended)
+```
+
+What each one answered is in the [review](review.md#the-owners-answers).

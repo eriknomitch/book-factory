@@ -1,4 +1,5 @@
 # Page 3. Wording decided by an agent under ADR 0006, rewritten after the top-down review of 2026-11-22.
+# The last paragraph was added after the second-pass review of the same day.
 template: text
 nav_label: A note for grown-ups
 headline: |
@@ -17,3 +18,6 @@ body:
   - >-
     There is no need to go in order, and no hurry. One trick a day makes a
     month. The chart at the back keeps count, and the good ones stick for life.
+  - >-
+    The last page has a little more for you about some of the tricks.
+    Please read its notes on the safety tricks before you teach them.

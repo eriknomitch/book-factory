@@ -8,12 +8,12 @@ Last updated: 2026-11-22.
 
 | | |
 |---|---|
-| Stage | Complete in draft, and reviewed from the top down in four stages. The owner's text and the owner's steps remain. |
+| Stage | Complete in draft, and reviewed from the top down twice. The owner's steps remain, and the text of page 2. |
 | Pages | 66: title page, "This book belongs to", a note for grown-ups, 60 lesson pages, a chart of the thirty tricks on two pages, and notes for grown-ups |
-| Build | Runs. 797 checks pass and none fail. |
+| Build | Runs. 853 checks pass, with no warnings, and none fail. |
 | Files built | Interior PDF and cover PDF for Lulu hardcover and for KDP paperback, a fixed-layout EPUB, and a square ebook cover image |
 | Image spend | US$12.46 of a US$60 budget, 148 requests. The OpenRouter account had US$1.63 of credit left on 2026-11-22. |
-| Review | A top-down [review and plan](reviews/2026-11-22-top-down/review.md) was written on 2026-11-22. The owner approved the plan the same day, and all four stages were carried out. Its [outcome](reviews/2026-11-22-top-down/outcome.md) says what changed, what did not, and what is open. |
+| Review | A top-down [review and plan](reviews/2026-11-22-top-down/review.md) was written on 2026-11-22. The owner approved the plan the same day, and all four stages were carried out. Its [outcome](reviews/2026-11-22-top-down/outcome.md) says what changed, what did not, and what is open. A [second-pass review](reviews/2026-11-22-second-pass/review.md) followed the same day, after the lessons were re-ordered. Its [outcome](reviews/2026-11-22-second-pass/outcome.md) is filed with it. |
 | Previews | [previews/](previews/contact-sheet.jpg) |
 
 ![All spreads](previews/contact-sheet.jpg)
@@ -24,7 +24,7 @@ The book is not publishable yet. Every check passes, but no printer, store, or r
 
 ## Next
 
-1. The owner fills in `owner` in [book.yaml](book.yaml): author, copyright line, any further legal text, and a dedication if wanted. Then run the build. It should report no failed check.
+1. The owner completes `owner` in [book.yaml](book.yaml): the author is set, and the copyright line is "2027" alone. A full notice, any further legal text, and a dedication if wanted are still to come.
 2. The owner looks through the previews and says what to change. Every page was reviewed by the agent that made it, and by nobody else.
 3. Upload the interior and cover PDFs to each printer's previewer and read what it reports. Order a printed proof.
 4. Open the EPUB in Kindle Previewer and Apple Books.
@@ -34,8 +34,7 @@ The book is not publishable yet. Every check passes, but no printer, store, or r
 
 | Item | Why it is needed |
 |---|---|
-| Author name | Title page and front cover. Room is kept for one line under the catchphrase. |
-| Copyright line and any legal text | Page 2. A line about the AI-made illustrations belongs here ([ADR 0015](../../docs/adrs/0015-declare-ai-generated-artwork.md)). Its wording is the owner's. |
+| A full copyright notice and any legal text | Page 2 prints "2027" and nothing else of the owner's. The owner chose on 2026-11-22 to leave it for now. A line about the AI-made illustrations belongs here ([ADR 0015](../../docs/adrs/0015-declare-ai-generated-artwork.md)). Its wording is the owner's. |
 | Dedication | Optional. Printed on page 2 if given. |
 | A look at every spread | The lessons, their wording, the "Your turn" lines, and the pictures were chosen and reviewed by an agent |
 | Whether to print the names of the bodies whose advice the notes follow | The plan said the notes would name them. They are not printed. They are listed in the [fact check](research/2026-11-22-notes-for-grown-ups.md). |
@@ -44,7 +43,7 @@ The book is not publishable yet. Every check passes, but no printer, store, or r
 | ISBNs and prices | One ISBN for each printed format sold beyond the printer's own shop, and one for the EPUB if a store needs it. Costs are in [covers, costs, and store rules](../../docs/research/2026-11-22-covers-costs-and-store-rules.md). |
 | Cover finish, glossy or matte | Chosen when uploading |
 | Whether "30 Tricks That Stick for Life!" is already in use | Not checked |
-| Approval of the [second-pass plan](reviews/2026-11-22-second-pass/review.md), and its two questions | Stage 2 of that review waits for it |
+| A read-aloud with a child | Two agent reviews have been made and no person has read the book. The opening order and the size of the words on the pictures are judgments nobody has tested. |
 | The declarations of AI-generated artwork | Made by the owner when uploading. [ADR 0015](../../docs/adrs/0015-declare-ai-generated-artwork.md) says what to answer. |
 | Uploading, the printed proof, and the decision that the book is finished | Only the owner can do these |
 
@@ -67,6 +66,8 @@ Made by an agent under [ADR 0006](../../docs/adrs/0006-agents-decide-under-deleg
 | 2026-11-22 | Approved by the owner: the front cover gains small pictures from inside, the back names three sayings and says "Ages 4 to 8" | [ADR 0018](../../docs/adrs/0018-cover-with-pictures-from-inside-for-helpful-little-tricks.md) |
 | 2026-11-22 | Approved by the owner: each lesson has its number in a badge, and its right-hand page has a "Your turn" line | [ADR 0019](../../docs/adrs/0019-numbered-lessons-and-a-line-for-the-child.md) |
 | 2026-11-22 | Asked for by the owner: the lessons run from the easiest and most needed to the most advanced. An agent placed each lesson. | [ADR 0021](../../docs/adrs/0021-lessons-ordered-from-easiest-to-most-advanced-for-helpful-little-tricks.md) |
+| 2026-11-22 | Chosen by the owner: "Righty tighty" opens the book, then "My left hand makes an L", then the nine everyday habits with no two of one subject side by side | [ADR 0022](../../docs/adrs/0022-a-famous-saying-opens-helpful-little-tricks.md) |
+| 2026-11-22 | Approved by the owner: the build warns about a word on a picture smaller than a size the book sets. This book sets 14 pt. | [ADR 0023](../../docs/adrs/0023-a-lower-size-limit-for-words-on-pictures.md) |
 
 Smaller choices, not worth an ADR each:
 
@@ -97,9 +98,30 @@ Smaller choices, not worth an ADR each:
 | Kerning is off on the ROY G. BIV and planets pages | The typeface pulls a capital V into the letter or space before it |
 | The sayings made of first letters have no full stop | Three of the four had none |
 | The title page child was made 15% smaller | The author line did not fit above the child's hair |
+| The lesson number on the alligator page sits beside the top of the pile | In the corner it hid one of the ten apples |
+| The months and the compass letters are 16 pt | They were 12 and 13 pt, and the trick on those two pages is in those words |
 | The cover uses the jar picture from "Righty tighty", not a new painting | It is the hero cover.md proposed, and it was already reviewed |
 
 ## Log
+
+### 2026-11-22: second-pass review, stages 2 to 4
+
+No picture was changed and no image was requested.
+
+- The owner chose a different opening from the one the review proposed: a famous saying first. "Righty tighty" is now lesson 1, "My left hand makes an L" lesson 2, and the nine everyday habits lessons 3 to 11 ([ADR 0022](../../docs/adrs/0022-a-famous-saying-opens-helpful-little-tricks.md)). Lessons 12 to 30 did not move. The numbers in the notes on the last page follow.
+- Page 3 has a new last paragraph that sends the adult to the notes on the last page before teaching the safety tricks.
+- The build warns about a word on a picture under a size the book sets ([ADR 0023](../../docs/adrs/0023-a-lower-size-limit-for-words-on-pictures.md)). It gave 17 warnings at 14 pt. The compass letters and the twelve months are now 16 pt and "my friend" on the card is 14 pt. No warning is left.
+- Two "Your turn" lines now have the child use the trick: the compass points, and the S's in "dessert".
+- The lesson number on the alligator page hid one of the ten apples. A page can now set `number_bottom` to lift its number, and that page does.
+- The book's `README.md` lists the lessons in the present order.
+- The build passes 853 checks, with no warnings, and fails none. The alligator page was opened from the EPUB in a browser.
+- The review's [outcome](reviews/2026-11-22-second-pass/outcome.md) says what changed, what did not, and what is open.
+
+Not done, and not checked:
+
+- Nobody but an agent has read the changed pages, and no child has been read the book.
+- Whether the larger labels read well on paper.
+- Page 2 still prints "2027" as the owner's only line.
 
 ### 2026-11-22: second-pass review, stage 1
 

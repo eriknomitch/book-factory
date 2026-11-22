@@ -1,6 +1,6 @@
 # Review and plan: Helpful Little Tricks, second pass
 
-Written: 2026-11-22, by an agent, at the owner's request. Status: waiting for the owner to approve the plan at the end.
+Written: 2026-11-22, by an agent, at the owner's request. Status: the owner approved the plan on 2026-11-22, with a different opening from the one proposed. The answers are under "The owner's answers". The plan has been carried out: see the [outcome](outcome.md).
 
 How it was done: the book was built, and all 34 spreads and the cover were read in order with the words said aloud. The [first review](../2026-11-22-top-down/review.md) and its [outcome](../2026-11-22-top-down/outcome.md) were read first, so that nothing it settled is reopened without a new reason. Small faults were not collected.
 
@@ -160,7 +160,16 @@ The book's budget has US$47.54 left, so the account's credit is the limit, as be
 
 ## The owner's answers
 
-Not given yet.
+Given on 2026-11-22, one question at a time, by choosing from the choices offered.
+
+| # | Question | Answer |
+|---|---|---|
+| 1 | The order of the first nine lessons | "Open with a famous saying". This was the third choice, not the recommended one. It goes further than the plan above. |
+| 1, follow-up | Which opening | "Righty tighty, then Left hand L". Then the nine habits as lessons 3 to 11, with no two hygiene spreads side by side. Lessons 12 to 30 unchanged. |
+| 2 | Page 2 | "Leave it for now, list it as open" |
+| 3 | The plan as a whole, with the opening just chosen | "Approved, start stage 2" |
+
+The order that was built is in [ADR 0022](../../../../docs/adrs/0022-a-famous-saying-opens-helpful-little-tricks.md). It replaces the table under "The new order of the first nine" above.
 
 ## Comparable books looked at
 

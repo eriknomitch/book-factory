@@ -6,7 +6,7 @@ This file provides guidance to coding agents when working in this repository.
 
 A "book factory": shared tooling and documentation for producing books, plus one folder per book. Each book is built into a print-ready PDF per printer and a fixed-layout EPUB.
 
-`books/helpful-little-tricks/` is the only book. As of 2026-11-22 all 66 pages and the covers are built, and a top-down review has been carried out ([reviews](books/helpful-little-tricks/reviews/README.md)). It waits on the owner's text (author, copyright line) and the owner's steps.
+`books/helpful-little-tricks/` is the only book. As of 2026-11-22 all 66 pages and the covers are built, and a top-down review has been carried out ([reviews](books/helpful-little-tricks/reviews/README.md)). A second review the same day changed the opening. The author is set and the build passes every check. It waits on the text of the copyright page and the owner's steps.
 
 ## Start here
 

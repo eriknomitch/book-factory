@@ -15,18 +15,18 @@ trick:
     A knuckle month has 31 days. A dip month has fewer.
   clear_top: 45   # more empty paper than usual, for the two-line caption
   labels:   # the months in order: knuckle months in red above the knuckles, dip months in blue under the dips
-    - {text: "Jan", x: 1.72, y: 3.37, pt: 13, color: "red"}
-    - {text: "Feb", x: 1.92, y: 4.52, pt: 12}
-    - {text: "Mar", x: 2.45, y: 3.37, pt: 13, color: "red"}
-    - {text: "Apr", x: 2.61, y: 4.52, pt: 12}
-    - {text: "May", x: 3.22, y: 3.37, pt: 13, color: "red"}
-    - {text: "Jun", x: 3.3, y: 4.52, pt: 12}
-    - {text: "Jul", x: 3.9, y: 3.37, pt: 13, color: "red"}
-    - {text: "Aug", x: 4.55, y: 3.37, pt: 13, color: "red"}
-    - {text: "Sep", x: 5.22, y: 4.52, pt: 12}
-    - {text: "Oct", x: 5.3, y: 3.37, pt: 13, color: "red"}
-    - {text: "Nov", x: 5.92, y: 4.52, pt: 12}
-    - {text: "Dec", x: 6.07, y: 3.37, pt: 13, color: "red"}
+    - {text: "Jan", x: 1.72, y: 3.37, pt: 16, color: "red"}
+    - {text: "Feb", x: 1.92, y: 4.52, pt: 16}
+    - {text: "Mar", x: 2.45, y: 3.37, pt: 16, color: "red"}
+    - {text: "Apr", x: 2.61, y: 4.52, pt: 16}
+    - {text: "May", x: 3.22, y: 3.37, pt: 16, color: "red"}
+    - {text: "Jun", x: 3.3, y: 4.52, pt: 16}
+    - {text: "Jul", x: 3.9, y: 3.37, pt: 16, color: "red"}
+    - {text: "Aug", x: 4.55, y: 3.37, pt: 16, color: "red"}
+    - {text: "Sep", x: 5.22, y: 4.52, pt: 16}
+    - {text: "Oct", x: 5.3, y: 3.37, pt: 16, color: "red"}
+    - {text: "Nov", x: 5.92, y: 4.52, pt: 16}
+    - {text: "Dec", x: 6.07, y: 3.37, pt: 16, color: "red"}
   alt: >-
     Two fists side by side with the backs of the hands facing up. Each of the
     eight knuckles is painted yellow, and each dip between them blue.
