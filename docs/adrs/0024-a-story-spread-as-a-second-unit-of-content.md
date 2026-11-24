@@ -89,4 +89,4 @@ Run on 2026-11-24, on the branch that carries the proposal.
 - Each new check was made to fail: a line of 662 pt, a page of five lines, a story whose opening page was removed so that every left page fell on the right, and a brown rectangle painted into a text area.
 - `python3 -m factory.art clear` measured a story page by its target, `story/03-a-large-face:left`.
 
-Not run: a request for a story page's picture through the art tool, because the book has no budget and its manuscript is not approved. The path that reads the page's prompt was run, and the request itself was not sent.
+Run later on 2026-11-24, after the owner approved the manuscript: four story pages were drafted at 1K with `python3 -m factory.art page erik-mooves-in story/<slug>:<part>`, and each draft's text area was measured with `clear`. Not run: a 4K render and a promoted master of a story page, because the OpenRouter account ran out of usable credit. A build with real story masters has therefore not been run in the repository.

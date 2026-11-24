@@ -6,14 +6,16 @@ A picture book for children of three to five. It tells one story: a boy of about
 
 ## Status (2026-11-24)
 
-The manuscript and the character sheet are written and wait for the owner's approval. No artwork has been drafted and no money has been spent. The current state, the next steps, and what is waiting on the owner are in [progress.md](progress.md).
+The owner has approved the manuscript and the character sheet. The character sheets are painted and four pages are drafted. No page is final: the image account needs credit before anything more can be painted. The current state, the next steps, and what is waiting on the owner are in [progress.md](progress.md).
+
+![The five characters](art/references/cast.jpg)
 
 | To read | What it is |
 |---|---|
 | [manuscript.md](manuscript.md) | The whole text, the page plan, and what each picture shows |
-| [characters.md](characters.md) | Erik, Mummy, Pappa, Hiral, Moomis, and the house, in words |
+| [characters.md](characters.md) | Erik, Mummy, Pappa, Hiral, Moomis, and the house, in words, and the painted sheets |
 
-To build: `python3 -m factory.build erik-mooves-in` from the repository root. Until the artwork exists it builds three pages and fails four checks, which is correct. See [Producing a book](../../docs/producing-a-book.md).
+To build: `python3 -m factory.build erik-mooves-in` from the repository root. Until it has masters it builds three pages and fails the two checks for the printers' page minimum, which is correct. See [Producing a book](../../docs/producing-a-book.md).
 
 ## The brief
 
@@ -41,7 +43,7 @@ Helpful Little Tricks is thirty lessons that can be read in any order. This book
 | [open-decisions.md](open-decisions.md) | Decisions still pending |
 | `story/<slug>/spread.yaml` | One file per spread: the text of its two pages, and what each picture shows |
 | `matter/` | The title page, page 2, and page 32 |
-| `art/` | The blank paper of text-only pages. The style text, the references, and the spend ledger are added when the artwork starts. |
+| `art/` | The style text, the composition rule, the reference sheets and their prompts, approved drafts that wait for a 4K render, the spend ledger, and the blank paper of text-only pages |
 | [fonts/](fonts/README.md) | Fredoka and its license |
 | [research/](research/2026-11-24-gujarati-words-and-customs.md) | What was checked about the words, the customs, and the cow |
 | `previews/` | Small images of every spread, rebuilt by each build |

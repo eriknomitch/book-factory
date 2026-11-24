@@ -8,7 +8,7 @@ A "book factory": shared tooling and documentation for producing books, plus one
 
 There are two books.
 
-`books/erik-mooves-in/` is a story of 32 pages. As of 2026-11-24 its manuscript and its character sheet are written and wait for the owner's approval. It has no artwork and no art budget. Do not draft artwork for it until its `progress.md` says both are approved.
+`books/erik-mooves-in/` is a story of 32 pages. As of 2026-11-24 the owner has approved its manuscript and its character sheet, the character sheets are painted, and four pages are drafted at 1K. It has no masters yet: the OpenRouter account ran out of usable credit. Its `progress.md` says how to carry on.
 
 `books/helpful-little-tricks/` is the first book. As of 2026-11-22 all 66 pages and the covers are built, and a top-down review has been carried out ([reviews](books/helpful-little-tricks/reviews/README.md)). A second review the same day changed the opening. The author is set and the build passes every check. It waits on the text of the copyright page and the owner's steps.
 

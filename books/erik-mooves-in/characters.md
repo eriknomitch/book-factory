@@ -1,6 +1,6 @@
 # Character sheet: Erik Mooves In
 
-Draft 1, 2026-11-24. Written by an agent. It waits for the owner's approval, together with the [manuscript](manuscript.md). No artwork has been drafted.
+Draft 1, 2026-11-24. Written by an agent, and approved by the owner the same day ([ADR 0026](../../docs/adrs/0026-the-story-characters-and-painting-style-of-erik-mooves-in.md)). The painted sheets that were made from it are described at the [end](#the-painted-sheets).
 
 This is the sheet in words. Once it is approved, three things are made from it, in this order:
 
@@ -136,3 +136,24 @@ Two things differ from the first book.
 - Light: the story has two nights and two mornings. Night pictures are blue and lamp-yellow, and still painted on cream paper.
 
 The first book's reference images are not used. They show another child.
+
+## The painted sheets
+
+Painted on 2026-11-24, after the owner approved this sheet. They are in `art/references/` and are sent with every page. Where a painted sheet and the words above disagree, the painted sheet is what the pages follow.
+
+| Sheet | Shows |
+|---|---|
+| ![The five characters in a row](art/references/cast.jpg) | `cast.jpg`: the five side by side, for their sizes and colours |
+| ![Erik from the side, from behind, with his shoes, sitting, in pajamas](art/references/erik.jpg) | `erik.jpg`: Erik from the side and from behind, holding his shoes, sitting, in pajamas, three faces, his shoes and his bag |
+| ![Moomis standing, lying down, and peeking round a wall](art/references/moomis.jpg) | `moomis.jpg`: Moomis from the side and from behind, lying down, walking, her face, her face round a wall, and the four red boots |
+
+What came out differently from the words:
+
+| Words | Painted |
+|---|---|
+| Moomis has one rust red patch across her back, the same from either side | She has a patch around one eye or both, a large patch on her back, and one or two on her rump. They differ a little from view to view. |
+| Erik comes up to Mummy's hip and is a head shorter than Hiral | In the line-up he is nearly as tall as Hiral. Each page's prompt says he is small and a head shorter than she is, and the first drafts drew him so. |
+| Erik's cowlick is at the back of his head | It stands up at the crown |
+| Erik's sneakers have one white strap | Two green straps and a white toe on the sheet's large drawing, one strap where he holds them |
+
+Mummy, Pappa, and Hiral have no sheet of their own. The line-up has been enough for Mummy and Pappa on the one page drafted with them. Hiral was drafted once with a red dot on her forehead that the line-up does not have: see `progress.md`.

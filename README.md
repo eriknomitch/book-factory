@@ -51,7 +51,7 @@ The repository is set up so that a coding agent can carry a book forward from on
 
 | Book | Kind | Stage |
 |---|---|---|
-| [Erik Mooves In](books/erik-mooves-in/README.md) | Children's picture book, one story | The manuscript and the character sheet are written and wait for the owner's approval. No artwork. See its [progress log](books/erik-mooves-in/progress.md). |
+| [Erik Mooves In](books/erik-mooves-in/README.md) | Children's picture book, one story | The owner approved the manuscript and the character sheet. The character sheets are painted and four pages are drafted. No page is final: the image account needs credit. See its [progress log](books/erik-mooves-in/progress.md). |
 | [Helpful Little Tricks](books/helpful-little-tricks/README.md) | Children's picture book | All 66 pages and the covers are built. A top-down review has been carried out. Waiting on the owner's text and steps. See its [progress log](books/helpful-little-tricks/progress.md). |
 
 ## The factory
