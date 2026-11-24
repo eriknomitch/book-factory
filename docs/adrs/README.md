@@ -29,8 +29,9 @@ One file per decision. A record states the context, the decision, and the conseq
 | [0021](0021-lessons-ordered-from-easiest-to-most-advanced-for-helpful-little-tricks.md) | Lessons ordered from easiest to most advanced, for Helpful Little Tricks | Accepted. Order of lessons 1 to 11 superseded by 0022 | 2026-11-22 |
 | [0022](0022-a-famous-saying-opens-helpful-little-tricks.md) | A famous saying opens Helpful Little Tricks | Accepted | 2026-11-22 |
 | [0023](0023-a-lower-size-limit-for-words-on-pictures.md) | A lower size limit for words on pictures | Accepted | 2026-11-22 |
-| [0024](0024-a-story-spread-as-a-second-unit-of-content.md) | A story spread as a second unit of content | Proposed | 2026-11-24 |
+| [0024](0024-a-story-spread-as-a-second-unit-of-content.md) | A story spread as a second unit of content | Accepted | 2026-11-24 |
 | [0025](0025-erik-mooves-in-in-the-format-of-helpful-little-tricks.md) | Erik Mooves In is made in the format of Helpful Little Tricks | Accepted | 2026-11-24 |
+| [0026](0026-the-story-characters-and-painting-style-of-erik-mooves-in.md) | The story, the characters, and the painting style of Erik Mooves In | Accepted | 2026-11-24 |
 
 ## Statuses
 

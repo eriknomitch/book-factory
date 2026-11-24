@@ -8,4 +8,10 @@ right:
   picture: >-
     Erik in the back seat of a car, seen through the side window, with a small navy bag
     on his lap. He watches houses go by. No driver is shown.
+  alt: >-
+    A small boy with sandy hair sits buckled into a child's car seat with a navy
+    backpack on his lap. He looks out of the car window at houses going by.
   art: right.jpg
+  clear_top: 30
+  prompt: |
+    Inside the back of a car, seen from the side. ERIK sits in a child's car seat, buckled in with its harness, in the lower middle of the image, seen from the side and facing right. He wears his dusty blue hooded sweatshirt and brown corduroy trousers and his leaf-green sneakers. His small navy blue backpack sits on his lap and he holds it with both hands. He looks out of the car window beside him with a quiet, watchful face. Through the window, a row of small simple houses and round trees goes by in soft colours. The car's inside is plain and soft grey-brown. Only Erik is in the picture: no driver, no other person, no part of another person.

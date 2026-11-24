@@ -17,7 +17,7 @@ The build exists and the first book has been through it from the first page to t
 - Artwork is generated through an image API, reviewed, and stored as text-free masters. All text is live type.
 - One book is in progress: [Helpful Little Tricks](books/helpful-little-tricks/README.md). All 66 pages and its covers are built, and a top-down review of the book has been carried out. It waits on the owner's text and the owner's steps.
 - ADRs 0001 to 0015 are accepted.
-- A second book was started on 2026-11-24: [Erik Mooves In](books/erik-mooves-in/README.md), one continuous story. Its manuscript waits for the owner's approval. A story spread was proposed as a second unit of content beside the lesson ([ADR 0024](docs/adrs/0024-a-story-spread-as-a-second-unit-of-content.md)).
+- A second book was started on 2026-11-24: [Erik Mooves In](books/erik-mooves-in/README.md), one continuous story. The owner approved its manuscript the same day, and its artwork has begun. A story spread is a second unit of content beside the lesson ([ADR 0024](docs/adrs/0024-a-story-spread-as-a-second-unit-of-content.md)).
 - Not built yet: CMYK output for IngramSpark. The research covers picture books only; text-heavy books with reflowable EPUB have not been researched.
 
 ![Helpful Little Tricks spreads](books/helpful-little-tricks/previews/contact-sheet.jpg)

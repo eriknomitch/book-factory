@@ -148,7 +148,7 @@ Open `books/<book>/previews/`. The checks do not see what a reader sees: type si
 
 ### A story spread
 
-A book that tells one continuous story is made of story spreads, not lessons ([ADR 0024](adrs/0024-a-story-spread-as-a-second-unit-of-content.md), proposed on 2026-11-24). The loop is the same, with these differences.
+A book that tells one continuous story is made of story spreads, not lessons ([ADR 0024](adrs/0024-a-story-spread-as-a-second-unit-of-content.md)). The loop is the same, with these differences.
 
 - Write `story/<slug>/spread.yaml`, with a `left` and a `right` page. A spread with only one of the two is a single page, such as the right-hand page a story opens on.
 - Text: a few lines, in `text`. They are set as written, one line of the file to one line of the page, where a lesson has its headline. The book's `layout.story_pt` is the size and `layout.story_lines` the most lines a page may have. A page may have no text.

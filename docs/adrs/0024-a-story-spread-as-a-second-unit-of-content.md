@@ -1,8 +1,8 @@
 # 0024. A story spread as a second unit of content
 
-- Status: Proposed
-- Date: 2026-11-24
-- Proposed by: an agent, at the owner's request. The owner asked for a proposal, so it is not accepted under [0006](0006-agents-decide-under-delegation.md).
+- Status: Accepted
+- Date: 2026-11-24 (proposed and accepted)
+- Decided by: an agent, under [0006](0006-agents-decide-under-delegation.md). The owner asked for a proposal, read it, and answered "You choose".
 
 ## Context
 

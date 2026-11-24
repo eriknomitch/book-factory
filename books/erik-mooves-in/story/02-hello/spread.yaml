@@ -8,7 +8,14 @@ left:
     In the hallway. Mummy crouches to Erik's height, a stack of thin green and gold
     bangles on each wrist. Behind her, Pappa wipes floury hands on the checked towel
     over his shoulder.
+  alt: >-
+    A woman in a teal tunic crouches down low and smiles, with green and gold bangles on
+    both wrists. Behind her a man with glasses and a moustache wipes floury hands on a
+    yellow checked towel.
   art: left.jpg
+  clear_top: 30
+  prompt: |
+    The front hallway of a family home: a wooden floor with a long striped runner rug. MUMMY crouches down low in the middle of the image, knees bent, turned toward the right side of the image, with her hands resting open on her knees and the stacks of green and gold bangles clear on both wrists. She smiles gently at someone out of the picture on the right. Behind her and to the left stands PAPPA, wiping his floury hands on the yellow checked kitchen towel that hangs over his shoulder. His fingers are white with flour and a small puff of flour dust hangs in the air. He smiles with his mouth closed and also looks to the right. Only Mummy and Pappa are in the picture.
 
 right:
   text: |
@@ -18,4 +25,11 @@ right:
     Hiral bounces on her toes and waves with both arms, her mouth wide open. Erik stands
     just inside the door in his socks. He holds his bag in one hand and his shoes,
     tightly, in the other. He has not put them in the line.
+  alt: >-
+    A girl with two braids bounces on her toes and waves both arms. A small boy stands
+    by the front door in his socks, holding a backpack in one hand and his green shoes
+    in the other.
   art: right.jpg
+  clear_top: 30
+  prompt: |
+    The front hallway of a family home, just inside the front door: a wooden floor with a long striped runner rug, and the closed front door on the right side of the image. HIRAL is on the left side of the image, bouncing up on her toes, turned toward the right, waving both arms above her shoulders, her mouth wide open in the middle of a word, her braids swinging. ERIK stands on the right side of the image by the door, small, a head shorter than Hiral, facing left toward her. He is in his grey socks. He holds his small navy blue backpack in one hand at his side, and with the other arm he hugs his pair of leaf-green sneakers against his chest. His mouth is closed and he looks up at her from under his eyebrows, quiet and watchful. Only Hiral and Erik are in the picture.

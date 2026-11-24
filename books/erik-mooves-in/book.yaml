@@ -7,8 +7,8 @@ identifier: urn:uuid:4bf1f1ac-a945-45e5-bcc1-20b40d41c107   # replaced by the IS
 
 # Text only the owner can supply. The build fails its "owner" checks while author or copyright is empty.
 owner:
-  author: ""        # as it should appear on the title page and the cover
-  copyright: ""     # the copyright line, printed on page 2
+  author: "Erik Nomitch"        # as it should appear on the title page and the cover
+  copyright: "2027"     # the copyright line, printed on page 2. The owner gave "Copyright 2027".
   rights: ""        # any further legal text for page 2
   dedication: ""    # optional
 
@@ -64,12 +64,16 @@ layout:
   number: {x: 0.5, bottom: 0.5, size: 0.56, pt: 20}
 
 art:
-  budget_usd: 0           # not set. The image tool makes no request until the owner sets a budget.
+  budget_usd: 25          # the owner set no limit (2026-11-24). This is an agent's guard: the top of its estimate.
+                          # Raising it is the owner's decision.
   master_px: 2700         # square masters; 8.75 in at 300 ppi needs 2625
   model: google/gemini-nano-banana-2.1
   paper: art/paper.jpg    # blank paper, the background of text-only pages. The first book's sheet.
   clear_top: 40           # percent asked for in the prompt. Four lines of story text need about 30.
-  references: []          # the character sheets, once they are painted and approved
+  references:             # the character sheets, sent with every page so the five stay the same
+    - art/references/cast.jpg
+    - art/references/erik.jpg
+    - art/references/moomis.jpg
 
 # Page order: 32 pages. Three pages of front matter, so every spread of the story is one opening.
 # A story entry is added here when its masters exist: the build stops if a page's master is missing.
