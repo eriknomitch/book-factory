@@ -22,6 +22,8 @@ Numbers are kept from the first version of this list. Decided since then:
 
 The owner set no art budget. `art.budget_usd` in [book.yaml](book.yaml) is an agent's guard of US$25, and US$0.38 of it is spent.
 
+On 2026-11-24 the owner approved spending the estimate below ("Go ahead and spend that"). The account's credit had not changed when that was read, and it refused two more requests.
+
 The account is the limit that binds. On 2026-11-24 it had US$1.25 left of the US$15 bought, and it refused every request from then on, a 1K draft and a 4K render alike, with "This request's maximum cost exceeds your available credits". The last request it accepted was made with US$1.30 left. Credit is added at https://openrouter.ai/settings/credits.
 
 - What is left to paint: 26 drafts, 30 renders at 4K, and a cover.

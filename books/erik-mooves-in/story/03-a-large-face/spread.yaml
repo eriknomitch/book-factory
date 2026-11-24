@@ -8,7 +8,13 @@ left:
     The far end of the hallway. Around the corner of the wall come a wide pink nose, one
     dark eye with long lashes, and one long rust-red ear. Nothing more of the animal
     shows.
+  alt: >-
+    The end of a hallway. Around the corner of the wall come a pink nose, one dark eye
+    with long lashes, and one long rust-red ear.
   art: left.jpg
+  clear_top: 30
+  prompt: |
+    The far end of the hallway of a family home: the wooden floor, the long striped runner rug, and on the right side of the image the corner where the hallway wall ends. Peeking around that corner from behind it, exactly as in the reference sheet of the cow, is part of the face of MOOMIS: her wide pink nose, one large dark eye with long lashes, one small horn, and one very long drooping rust-red ear. The rest of her is hidden behind the wall and is not shown. She looks toward the left. The left half of the image is the empty hallway. No people are in the picture.
 
 right:
   text: |
@@ -16,4 +22,10 @@ right:
   picture: >-
     Erik, close up, with wide eyes, hugging his bag and his shoes. A large soft shadow
     lies across the floor toward him.
+  alt: >-
+    The small boy stands still with wide eyes and hugs his backpack and his green shoes.
+    A large soft shadow lies across the floor toward him.
   art: right.jpg
+  clear_top: 30
+  prompt: |
+    The hallway of a family home, with the wooden floor and the striped runner rug. ERIK stands in the right half of the image, seen from the knees up, small, facing left, in his grey socks. He hugs his navy blue backpack and his pair of leaf-green sneakers against his chest with both arms, so that his hands are hidden behind them. His eyes are very wide, his eyebrows are up, and his mouth is closed tight. He leans back a little. From the left edge of the image a large, soft, rounded grey-brown shadow lies across the floor and reaches his feet. Whatever casts the shadow is not in the picture. Only Erik is in the picture.

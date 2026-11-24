@@ -7,7 +7,14 @@ left:
   picture: >-
     Erik, in pajamas, walks down the hallway and carries his green shoes in both hands.
     Through the bedroom door behind him, his bag lies open and empty on the floor.
+  alt: >-
+    The boy, in pale green pajamas, walks down the hallway carrying his green shoes in
+    both hands. Behind him, through a bedroom door, his backpack lies open and empty on
+    the floor.
   art: left.jpg
+  clear_top: 30
+  prompt: |
+    The hallway of a family home in the evening, in warm lamplight, with the wooden floor and the long striped runner rug. ERIK walks toward the right in the middle of the image, in his plain pale green pajamas and bare feet, carrying his pair of leaf-green sneakers in front of him with both hands and looking down at them. Behind him on the left is an open bedroom door, and through it, on the bedroom floor, lies his small navy blue backpack: unzipped, wide open, flat and empty. Only Erik is in the picture.
 
 right:
   text: |
@@ -18,4 +25,11 @@ right:
     The line by the door under the porch light: Pappa's sandals, Mummy's slip-ons,
     Hiral's yellow sneakers, Erik's small green shoes, and the four red boots. Erik's
     hands set his shoes straight.
+  alt: >-
+    The row of shoes by the door under a porch light: big sandals, teal slip-ons, yellow
+    sneakers, the boy's small green shoes being set down by his two hands, and four red
+    rubber boots.
   art: right.jpg
+  clear_top: 34
+  prompt: |
+    A close view, looking down a little, of the ground outside a front door in the evening, under the warm yellow light of a porch lamp: the bottom of a pale wall, a woven doormat, and one neat row of shoes standing side by side along the wall with their toes to the wall. From left to right the row holds exactly these: one pair of large brown leather sandals; one pair of women's teal slip-on shoes; one pair of small yellow sneakers; one pair of small leaf-green sneakers with white straps; then four small red rubber boots standing close together. From the top of the picture area the two small hands of ERIK reach down, in the pale green sleeves of his pajamas, and are just setting the pair of green sneakers straight in their place, one hand on each shoe, with the fingers curled over the shoes. No face and no other part of anybody is shown.

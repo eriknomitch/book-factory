@@ -9,7 +9,13 @@ left:
     At the kitchen counter. Erik stands on a step stool beside Pappa. Each has a small
     round board and a thin rolling pin. Pappa's rotli is a perfect circle. Flour is
     everywhere.
+  alt: >-
+    At the kitchen counter the boy stands on a step stool beside his father. Each rolls
+    dough on a small round board. The father's flatbread is a perfect circle.
   art: left.jpg
+  clear_top: 34
+  prompt: |
+    A kitchen counter seen from the front, with flour dusted all over it, a bowl of flour and a few small balls of dough. ERIK stands on a wooden step stool behind the counter on the right, so that his chest is above the countertop. He pushes a thin wooden rolling pin over a lump of dough on a small round wooden board, gripping the pin with both fists, with his tongue just showing at the corner of his mouth and flour on his sleeve. Beside him on the left, PAPPA bends low over the counter, so that his head is only a little higher than Erik's, and rolls with his own thin rolling pin on his own small round board. On Pappa's board lies one thin flatbread that is a perfect circle. The yellow checked towel hangs over his shoulder. Only Pappa and Erik are in the picture.
 
 right:
   text: |
@@ -19,4 +25,10 @@ right:
     Pappa and Erik each hold a torn half of a long, bent rotli, and both are chewing.
     Erik has flour on his nose. Moomis rests her nose on the edge of the counter and
     hopes.
+  alt: >-
+    The boy and his father each hold half of a long, bent flatbread and chew. The boy
+    has flour on his nose and a small smile. The cow rests her nose on the counter.
   art: right.jpg
+  clear_top: 30
+  prompt: |
+    The same kitchen counter with flour on it, seen from the front. PAPPA bends low behind the counter on the left and ERIK stands on his step stool beside him in the middle. Each of them holds, in one fist, a torn half of a flatbread, and the two halves together would make a long bent shape like a sock. Both are chewing with full cheeks. Erik has a dab of white flour on the tip of his nose and, for the first time, a small real smile. Pappa looks at him with a closed-mouth smile. On the right, MOOMIS has laid her wide pink nose and chin on the edge of the counter and looks up at the bread with big hopeful eyes, her long ears hanging. Only Pappa, Erik and Moomis are in the picture.

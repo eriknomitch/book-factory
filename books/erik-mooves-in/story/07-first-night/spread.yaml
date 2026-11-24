@@ -9,7 +9,14 @@ left:
     Erik's room, by lamplight. Erik lies in bed with a patchwork quilt up to his chin
     and his eyes open. Mummy stands at the door, one hand on the light switch. On the
     floor by the bed: his bag, still zipped, with his shoes on top of it.
+  alt: >-
+    A bedroom by lamplight. The boy lies in bed with a patchwork quilt up to his chin
+    and his eyes open. The mother stands at the door. On the floor by the bed is his
+    backpack, zipped, with his shoes on top.
   art: left.jpg
+  clear_top: 34
+  prompt: |
+    Erik's bedroom in the evening, lit by one small bedside lamp with warm yellow light. A low child's bed stands in the middle of the image with a patchwork quilt of many colours. ERIK lies in it on his back with the quilt pulled up to his chin, so that only his head on the pillow shows, with his eyes wide open, looking at the ceiling. On the floor right beside the bed stands his small navy blue backpack, zipped shut, with his pair of leaf-green sneakers set on top of it. In the background on the right, small and far away in the open doorway, MUMMY stands and looks back at him with a gentle smile, one hand resting on the door frame, her bangles catching the light. The walls fade out into bare paper above the top of the door. Only Erik and Mummy are in the picture. It is night, but the top of the image is still bare cream paper: the blue of the night is only in the picture below it.
 
 right:
   text: |
@@ -19,4 +26,11 @@ right:
     The same room in blue moonlight. Moomis lies folded on the rug beside the bed with
     her eyes half shut. Erik lies on his side and looks down at her over the edge of the
     mattress.
+  alt: >-
+    The bedroom in blue moonlight. The cow lies on the rug beside the bed with her eyes
+    half shut. The boy lies on his side and looks down at her over the edge of the
+    mattress.
   art: right.jpg
+  clear_top: 30
+  prompt: |
+    Erik's bedroom at night, in soft blue moonlight, painted in blue-grey washes. The low child's bed with its patchwork quilt stands in the middle of the image. MOOMIS lies on the round rug right beside the bed, on her belly with her front legs folded under her, as in the reference sheet of the cow, her eyes half shut and her long ears resting on the rug. ERIK lies on his side at the edge of the bed, in his pale green pajamas with the quilt over him, his cheek on the mattress edge, looking down at her with his eyes open. His hands are under the quilt. At the foot of the bed on the floor stands his navy blue backpack, zipped shut, with his green sneakers on top. Only Erik and Moomis are in the picture. It is night, but the top of the image is still bare cream paper: the blue of the night is only in the picture below it.

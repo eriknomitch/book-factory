@@ -7,7 +7,13 @@ left:
   picture: >-
     Hiral runs ahead through the house and points two ways at once, her braids flying.
     Doorways open onto the kitchen and the stairs.
+  alt: >-
+    The girl runs through the house with her braids flying and points two ways at once,
+    toward a kitchen doorway and a staircase.
   art: left.jpg
+  clear_top: 30
+  prompt: |
+    Inside a family home: the wooden floor, the bottom steps of a staircase with a wooden banister on the left, and an open doorway to a kitchen in the middle. HIRAL runs toward the left in the middle of the image, in mid-stride with one foot off the floor, her two braids flying out behind her. One arm points ahead at the stairs and the other points back at the kitchen doorway. She looks back over her shoulder toward the right with her mouth wide open, calling out. Only Hiral is in the picture.
 
 right:
   text: |
@@ -17,4 +23,10 @@ right:
     Erik walks slowly and looks sideways at a small wooden shrine on a shelf, with a
     little brass lamp alight and marigolds in front of it. Moomis walks one step behind
     him, her head beside his shoulder. The shrine is not named.
+  alt: >-
+    The boy walks slowly past a small wooden shrine on a shelf, where a little brass
+    lamp burns beside marigolds, and looks at it. The cow walks one step behind him.
   art: right.jpg
+  clear_top: 30
+  prompt: |
+    Inside a family home, with the wooden floor and pale cream wall. ERIK walks slowly toward the left, in his grey socks, with his small navy blue backpack on his back and his pair of leaf-green sneakers carried in one hand. His head is turned to look at a small wooden home shrine that stands on a low shelf on the wall beside him: a small plain wooden cabinet shaped like a little temple with a pointed top and open front, its inside in soft shadow with nothing clearly shown in it. In front of it on the shelf a tiny brass oil lamp burns with one small flame, beside a few orange marigold flowers. MOOMIS walks one slow step behind Erik, on the right, facing left, with her head low beside his shoulder and her long ears hanging. Only Erik and Moomis are in the picture.

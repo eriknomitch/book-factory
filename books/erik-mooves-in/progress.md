@@ -8,35 +8,49 @@ Last updated: 2026-11-24.
 
 | | |
 |---|---|
-| Stage | The owner approved the manuscript and the character sheet. The character sheets are painted. Four of 30 pages are drafted at 1K. No page is final. |
-| Blocked by | Credit on the OpenRouter account. It has US$1.25 left and refuses every request. See [open decisions](open-decisions.md#3-credit-on-the-openrouter-account). |
+| Stage | The owner approved the manuscript and the character sheet. The character sheets are painted. Every page has its prompt. Four of 30 pages were drafted at 1K, and two of those drafts are kept. No page is final. |
+| Blocked by | Credit on the OpenRouter account. The owner approved the spending on 2026-11-24, but the account still has US$1.25 left and refuses every request. See [open decisions](open-decisions.md#3-credit-on-the-openrouter-account). |
 | Pages | 32 planned: title page, "This book belongs to", an opening page, fourteen spreads, and a page of words for the adult. The text of all of them is written and approved. |
 | Build | Runs. With no masters it builds three pages, passes 28 checks, and fails two: the printers' page minimum. |
 | Image spend | US$0.38 of an agent's guard of US$25, in 7 requests. The owner set no budget. |
 | References | [The cast](art/references/cast.jpg), [Erik](art/references/erik.jpg), [Moomis](art/references/moomis.jpg) |
-| Drafts | [Page 3](art/drafts/00-before-right.jpg), [page 6](art/drafts/02-hello-left.jpg), [page 7](art/drafts/02-hello-right.jpg), [page 10](art/drafts/04-moomis-left.jpg) |
+| Drafts | Kept for their 4K render: [page 3](art/drafts/00-before-right.jpg) and [page 6](art/drafts/02-hello-left.jpg). Pages 7 and 10 were drafted and are to be drafted again. |
 
 The book is not publishable. It has no finished pictures.
 
 ## Next
 
-1. The owner adds credit to the OpenRouter account. Nothing below can start before that.
-2. Render the four drafts in `art/drafts/` at 4K, review each, and promote it:
+Every page now has its alt text, its prompt, and the share of clear paper to ask for. Nothing is left to write before drafting.
+
+1. The owner adds credit to the OpenRouter account. Nothing below can start before that. Check with the `curl` line under "Money" in [Producing a book](../../docs/producing-a-book.md).
+2. Render the two drafts in `art/drafts/` at 4K, review each, and promote it:
    `python3 -m factory.art finalize erik-mooves-in story/00-before:right books/erik-mooves-in/art/drafts/00-before-right.jpg`.
-   Promote page 6 with `--shrink 88`: Pappa's head is in the text area, and at 88% it is clear.
-3. Draft page 11, `story/04-moomis:right`. Its prompt is written. Then decide about Hiral's red dot, below.
-4. Add `- story: 00-before`, `- story: 02-hello`, and `- story: 04-moomis` to `pages` in [book.yaml](book.yaml) when their masters exist, and build. Send the owner the spreads.
-5. Write `alt`, `clear_top`, and `prompt` for the other eleven spreads from each page's `picture`, and draft them a spread at a time, following [Producing a book](../../docs/producing-a-book.md). Ask for 30 percent clear for one or two lines of text, 34 for three, and 40 for four.
-6. The title page, then the cover.
+   Promote page 6, `story/02-hello:left`, with `--shrink 88`: Pappa's head is in the text area, and at 88% it is clear.
+3. Draft pages 7 and 10 again, `story/02-hello:right` and `story/04-moomis:left`. Their first drafts were good pictures with one fault each, and the style text now rules both faults out: see the table below.
+4. Draft page 11, `story/04-moomis:right`, the first page with three characters.
+5. Add `- story: 00-before`, `- story: 02-hello`, and `- story: 04-moomis` to `pages` in [book.yaml](book.yaml) when their masters exist, and build. Send the owner the spreads.
+6. Draft the other eleven spreads a spread at a time, following [Producing a book](../../docs/producing-a-book.md), then the title page, `matter/title-page`.
+7. The cover.
 
-Things to settle when drafting goes on:
+What the first drafts showed, and what was done about it on 2026-11-24. The owner was told of each and answered "Yes, fix".
 
-| Thing | What was seen |
+| Thing | What was seen | What was done |
+|---|---|---|
+| Hiral's red dot | The draft of page 7 gave her a small red dot on the forehead. The line-up does not have it. | `art/style.txt` now says her forehead is plain. Page 7 is to be drafted again. |
+| The hallway rug | Striped in many colours on pages 6 and 7, patterned in rust and teal on page 10 | `art/style.txt` now describes the house: the striped runner with its colours, the living room rug, and Erik's room. Page 10 is to be drafted again. |
+| The pictures do not reach the page edges | Each draft is a soft-edged picture with bare paper round it, as in the first book. The character sheet and ADR 0026 say a picture reaches the left, right, and bottom edges. | The pictures stay as they are. `art/layout.txt` now asks for what the model paints. This departs from one sentence of ADR 0026. |
+| Pappa's height | Standing, his head reaches into the text area of a page with two lines | `art/layout.txt` says a standing adult is drawn small, bending, crouching, or sitting. Each later prompt places Mummy and Pappa low. |
+
+Not yet seen, and worth a close look on the first draft of each:
+
+| Page | Risk |
 |---|---|
-| Hiral's red dot | The draft of page 7 gave her a small red dot on the forehead. The line-up does not have it. Either every page of hers has it or none does. If page 11 comes back without one, redraft page 7 and add "no mark on her forehead" to her line in `art/style.txt`. |
-| The hallway rug | It is striped in many colours on pages 6 and 7 and patterned in rust and teal on page 10. The prompts all say "a long striped runner rug". Redraft page 10, or name the colours in every hallway prompt. |
-| The pictures do not reach the page edges | Each draft is a soft-edged picture with bare paper round it, as in the first book. The character sheet says a picture reaches the left, right, and bottom edges. `art/layout.txt` asks for that and the model did not do it. It looks right as it is. Change the words or the pictures, not both. |
-| Pappa's height | Standing, his head reaches into the text area of a page with two lines. Draw him further back, or sitting, or promote with `--shrink`. |
+| 5 and 29 | The row of shoes is counted: three pairs and four boots on page 5, four pairs and four boots on page 29, in a fixed order |
+| 8 | Only part of Moomis's face shows. The model may paint all of her. |
+| 12, 27, 29 | A hand or an arm with no body. Count the fingers. |
+| 15 | The shrine is asked for with nothing shown inside it. Check that nothing odd has been painted there. |
+| 16, 17, 30, 31 | Night. The top of each picture must still be bare cream paper, or `promote` cannot correct the paper tone. |
+| 23 and 24 | Erik is asked for as a tuft of hair and two socks. The model may paint him whole. |
 
 ## Waiting on the owner
 
@@ -76,6 +90,21 @@ Smaller choices, not worth an ADR each. Those about the story are in the table a
 | Approved 1K drafts are kept in `art/drafts/` | `build/` is not tracked, and the account ran out of credit before they could be rendered at 4K. Delete each when its master exists. |
 
 ## Log
+
+### 2026-11-24: fixes from the first drafts, and a prompt for every page
+
+No image was requested successfully and nothing was spent.
+
+- The owner approved spending what the rest of the book needs, and answered "Yes, fix" to what the first drafts showed.
+- The account had the same US$1.25 as before. Two more requests were tried and refused: the draft of page 11 with all three references, and a draft of page 10 with one. The refusal does not depend on the number of references. Nothing more was sent.
+- Fixed in the style text: Hiral's forehead is plain, and the house is described once for every page. Fixed in the composition rule: it asks for the soft-edged picture the model paints, and for adults drawn low. The two drafts with a fault were taken out of `art/drafts/`.
+- Wrote the alt text, the prompt, and the clear paper to ask for, for the 24 story pages that had none and for the title page. All 29 story pages and the title page are ready to draft.
+- The title page will show Moomis lying at the bottom of the page and looking up at the title.
+
+Not done, and not checked:
+
+- None of the 25 new prompts has been tried. The table under "Next" lists the pages most likely to need a second draft.
+- The fixes to the style text have not been tried either.
 
 ### 2026-11-24: approvals, character sheets, and the first four drafts
 

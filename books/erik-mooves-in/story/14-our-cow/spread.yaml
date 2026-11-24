@@ -7,7 +7,13 @@ left:
   picture: >-
     Erik's room by lamplight. Mummy sits on the edge of the bed and sings. Erik's mouth
     is open: he is singing too.
+  alt: >-
+    The bedroom by lamplight. The mother sits on the edge of the bed and sings. The boy
+    sits up in bed with his mouth open: he is singing too.
   art: left.jpg
+  clear_top: 30
+  prompt: |
+    Erik's bedroom in the evening, lit by one small bedside lamp with warm yellow light. The low child's bed with its patchwork quilt of many colours stands in the middle of the image. ERIK sits up in bed against his pillow in his plain pale green pajamas, with the quilt over his legs and his hands under it. His mouth is open, singing, and his eyes are on Mummy. MUMMY sits on the edge of the bed on the left, turned toward him, drawn so that her head is not much higher than his, singing with her mouth open and her eyes soft, one hand resting on the quilt with its bangles. The floor beside the bed is clear: there is only the round rug, and no bag. Only Mummy and Erik are in the picture. It is night, but the top of the image is still bare cream paper: the blue of the night is only in the picture below it.
 
 right:
   text: |
@@ -18,4 +24,10 @@ right:
     The room in blue moonlight. Moomis lies on the rug by the bed. Erik's arm hangs down
     from the bed with his hand flat on her side, and his eyes are closing. There is no
     bag on the floor.
+  alt: >-
+    The bedroom in blue moonlight. The cow sleeps on the rug by the bed. The boy's arm
+    hangs down from the bed with his hand flat on her side, and his eyes are closing.
   art: right.jpg
+  clear_top: 34
+  prompt: |
+    Erik's bedroom at night, in soft blue moonlight, painted in blue-grey washes. The low child's bed with its patchwork quilt stands in the middle of the image. MOOMIS lies on the round rug right beside the bed, on her belly with her front legs folded under her, as in the reference sheet of the cow, with her eyes closed and her long ears resting on the rug. ERIK lies on his front at the edge of the bed, in his pale green pajamas under the quilt, with his cheek on the mattress and one arm hanging down over the side of the bed. His hand rests flat on the cow's side, with all five fingers spread a little. His eyes are almost closed and he has a small smile. The floor is clear except for the rug: there is no bag. Only Erik and Moomis are in the picture. It is night, but the top of the image is still bare cream paper: the blue of the night is only in the picture below it.
