@@ -1,0 +1,33 @@
+title: The first dinner
+
+left:
+  text: |
+    At dinner, everything smelled new.
+    The dal was too spicy.
+    The warm rotli was not.
+  picture: >-
+    The dinner table: steel plates, small steel bowls of yellow dal, rice, a green
+    vegetable dish, a stack of rotli, steam. Erik's face is scrunched up, his spoon just
+    out of his mouth. Without looking, Mummy slides a small bowl of yogurt toward him.
+  alt: >-
+    At the dinner table the boy scrunches up his face over a bowl of yellow dal. A hand
+    with bangles slides a small bowl of yogurt toward him.
+  art: left.jpg
+  clear_top: 34
+  prompt: |
+    A dinner table seen from the front and a little from above. ERIK sits at the middle of the table, facing the viewer, small, so that only his head and shoulders are above the tabletop. His face is scrunched up: eyes squeezed nearly shut, nose wrinkled, cheeks red, mouth pressed closed. He holds a spoon in one fist just away from his mouth. In front of him is a round steel plate with a small steel bowl of yellow dal, a heap of white rice, a small helping of green vegetables, and one folded flatbread. In the middle of the table is a plate with a stack of thin round flatbreads, and soft steam rises from the food. From the left edge of the image comes only the forearm and hand of MUMMY, with her teal sleeve and her stack of green and gold bangles, sliding a small steel bowl of white yogurt across the table toward him. No other part of Mummy is shown, and nobody else is in the picture.
+
+right:
+  text: |
+    Moomis got the first rotli.
+    She always did.
+  picture: >-
+    Moomis stands at the end of the table, her chin level with the tabletop. Pappa holds
+    the first rotli of the stack out to her. Erik chews a piece of rotli and watches.
+  alt: >-
+    The cow stands at the end of the dinner table with her chin level with the tabletop.
+    The father holds a round flatbread out to her. The boy chews and watches.
+  art: right.jpg
+  clear_top: 30
+  prompt: |
+    The end of a dinner table, seen from the front. PAPPA sits at the table on the left side of the image, turned to the right, and holds out one thin round flatbread toward the cow with one hand. He smiles with his mouth closed. MOOMIS stands on the floor at the right end of the table, facing left, with her chin level with the tabletop and her long ears hanging down, stretching her pink nose toward the flatbread. ERIK sits at the table between them, small, with only his head and shoulders above the tabletop, his cheeks full as he chews, a torn piece of flatbread in one fist, looking sideways at the cow with his mouth closed. On the table are steel plates and small steel bowls. Only Pappa, Moomis and Erik are in the picture.

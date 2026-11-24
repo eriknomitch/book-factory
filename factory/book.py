@@ -1,7 +1,8 @@
 """Load a book folder into a flat list of pages.
 
 A book is `books/<name>/book.yaml` plus one folder per lesson under `lessons/`
-and one YAML file per front or back matter page under `matter/`.
+or per story spread under `story/`, and one YAML file per front or back matter
+page under `matter/`.
 """
 from __future__ import annotations
 
@@ -18,10 +19,11 @@ NO_KERN = 'font-kerning: none; font-feature-settings: "kern" 0'
 
 @dataclass
 class Page:
-    kind: str                 # "lesson", "title", "text", "chart" or "blank"
+    kind: str                 # "lesson", "story", "title", "text", "chart" or "blank"
     source: str               # where the page comes from, for error messages
     headline: list[str] = field(default_factory=list)   # lines, *word* marks the accent colour
     caption: list[str] = field(default_factory=list)    # lines, at most two
+    text: list[str] = field(default_factory=list)       # a story page: its words, line by line as they are set
     caption_lead: str = ""                              # words set bold in the accent colour before the caption, e.g. "Your turn:"
     trick_no: int | None = None                         # the lesson's number, printed in a badge on its first page
     number_bottom: float | None = None                  # the badge's distance from the bottom trim on this page, where the book's place hides something
@@ -55,6 +57,10 @@ class Page:
         if not self.kern:
             css.append(NO_KERN)
         return "; ".join(css)
+
+    @property
+    def text_html(self) -> str:
+        return "<br/>".join(accent(line) for line in self.text)
 
     @property
     def caption_html(self) -> str:
@@ -147,6 +153,25 @@ def lesson_pages(d: Path, slug: str, cfg: dict | None = None, number: int | None
     return pages
 
 
+def story_pages(d: Path, slug: str) -> list[Page]:
+    """The pages of one story spread, from story/SLUG/spread.yaml: `left`, then `right`. A spread that has
+    only one of the two is a single page, such as the right-hand page a story opens on."""
+    sdir = d / "story" / slug
+    spread = yaml.safe_load((sdir / "spread.yaml").read_text())
+    pages = []
+    for part in ("left", "right"):
+        if part not in spread:
+            continue
+        p = spread[part]
+        pages.append(Page(
+            kind="story", source=f"story/{slug}:{part}", text=_lines(p.get("text")),
+            kern=bool(p.get("kern", True)), labels=label_list(p.get("labels"), f"story/{slug}:{part}"),
+            alt=" ".join(p.get("alt", "").split()), art=sdir / p.get("art", f"{part}.jpg"),
+            nav_label=spread.get("nav_label") if not pages else None,
+        ))
+    return pages
+
+
 def chart_cells(d: Path, cfg: dict, first: int, last: int) -> list[dict]:
     """One cell per lesson from `first` to `last`, counted in page order: its number, its short name, and
     the square piece of one of its masters that stands for it. These come from `chart` in each lesson.yaml."""
@@ -192,6 +217,8 @@ def load(name: str) -> Book:
         if isinstance(entry, dict) and "lesson" in entry:
             lesson_no += 1
             pages += lesson_pages(d, entry["lesson"], cfg, lesson_no)
+        elif isinstance(entry, dict) and "story" in entry:
+            pages += story_pages(d, entry["story"])
         else:
             pages.append(matter_page(d, cfg, entry))
     for i, p in enumerate(pages, 1):
@@ -200,8 +227,11 @@ def load(name: str) -> Book:
 
 
 def page_for(book: Book, target: str) -> Page:
-    """The page for lessons/SLUG:trick, lessons/SLUG:benefit or matter/NAME, whether or not it is in the page order yet."""
+    """The page for lessons/SLUG:trick, lessons/SLUG:benefit, story/SLUG:left, story/SLUG:right or matter/NAME,
+    whether or not it is in the page order yet."""
     path, _, part = target.partition(":")
+    if part and path.startswith("story/"):
+        return next(p for p in story_pages(book.dir, path.split("/", 1)[1]) if p.source == target)
     if part:
         return next(p for p in lesson_pages(book.dir, path.split("/", 1)[1], book.cfg) if p.source == target)
     return matter_page(book.dir, book.cfg, path.split("/", 1)[1])

@@ -1,0 +1,18 @@
+# Page 32, for the adult. Wording by an agent under ADR 0006, and not yet approved by the owner.
+# What it says about the words and customs follows research/2026-11-24-gujarati-words-and-customs.md.
+template: text
+nav_label: The words in this story
+headline: |
+  The words
+  in this *story*
+body_pt: 17
+body_top: 2.3
+body_margin: 1.0
+body_leading: 1.45
+body_gap: 0.75
+body_align: left
+body:
+  - "*Mummy* and *Pappa* are what many Gujarati children call their mother and father."
+  - "*Dal* (say “dahl”) is a thin soup of lentils. *Rotli* (say “ROHT-lee”) is a soft, round flatbread, rolled thin and eaten warm. In many Hindu homes the first one is kept for a cow."
+  - "*Ben* (say “ben”) means sister. *Bhai* (say “bye”) means brother."
+  - "*For the grown-up reading aloud.* This story says one thing about where Erik lived before, and then it moves on. That line is a place to stop, if you want one, and tell your child their own story."

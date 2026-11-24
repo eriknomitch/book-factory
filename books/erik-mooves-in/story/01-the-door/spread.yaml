@@ -1,0 +1,35 @@
+title: The door
+
+left:
+  text: |
+    Then Mummy and Pappa adopted him,
+    and he came to this one.
+  picture: >-
+    Erik stands alone on the front step of an ordinary house, small against the door,
+    his bag in one hand. A string of marigolds hangs over the door. Warm light shows at
+    its edge.
+  alt: >-
+    A small boy seen from behind stands on the front step of a house with a backpack in
+    one hand. A string of marigolds hangs over the door.
+  art: left.jpg
+  clear_top: 30
+  prompt: |
+    The front of an ordinary family house in late afternoon light, showing only its lower part: a front door painted warm brown, one stone step, a doormat, a window beside the door with warm yellow light in it, and a green bush. A string of orange marigold flowers hangs across the top of the door frame. ERIK stands alone on the step, seen from behind, small against the door, with his feet together. He wears his dusty blue hooded sweatshirt, brown corduroy trousers and leaf-green sneakers, and holds his small navy blue backpack in one hand at his side. The tuft of hair stands up on his head. The door is shut. The wall of the house fades out into bare paper just above the door. Only Erik is in the picture.
+
+right:
+  text: |
+    He had one small bag.
+    Outside the door, shoes stood in a line.
+  picture: >-
+    Close on the doormat. A line of shoes, toes to the wall: Pappa's big sandals,
+    Mummy's slip-ons, Hiral's yellow sneakers, and four small red rubber boots. Erik's
+    green shoes, still on his feet, stand at the end of the line. The text does not
+    mention the boots.
+  alt: >-
+    A row of shoes on the ground by a doormat: big sandals, teal slip-ons, yellow
+    sneakers, and four small red rubber boots. At the end of the row stand a child's
+    feet in green sneakers.
+  art: right.jpg
+  clear_top: 30
+  prompt: |
+    A close view, looking down a little, of the ground outside a front door: the bottom of a pale wall, a woven doormat, and one neat row of shoes standing side by side along the wall with their toes to the wall. From left to right the row holds exactly these: one pair of large brown leather sandals; one pair of women's teal slip-on shoes; one pair of small yellow sneakers with white laces; then two pairs of small red rubber boots, which makes a row of four identical red boots standing side by side: boot, boot, boot, boot. The four red boots take up more room in the row than any pair of shoes. At the right end of the row, a little apart, stand the two feet of ERIK in his leaf-green sneakers, with the bottoms of his brown corduroy trouser legs, seen only from the knee down, toes pointing at the wall like the shoes. No faces and no hands are in the picture, and no other people.

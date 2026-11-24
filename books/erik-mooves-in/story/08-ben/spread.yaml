@@ -1,0 +1,33 @@
+title: Ben
+
+left:
+  text: |
+    In the morning, Hiral taught him a word.
+    “Ben. It means sister. That’s me.”
+  picture: >-
+    Morning light in the kitchen. Hiral, in pajamas, kneels on her chair and points at
+    her own chest with her thumb. Erik holds a cup of milk in both hands and has a milk
+    moustache.
+  alt: >-
+    Morning in the kitchen. The girl, in yellow pajamas, kneels on her chair and points
+    at herself with her thumb. The boy holds a cup in both hands and has a milk
+    moustache.
+  art: left.jpg
+  clear_top: 30
+  prompt: |
+    A kitchen table in bright morning light, seen from the front. HIRAL, in her yellow pajamas with pink cuffs, kneels up on a chair on the left side of the table, turned toward the right, and points at her own chest with her thumb, her other hand flat on the table. She grins, showing the gap where a front tooth is missing. ERIK sits on the right side of the table in his plain pale green pajamas, small, holding a cup against his chest with both hands wrapped round it. He has a white milk moustache on his upper lip, his mouth is closed, and he looks at her with his eyebrows a little raised. On the table are two plates with toast crumbs. Only Hiral and Erik are in the picture.
+
+right:
+  text: |
+    “And bhai means brother. That’s you.”
+    Moomis already knew both words.
+  picture: >-
+    Hiral points across the table at Erik. Between them Moomis lifts her head and both
+    long ears, as if someone had called her.
+  alt: >-
+    The girl points across the table at the boy. Between them the cow lifts her head and
+    her long ears, as if someone had called her.
+  art: right.jpg
+  clear_top: 30
+  prompt: |
+    The same kitchen table in bright morning light, seen from the front. HIRAL, in her yellow pajamas with pink cuffs, kneels on her chair on the left and points across the table at Erik with her whole arm, grinning. ERIK sits on the right in his pale green pajamas with the white milk moustache, the cup on the table in front of him, his hands in his lap out of sight. He looks at her with a closed mouth and wide eyes. Behind the table, in the middle between the two children, MOOMIS has lifted her head up above the tabletop: her face looks at the viewer, bright-eyed, and both her long ears are lifted a little away from her head, as if she had heard her name. Only Hiral, Erik and Moomis are in the picture.

@@ -96,6 +96,8 @@ def text_zone_bottom(book: Book, page: Page) -> float:
         return L["author_top"] + L["author_pt"] * 1.3 / 72
     if page.kind == "text" and page.body:
         return body_bottom(book, page)
+    if page.kind == "story":
+        return L["headline_top"] + len(page.text) * L["story_pt"] * L["story_leading"] / 72
     if page.caption:
         return L["caption_top"] + len(page.caption) * L["caption_pt"] * 1.25 / 72
     size = page.headline_pt or L["headline_pt"]
@@ -163,6 +165,18 @@ def check_sources(book: Book, r: Report) -> None:
         r.ok(not without, 'every right-hand lesson page has its "turn" line', ", ".join(without))
 
     for p in book.pages:
+        if p.kind == "story":
+            # a spread reads as one opening only if its left page is a left-hand page
+            part = p.source.rpartition(":")[2]
+            r.ok(p.side == ("verso" if part == "left" else "recto"), f"{p.source}: is a {part}-hand page",
+                 f"page {p.number}")
+            r.ok(len(p.text) <= L["story_lines"], f"{p.source}: text is at most {L['story_lines']} lines",
+                 f"{len(p.text)} lines")
+            avail = (tw - 2 * L["side_margin"]) * 72
+            for line in p.text:
+                width = line_width(line.replace("*", ""), regular, L["story_pt"], p.kern)
+                r.ok(width <= avail, f"{p.source}: text line fits",
+                     f'"{line}" is {width:.0f} pt wide, {avail:.0f} pt available')
         if p.kind in ("lesson", "text", "chart") and (p.headline or p.kind != "text"):
             size = p.headline_pt or L["headline_pt"]
             r.ok(bool(p.headline), f"{p.source}: has a headline")
@@ -232,7 +246,7 @@ def check_sources(book: Book, r: Report) -> None:
                 continue
             w, h = Image.open(p.art).size
             r.ok(w == h and w >= need_px, f"{p.source}: master is square and at least {need_px} px", f"{w} x {h}")
-            if p.kind in ("lesson", "title", "text"):
+            if p.kind in ("lesson", "title", "text") or (p.kind == "story" and p.text):
                 busy = busy_fraction(p.art, book, text_zone_bottom(book, p))
                 r.ok(busy <= 0.01, f"{p.source}: artwork leaves the text area clear",
                      f"{busy:.1%} of the text area is painted, limit 1%")
@@ -273,6 +287,8 @@ def check_pdf(book: Book, pdf: Path, prof: dict, name: str, r: Report) -> None:
     sizes += [p.opts["body_pt"] for p in book.pages if "body_pt" in p.opts]
     if any(p.trick_no for p in book.pages):
         sizes.append(L["number"]["pt"])
+    if any(p.kind == "story" for p in book.pages):
+        sizes.append(L["story_pt"])
     if any(p.kind == "chart" for p in book.pages):
         sizes += [L["chart"]["name_pt"], L["chart"]["badge_pt"]]
     smallest = min(sizes + [p.headline_pt for p in book.pages if p.headline_pt])

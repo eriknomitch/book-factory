@@ -1,0 +1,7 @@
+# Page 2. The owner's lines come from `owner` in book.yaml and are printed when they exist.
+template: text
+nav_label: This book belongs to
+write_in: This book belongs to
+owner_small: [dedication, copyright, rights]
+small:
+  - Set in Fredoka.

@@ -1,5 +1,6 @@
 *.psd filter=lfs diff=lfs merge=lfs -text
 # Master artwork: one large JPEG per page
 books/*/lessons/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+books/*/story/**/*.jpg filter=lfs diff=lfs merge=lfs -text
 books/*/matter/*.jpg filter=lfs diff=lfs merge=lfs -text
 books/*/art/paper.jpg filter=lfs diff=lfs merge=lfs -text

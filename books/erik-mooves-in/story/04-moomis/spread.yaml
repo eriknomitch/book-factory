@@ -1,0 +1,32 @@
+title: Moomis
+
+left:
+  text: |
+    It was Moomis.
+  picture: >-
+    All of Moomis, standing in the hallway and filling the page: a small cream cow with
+    long drooping rust-red ears, a rust-red patch across her back, and a brass bell on a
+    woven orange collar. She looks pleased.
+  alt: >-
+    A small cream cow with long rust-red ears and a brass bell on an orange collar
+    stands in a hallway and looks pleased.
+  art: left.jpg
+  clear_top: 28
+  prompt: |
+    The hallway of a family home: a wooden floor with a long striped runner rug. MOOMIS stands in the middle of the hallway, her whole body in view on four legs, in three-quarter view with her head turned to the viewer. She is large in the picture and fills most of its width. She looks calm and pleased, with her long ears hanging down and her brass bell on its woven orange collar. A soft shadow lies under her. Only Moomis is in the picture: no people.
+
+right:
+  text: |
+    “She’s our cow,” said Hiral,
+    as if every house had one.
+  picture: >-
+    Hiral has one arm around Moomis's neck. Behind them Pappa walks back to the kitchen
+    and Mummy hangs up a coat. Nobody looks surprised. Moomis lowers her nose to sniff
+    Erik's bag.
+  alt: >-
+    A girl with braids stands with one arm around the cow's neck. The cow stretches her
+    nose down to sniff the backpack of a small boy, who looks up at her.
+  art: right.jpg
+  clear_top: 30
+  prompt: |
+    The hallway of a family home: a wooden floor with a long striped runner rug. On the left, HIRAL stands beside MOOMIS with one arm thrown around the cow's neck. Her other hand is held out with the palm up, as if she were saying something obvious, and she grins at Erik. MOOMIS stands on four legs in the middle, facing right, and stretches her neck down and forward to sniff the small navy blue backpack that ERIK holds. ERIK stands on the right, small, a head shorter than Hiral, in his grey socks, facing left. He holds the backpack in front of him with one hand and hugs his pair of leaf-green sneakers to his chest with the other arm. He leans back a little and looks up at the cow's large face with wide eyes and a closed mouth. Only Hiral, Moomis and Erik are in the picture.

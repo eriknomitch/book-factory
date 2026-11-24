@@ -1,0 +1,34 @@
+title: Behind Moomis
+
+left:
+  text: |
+    One afternoon, Erik missed something.
+    He did not have a word for it.
+  picture: >-
+    The living room in flat afternoon light. Erik stands alone in the middle of the rug
+    with his arms at his sides and looks toward the window. Crayons and paper lie on the
+    floor, not touched.
+  alt: >-
+    The living room in flat afternoon light. The boy stands alone in the middle of the
+    rug with his arms at his sides and looks toward the window. Crayons and paper lie
+    untouched on the floor.
+  art: left.jpg
+  clear_top: 30
+  prompt: |
+    The living room of a family home in flat, pale afternoon light: a couch on the left, the large rust red and teal rug on a wooden floor, and on the right a window with thin curtains and grey-white light. ERIK stands alone in the middle of the rug, small in the picture, seen from behind and a little from the side, in his dusty blue hooded sweatshirt, brown corduroy trousers and grey socks. His arms hang at his sides, his shoulders are low, and his head is turned toward the window. On the rug near his feet lie a few crayons and one blank sheet of paper, not touched. The colours are quieter and greyer than usual. Only Erik is in the picture.
+
+right:
+  text: |
+    He got down behind Moomis,
+    where it was warm,
+    and he did not come out.
+  picture: >-
+    Moomis lies along the wall under the window. In the narrow space between her and the
+    wall, only the top of Erik's sandy hair and his two socks show.
+  alt: >-
+    The cow lies along the wall under the window. Between her and the wall, only the top
+    of the boy's sandy hair and his two socks show.
+  art: right.jpg
+  clear_top: 34
+  prompt: |
+    The living room of a family home in flat, pale afternoon light, with the large rust red and teal rug. MOOMIS lies on the rug along the wall under the window, seen from the side, facing left, on her belly with her legs folded, awake and calm, her head up and her long ears hanging. She fills most of the width of the picture. ERIK is hiding in the narrow space between the cow's back and the wall: the only parts of him that show are the top of his sandy-blond hair with its tuft, rising just above the line of her back near her shoulders, and his two feet in grey socks, sticking out past her tail end. No face, no hands and no other part of Erik is shown. No other people are in the picture.

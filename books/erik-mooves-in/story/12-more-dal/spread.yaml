@@ -1,0 +1,35 @@
+title: More dal
+
+left:
+  text: |
+    At dinner, the house smelled
+    like warm rotli.
+    Erik knew that smell now.
+  picture: >-
+    Erik stands in the kitchen doorway with his nose lifted and his eyes shut. At the
+    stove Pappa turns a rotli that has puffed up like a ball.
+  alt: >-
+    The boy stands in the kitchen doorway with his nose lifted and his eyes shut. At the
+    stove his father turns a flatbread that has puffed up like a ball.
+  art: left.jpg
+  clear_top: 34
+  prompt: |
+    A kitchen in warm evening light. On the left, PAPPA stands at the stove, seen from the side and drawn small, bending a little over a flat pan on which one flatbread has puffed up round like a ball. He holds it with a pair of flat tongs. Thin curls of steam drift from the pan across the picture toward the right. On the right, ERIK stands in the kitchen doorway in his dusty blue hooded sweatshirt and grey socks, small, facing left, with his chin and nose lifted, his eyes closed and his mouth closed, breathing in the smell. His arms hang loose at his sides. Only Pappa and Erik are in the picture.
+
+right:
+  text: |
+    The dal was still spicy.
+    “More dal, please,” said Erik.
+    Clink, clink, went Mummy’s bangles.
+  picture: >-
+    At the table Erik holds out his small steel bowl with both hands. Mummy's hand, with
+    its bangles, pours dal from a ladle. Hiral talks with her mouth full, and Moomis
+    chews her rotli. Nobody stares.
+  alt: >-
+    At the table the boy holds out his small steel bowl with both hands. A hand with
+    bangles pours dal into it from a ladle. The girl talks with her mouth full and the
+    cow chews.
+  art: right.jpg
+  clear_top: 34
+  prompt: |
+    A dinner table seen from the front. ERIK sits at the table in the middle, small, with his head and shoulders above the tabletop, and holds out a small steel bowl with both hands toward the left. He looks up toward the left with his mouth open in the middle of a word. From the left edge of the image comes only the forearm and hand of MUMMY, with her teal sleeve and her stack of green and gold bangles, pouring yellow dal from a steel ladle into his bowl. On the right, HIRAL sits at the table with her cheeks full, one hand in the air in the middle of telling a story, looking away to the right. Behind her at the right end of the table MOOMIS chews a flatbread with her eyes half closed. Nobody is looking at Erik. Only Erik, Hiral, Moomis and Mummy's one arm are in the picture.
