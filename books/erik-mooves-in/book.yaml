@@ -1,0 +1,95 @@
+# Erik Mooves In: everything the build needs to know about this book.
+title: Erik Mooves In                           # a working title
+title_lines: ["Erik", "*Moo*ves In"]            # as set on the title page; *word* takes the accent colour
+subtitle: ""                                    # none. The title page keeps its line empty.
+language: en
+identifier: urn:uuid:4bf1f1ac-a945-45e5-bcc1-20b40d41c107   # replaced by the ISBN when one exists
+
+# Text only the owner can supply. The build fails its "owner" checks while author or copyright is empty.
+owner:
+  author: ""        # as it should appear on the title page and the cover
+  copyright: ""     # the copyright line, printed on page 2
+  rights: ""        # any further legal text for page 2
+  dedication: ""    # optional
+
+# Trim, typeface, colours and printers are those of Helpful Little Tricks (ADR 0025).
+trim: {width: 8.5, height: 8.5}
+
+font:
+  family: Fredoka
+  bold: Fredoka-SemiBold.ttf
+  regular: Fredoka-Regular.ttf
+
+colors:
+  paper: "#fbf4e9"      # every master is corrected to this tone when it is promoted
+  blue: "#1f55a5"
+  red: "#d8362b"
+  yellow: "#f7c531"
+
+# Printer profiles to build, defined in factory/profiles.yaml. Previews come from the first.
+printers: [lulu-hardcover, kdp-paperback]
+
+# Type positions in inches from the top-left of the trimmed page; sizes in points.
+layout:
+  side_margin: 0.6
+  headline_top: 0.55     # story text starts here as well
+  headline_pt: 44
+  headline_leading: 1.08
+  # Story pages (ADR 0024): running text in the headline's place, set line by line as written in spread.yaml
+  story_pt: 26
+  story_leading: 1.3
+  story_lines: 4         # the most lines one page may carry; four end 2.43 in below the top trim
+  title_top: 0.6
+  title_pt: 88
+  subtitle_top: 3.15
+  subtitle_pt: 26
+  author_top: 3.85       # title page and cover; printed once owner.author is set
+  author_pt: 20
+  # Text pages (front and back matter)
+  body_margin: 1.1
+  body_top: 2.35
+  body_pt: 17
+  body_leading: 1.45
+  body_gap: 0.75         # space between paragraphs, in lines
+  small_bottom: 0.6      # small print sits this far above the bottom trim
+  small_pt: 10
+  write_in_top: 2.9
+  write_in_pt: 26
+  write_in_rule: 4.6     # length in inches of the line to write on
+  label_pt: 18           # words set on top of a picture; this book has none so far
+  # Not used by this book. The stylesheet reads them for every book, because it also styles lesson pages.
+  caption_margin: 0.7
+  caption_top: 1.97
+  caption_pt: 21
+  number: {x: 0.5, bottom: 0.5, size: 0.56, pt: 20}
+
+art:
+  budget_usd: 0           # not set. The image tool makes no request until the owner sets a budget.
+  master_px: 2700         # square masters; 8.75 in at 300 ppi needs 2625
+  model: google/gemini-nano-banana-2.1
+  paper: art/paper.jpg    # blank paper, the background of text-only pages. The first book's sheet.
+  clear_top: 40           # percent asked for in the prompt. Four lines of story text need about 30.
+  references: []          # the character sheets, once they are painted and approved
+
+# Page order: 32 pages. Three pages of front matter, so every spread of the story is one opening.
+# A story entry is added here when its masters exist: the build stops if a page's master is missing.
+# The planned order is in manuscript.md.
+pages:
+  - title-page            # 1
+  - belongs-to            # 2
+  # - story: 00-before          3, a right-hand page on its own
+  # - story: 01-the-door        4-5
+  # - story: 02-hello           6-7
+  # - story: 03-a-large-face    8-9
+  # - story: 04-moomis          10-11
+  # - story: 05-first-dinner    12-13
+  # - story: 06-the-tour        14-15
+  # - story: 07-first-night     16-17
+  # - story: 08-ben             18-19
+  # - story: 09-rotli           20-21
+  # - story: 10-behind-moomis   22-23
+  # - story: 11-mummy-sits      24-25
+  # - story: 12-more-dal        26-27
+  # - story: 13-shoes           28-29
+  # - story: 14-our-cow         30-31
+  - words                 # 32

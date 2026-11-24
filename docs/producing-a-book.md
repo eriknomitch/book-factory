@@ -44,6 +44,10 @@ books/<book>/
                          and the lesson's entry on the chart
     trick.jpg            Master artwork (Git LFS)
     benefit.jpg
+  story/<slug>/          A book that tells one story has these in place of lessons
+    spread.yaml          The text, alt text and art prompt of a left and a right page
+    left.jpg             Master artwork (Git LFS)
+    right.jpg
   matter/
     <page>.yaml          One front or back matter page: template (title, text or chart), text, art prompt
     <page>.jpg           Its master artwork, if it has any. A page may name another page's image.
@@ -63,7 +67,7 @@ Build outputs and art candidates go to `build/<book>/`, which is not tracked.
 
 ## The loop
 
-Work one lesson at a time, and finish it before starting the next.
+Work one lesson at a time, and finish it before starting the next. A book that tells one story works a spread at a time in the same way: see "A story spread" below.
 
 ### 1. Write the lesson
 
@@ -141,6 +145,20 @@ This writes one interior PDF and one cover PDF per printer, the EPUB, the ebook 
 ### 6. Look at the previews
 
 Open `books/<book>/previews/`. The checks do not see what a reader sees: type sitting on hair, two facing pages that clash, a caption that reads badly aloud.
+
+### A story spread
+
+A book that tells one continuous story is made of story spreads, not lessons ([ADR 0024](adrs/0024-a-story-spread-as-a-second-unit-of-content.md), proposed on 2026-11-24). The loop is the same, with these differences.
+
+- Write `story/<slug>/spread.yaml`, with a `left` and a `right` page. A spread with only one of the two is a single page, such as the right-hand page a story opens on.
+- Text: a few lines, in `text`. They are set as written, one line of the file to one line of the page, where a lesson has its headline. The book's `layout.story_pt` is the size and `layout.story_lines` the most lines a page may have. A page may have no text.
+- There is no headline, caption, "turn" line, number, or chart entry.
+- Until a page has a picture, say what it will show in `picture`. The build does not read it. Write `alt` and `prompt` from it.
+- A page with one or two lines needs less bare paper than the book's `art.clear_top`. Give it a smaller `clear_top` so the picture can be taller.
+- The art tool's targets are `story/<slug>:left` and `story/<slug>:right`.
+- Add the spread to `pages` in `book.yaml` as `- story: <slug>` once its masters exist.
+- The front matter still has an odd number of pages: the build checks that every `left` page is a left-hand page.
+- Read the whole text aloud after any change to it. A story is judged by how it sounds from the first page to the last, and no check does that.
 
 ### Words on a picture
 
@@ -228,6 +246,7 @@ Mirror-image mistakes are the most common fault. A child facing the reader shows
 | Lesson numbers | The badge is inside the safety margin, on a page that moves it as well |
 | Owner's text | Author name and copyright line are set in `book.yaml` |
 | Lessons | The first lesson page is a left-hand page. The number of lessons matches a number in the subtitle. |
+| Story pages | A `left` page is a left-hand page and a `right` page a right-hand one. No page has more lines than the book's `story_lines`, and each line fits at `story_pt`. The picture leaves that page's lines clear. |
 | Chart | Shows every lesson once, in order. Ends inside the safety margin. Each name fits two lines. Each small picture is at least 300 ppi. |
 | Text pages | The body ends above the small print |
 | Title page and front cover | The picture leaves the title, subtitle, and author line clear |

@@ -6,7 +6,11 @@ This file provides guidance to coding agents when working in this repository.
 
 A "book factory": shared tooling and documentation for producing books, plus one folder per book. Each book is built into a print-ready PDF per printer and a fixed-layout EPUB.
 
-`books/helpful-little-tricks/` is the only book. As of 2026-11-22 all 66 pages and the covers are built, and a top-down review has been carried out ([reviews](books/helpful-little-tricks/reviews/README.md)). A second review the same day changed the opening. The author is set and the build passes every check. It waits on the text of the copyright page and the owner's steps.
+There are two books.
+
+`books/erik-mooves-in/` is a story of 32 pages. As of 2026-11-24 its manuscript and its character sheet are written and wait for the owner's approval. It has no artwork and no art budget. Do not draft artwork for it until its `progress.md` says both are approved.
+
+`books/helpful-little-tricks/` is the first book. As of 2026-11-22 all 66 pages and the covers are built, and a top-down review has been carried out ([reviews](books/helpful-little-tricks/reviews/README.md)). A second review the same day changed the opening. The author is set and the build passes every check. It waits on the text of the copyright page and the owner's steps.
 
 ## Start here
 
@@ -19,6 +23,7 @@ A "book factory": shared tooling and documentation for producing books, plus one
 ```
 python3 -m factory.build <book>                           Build PDFs, covers, EPUB, previews; run all checks
 python3 -m factory.art page <book> lessons/<slug>:trick   Draft an illustration at 1K
+python3 -m factory.art page <book> story/<slug>:left      The same, for a page of a story spread
 python3 -m factory.art clear <book> <target> <image>      Measure a draft's or a render's text area
 python3 -m factory.art finalize <book> <target> <draft>   Re-render an approved draft at 4K
 python3 -m factory.art promote <book> <candidate> <path>  Make a reviewed 4K image a master
@@ -80,7 +85,7 @@ All cross-references are relative Markdown links, and files in `books/` and `doc
 ## Known inconsistencies
 
 - ADR 0001 (Accepted) says pending decisions are kept in `docs/open-decisions.md`. That file now lives at `books/<book>/open-decisions.md`.
-- ADRs 0002 and 0003 are factory decisions but were written for the first book: 0002 uses "lesson" as the unit of content, 0003 gives pixel sizes for an 8.5 x 8.5 in trim, and both link into `books/helpful-little-tricks/`. The build code has the same limit for content: `factory/book.py` knows lessons with a "trick" and a "benefit" page. Front and back matter use a `title`, a `text`, or a `chart` page.
+- ADRs 0002 and 0003 are factory decisions but were written for the first book: 0002 uses "lesson" as the unit of content, 0003 gives pixel sizes for an 8.5 x 8.5 in trim, and both link into `books/helpful-little-tricks/`. The build code knows two units of content: a lesson with a "trick" and a "benefit" page, and a story spread with a `left` and a `right` page ([ADR 0024](docs/adrs/0024-a-story-spread-as-a-second-unit-of-content.md), which is Proposed while its code is on the branch that proposes it). Front and back matter use a `title`, a `text`, or a `chart` page.
 - ADR 0004 expects fonts embedded in full. WeasyPrint 70.0 subsets them even with `full_fonts=True`. They are embedded, which is what the printers require.
 - The research so far covers picture books only (fixed-layout EPUB, full-page artwork with bleed). Reflowable, text-heavy books have not been researched.
 - `.claude/settings.json` turns on the OpenRouter plugin, but a cloud session does not load plugins from that file. In cloud sessions the plugin comes from the environment's setup script. As of 2026-11-22 that has not been seen to work in a fresh session ([re-check note](docs/research/2026-11-22-cloud-session-recheck.md)).
@@ -88,4 +93,6 @@ All cross-references are relative Markdown links, and files in `books/` and `doc
 - Lulu describes a casewrap cover in two ways that disagree on board size, wrap, and hinge. `factory/profiles.yaml` follows Lulu's generated template ([covers, costs, and store rules](docs/research/2026-11-22-covers-costs-and-store-rules.md)).
 - Three masters of Helpful Little Tricks were changed when they were promoted, with `--fade-top` or `--shrink`: both hug-a-tree pages and the title page. Their 4K sources are in `build/`, which is not tracked, so those three cannot be re-promoted in a fresh session without rendering them again. Six more right-hand masters were made smaller on 2026-11-22 by promoting the master itself with `--shrink`, to make room for the "Your turn" line. The larger versions are in the repository's history.
 - Fredoka's kerning table pulls a capital V into the letter or space before it. "BIV" lost its I, and "My Very" and ", Venus" lost their space. Two lesson pages of Helpful Little Tricks set `kern: false` for that. Check any new line that has a capital V after an I or after a space.
+- The stylesheet styles lesson pages for every book. A story book's `book.yaml` therefore carries `caption_pt`, `caption_top`, `caption_margin`, and `number` in its `layout`, and uses none of them.
+- The `justfile` recipes default to the first book. For the second, name it: `just build erik-mooves-in`, or `just book=erik-mooves-in promote ...`.
 - Label positions in a `lesson.yaml` are tied to the master they were set on. A master that is redrawn or made smaller needs its labels looked at again ([ADR 0017](docs/adrs/0017-words-on-pictures-are-set-as-live-type.md)).

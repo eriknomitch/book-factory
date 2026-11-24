@@ -1,0 +1,11 @@
+title: Before this house
+nav_label: The story begins   # this page's entry in the ebook's contents
+
+right:
+  text: |
+    Before this house,
+    Erik had lived in other houses.
+  picture: >-
+    Erik in the back seat of a car, seen through the side window, with a small navy bag
+    on his lap. He watches houses go by. No driver is shown.
+  art: right.jpg

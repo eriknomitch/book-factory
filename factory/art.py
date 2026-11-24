@@ -8,7 +8,7 @@ the API once the book's art budget is used up.
 
 Usage:
     python3 -m factory.art page BOOK TARGET [--resolution 1K|2K|4K] [--count N] [--model ID]
-        TARGET is lessons/SLUG:trick, lessons/SLUG:benefit, or matter/NAME.
+        TARGET is lessons/SLUG:trick, lessons/SLUG:benefit, story/SLUG:left, story/SLUG:right, or matter/NAME.
         The prompt is the book's art/style.txt + art/layout.txt + the page's own prompt,
         and the references are the ones listed in book.yaml.
     python3 -m factory.art finalize BOOK TARGET DRAFT [--resolution 4K]
@@ -180,11 +180,13 @@ def call(payload: dict):
 
 
 def page_spec(book: str, target: str) -> tuple[str, dict]:
-    """Return (candidate name, page data) for lessons/SLUG:trick, lessons/SLUG:benefit or matter/NAME."""
+    """Return (candidate name, page data) for lessons/SLUG:trick, lessons/SLUG:benefit, story/SLUG:left,
+    story/SLUG:right or matter/NAME."""
     path, _, part = target.partition(":")
     d = book_dir(book)
     if part:
-        return f"{path}/{part}", yaml.safe_load((d / path / "lesson.yaml").read_text())[part]
+        data = "spread.yaml" if path.startswith("story/") else "lesson.yaml"
+        return f"{path}/{part}", yaml.safe_load((d / path / data).read_text())[part]
     return path, yaml.safe_load((d / f"{path}.yaml").read_text())
 
 

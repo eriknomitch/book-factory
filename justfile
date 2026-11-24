@@ -1,5 +1,5 @@
 # Shortcuts for the book factory. `just` with no arguments lists the recipes.
-# Most recipes take the book's folder name and default to the only book.
+# Most recipes take the book's folder name and default to the first book.
 # For the others, set it in front: `just book=<folder> promote ...`.
 # The commands they run are described in docs/producing-a-book.md.
 
