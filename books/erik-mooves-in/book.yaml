@@ -75,6 +75,34 @@ art:
     - art/references/erik.jpg
     - art/references/moomis.jpg
 
+# The cover (ADR 0027). The front panel repeats the title page's type over its own picture.
+# Positions are in inches from the top-left of the trimmed page on that panel. Panel sizes are in factory/profiles.yaml.
+cover:
+  spine_text: false       # 32 pages is below every printer's minimum for spine text
+  front:                  # a full-page master, placed as a page is: its picture sits in the lower half
+    art: matter/cover-front.jpg
+    width: 8.75
+    x: -0.125
+    y: -0.125
+  back:
+    margin: 1.0
+    headline_top: 0.75
+    headline_pt: 36
+    headline: ["A new house.", "A very large *face*."]
+    body_top: 2.05
+    body_pt: 15
+    body:
+      - "*Erik is four. He has one small bag, a new mother and father, a big sister who talks and talks, and a cow.*"
+      - "Moomis lives in the house. She comes to dinner and she sleeps by the bed, and nobody finds that strange."
+      - "A warm and funny story about being adopted, and about the few days it takes for a house to become home."
+    small: ["Ages 3 to 5"]   # from the owner's brief
+    small_top: 4.3
+    small_pt: 14
+    text_bottom: 4.65     # the back text ends above this
+    pictures:             # two pictures from inside, clear of the barcode area
+      - {art: story/01-the-door/right.jpg, crop: [0.03, 0.66, 0.775, 0.85], width: 5.0, x: 1.75, y: 4.8}
+      - {art: story/03-a-large-face/left.jpg, crop: [0.58, 0.42, 0.97, 0.84], width: 1.75, x: 0.85, y: 6.1}
+
 # Page order: 32 pages. Three pages of front matter, so every spread of the story is one opening.
 # A story entry is listed here when its masters exist: the build stops if a page's master is missing.
 pages:

@@ -15,9 +15,9 @@ The build exists and the first book has been through it from the first page to t
 
 - The factory builds an interior PDF and a cover PDF per printer profile, a fixed-layout EPUB, and an ebook cover from one set of source files, and checks them.
 - Artwork is generated through an image API, reviewed, and stored as text-free masters. All text is live type.
-- One book is in progress: [Helpful Little Tricks](books/helpful-little-tricks/README.md). All 66 pages and its covers are built, and a top-down review of the book has been carried out. It waits on the owner's text and the owner's steps.
+- The first book is [Helpful Little Tricks](books/helpful-little-tricks/README.md). All 66 pages and its covers are built, and a top-down review of the book has been carried out. It waits on the owner's text and the owner's steps.
 - ADRs 0001 to 0015 are accepted.
-- A second book was started on 2026-11-24: [Erik Mooves In](books/erik-mooves-in/README.md), one continuous story. The owner approved its manuscript the same day, and its artwork has begun. A story spread is a second unit of content beside the lesson ([ADR 0024](docs/adrs/0024-a-story-spread-as-a-second-unit-of-content.md)).
+- A second book was started on 2026-11-24: [Erik Mooves In](books/erik-mooves-in/README.md), one continuous story. The owner approved its manuscript the same day, and all 32 pages and its covers were built. A story spread is a second unit of content beside the lesson ([ADR 0024](docs/adrs/0024-a-story-spread-as-a-second-unit-of-content.md)).
 - Not built yet: CMYK output for IngramSpark. The research covers picture books only; text-heavy books with reflowable EPUB have not been researched.
 
 ![Helpful Little Tricks spreads](books/helpful-little-tricks/previews/contact-sheet.jpg)
@@ -51,7 +51,7 @@ The repository is set up so that a coding agent can carry a book forward from on
 
 | Book | Kind | Stage |
 |---|---|---|
-| [Erik Mooves In](books/erik-mooves-in/README.md) | Children's picture book, one story | The owner approved the manuscript and the character sheet. The character sheets are painted and four pages are drafted. No page is final: the image account needs credit. See its [progress log](books/erik-mooves-in/progress.md). |
+| [Erik Mooves In](books/erik-mooves-in/README.md) | Children's picture book, one story | All 32 pages and the covers are built, from a manuscript the owner approved. Waiting on the owner's look and steps. See its [progress log](books/erik-mooves-in/progress.md). |
 | [Helpful Little Tricks](books/helpful-little-tricks/README.md) | Children's picture book | All 66 pages and the covers are built. A top-down review has been carried out. Waiting on the owner's text and steps. See its [progress log](books/helpful-little-tricks/progress.md). |
 
 ## The factory

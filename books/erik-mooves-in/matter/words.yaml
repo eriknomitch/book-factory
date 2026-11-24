@@ -5,11 +5,11 @@ nav_label: The words in this story
 headline: |
   The words
   in this *story*
-body_pt: 14
-body_top: 2.25
-body_margin: 0.9
-body_leading: 1.4
-body_gap: 0.6
+body_pt: 17
+body_top: 2.3
+body_margin: 1.0
+body_leading: 1.45
+body_gap: 0.75
 body_align: left
 body:
   - "*Mummy* and *Pappa* are what many Gujarati children call their mother and father."

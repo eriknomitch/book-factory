@@ -8,59 +8,58 @@ Last updated: 2026-11-24.
 
 | | |
 |---|---|
-| Stage | The owner approved the manuscript and the character sheet. The character sheets are painted. Every page has its prompt. Four of 30 pages were drafted at 1K, and two of those drafts are kept. No page is final. |
-| Blocked by | Credit on the OpenRouter account. The owner approved the spending on 2026-11-24, but the account still has US$1.25 left and refuses every request. See [open decisions](open-decisions.md#3-credit-on-the-openrouter-account). |
-| Pages | 32 planned: title page, "This book belongs to", an opening page, fourteen spreads, and a page of words for the adult. The text of all of them is written and approved. |
-| Build | Runs. With no masters it builds three pages, passes 28 checks, and fails two: the printers' page minimum. |
-| Image spend | US$0.38 of an agent's guard of US$25, in 7 requests. The owner set no budget. |
+| Stage | Complete in draft. All 32 pages and the covers are built. An agent has reviewed every picture, and nobody else has. |
+| Pages | 32: title page, "This book belongs to", an opening page, fourteen spreads, and a page of words for the adult |
+| Build | Runs. 259 checks pass, with no warnings, and none fail. |
+| Files built | Interior PDF and cover PDF for Lulu hardcover and for KDP paperback, a fixed-layout EPUB, and a square ebook cover image |
+| Image spend | US$6.26 of an agent's guard of US$25, in 77 requests. The owner set no budget. The OpenRouter account had US$11.94 of credit left on 2026-11-24. |
 | References | [The cast](art/references/cast.jpg), [Erik](art/references/erik.jpg), [Moomis](art/references/moomis.jpg) |
-| Drafts | Kept for their 4K render: [page 3](art/drafts/00-before-right.jpg) and [page 6](art/drafts/02-hello-left.jpg). Pages 7 and 10 were drafted and are to be drafted again. |
+| Previews | [previews/](previews/contact-sheet.jpg) |
 
-The book is not publishable. It has no finished pictures.
+![All spreads](previews/contact-sheet.jpg)
+
+![Cover for the Lulu hardcover](previews/cover-lulu-hardcover.jpg)
+
+The book is not publishable yet. Every check passes, but no printer, store, or reader has seen it, and no Gujarati speaker has read it.
 
 ## Next
 
-Every page now has its alt text, its prompt, and the share of clear paper to ask for. Nothing is left to write before drafting.
-
-1. The owner adds credit to the OpenRouter account. Nothing below can start before that. Check with the `curl` line under "Money" in [Producing a book](../../docs/producing-a-book.md).
-2. Render the two drafts in `art/drafts/` at 4K, review each, and promote it:
-   `python3 -m factory.art finalize erik-mooves-in story/00-before:right books/erik-mooves-in/art/drafts/00-before-right.jpg`.
-   Promote page 6, `story/02-hello:left`, with `--shrink 88`: Pappa's head is in the text area, and at 88% it is clear.
-3. Draft pages 7 and 10 again, `story/02-hello:right` and `story/04-moomis:left`. Their first drafts were good pictures with one fault each, and the style text now rules both faults out: see the table below.
-4. Draft page 11, `story/04-moomis:right`, the first page with three characters.
-5. Add `- story: 00-before`, `- story: 02-hello`, and `- story: 04-moomis` to `pages` in [book.yaml](book.yaml) when their masters exist, and build. Send the owner the spreads.
-6. Draft the other eleven spreads a spread at a time, following [Producing a book](../../docs/producing-a-book.md), then the title page, `matter/title-page`.
-7. The cover.
-
-What the first drafts showed, and what was done about it on 2026-11-24. The owner was told of each and answered "Yes, fix".
-
-| Thing | What was seen | What was done |
-|---|---|---|
-| Hiral's red dot | The draft of page 7 gave her a small red dot on the forehead. The line-up does not have it. | `art/style.txt` now says her forehead is plain. Page 7 is to be drafted again. |
-| The hallway rug | Striped in many colours on pages 6 and 7, patterned in rust and teal on page 10 | `art/style.txt` now describes the house: the striped runner with its colours, the living room rug, and Erik's room. Page 10 is to be drafted again. |
-| The pictures do not reach the page edges | Each draft is a soft-edged picture with bare paper round it, as in the first book. The character sheet and ADR 0026 say a picture reaches the left, right, and bottom edges. | The pictures stay as they are. `art/layout.txt` now asks for what the model paints. This departs from one sentence of ADR 0026. |
-| Pappa's height | Standing, his head reaches into the text area of a page with two lines | `art/layout.txt` says a standing adult is drawn small, bending, crouching, or sitting. Each later prompt places Mummy and Pappa low. |
-
-Not yet seen, and worth a close look on the first draft of each:
-
-| Page | Risk |
-|---|---|
-| 5 and 29 | The row of shoes is counted: three pairs and four boots on page 5, four pairs and four boots on page 29, in a fixed order |
-| 8 | Only part of Moomis's face shows. The model may paint all of her. |
-| 12, 27, 29 | A hand or an arm with no body. Count the fingers. |
-| 15 | The shrine is asked for with nothing shown inside it. Check that nothing odd has been painted there. |
-| 16, 17, 30, 31 | Night. The top of each picture must still be bare cream paper, or `promote` cannot correct the paper tone. |
-| 23 and 24 | Erik is asked for as a tuft of hair and two socks. The model may paint him whole. |
+1. The owner looks through the previews and says what to change. A picture costs about US$0.17 to paint again.
+2. A reader who speaks Gujarati reads the text and page 32.
+3. The owner completes `owner` in [book.yaml](book.yaml) if "2027" alone is not the copyright notice wanted, and decides whether the title stays.
+4. Review the book from the top down with the `review-book` skill. It has not been reviewed as a whole: each page was reviewed as it was made.
+5. Upload the interior and cover PDFs to each printer's previewer and read what it reports. Order a printed proof.
+6. Open the EPUB in Kindle Previewer and Apple Books.
+7. Re-check the printer and store figures against the pages linked from the [research notes](../../docs/research/README.md) before submitting.
 
 ## Waiting on the owner
 
 | Item | Why it is needed |
 |---|---|
-| Credit on the OpenRouter account | It refuses every request. An estimate of what the rest needs is in [open decisions](open-decisions.md#3-credit-on-the-openrouter-account). |
-| A look at the character sheets and the four drafts | They set the look of every page that follows. It is cheapest to change them now. |
+| A look at every spread and the cover | The pictures were chosen and reviewed by the agent that made them |
 | A reader who speaks Gujarati | The owner said one would be found. The words, how page 32 says to pronounce them, and the customs were checked by web search only. |
-| The rest of the legal text, and a dedication if wanted | Page 2 prints "2027" and nothing else of the owner's |
-| Whether the title stays | "Erik Mooves In" is a working title |
+| The back cover text | Written by an agent ([ADR 0027](../../docs/adrs/0027-cover-for-erik-mooves-in.md)) |
+| The rest of the legal text, and a dedication if wanted | Page 2 prints "2027" and nothing else of the owner's. A line about the AI-made illustrations belongs here ([ADR 0015](../../docs/adrs/0015-declare-ai-generated-artwork.md)). Its wording is the owner's. |
+| Whether the title stays | "Erik Mooves In" is a working title. Whether another book has it was not checked. |
+| A read-aloud with a child | No person has read the book |
+| ISBNs, prices, and cover finish | As for the first book |
+| The declarations of AI-generated artwork | Made by the owner when uploading. [ADR 0015](../../docs/adrs/0015-declare-ai-generated-artwork.md) says what to answer. |
+| Uploading, the printed proof, and the decision that the book is finished | Only the owner can do these |
+| The OpenRouter key on the cloud environment | It is saved twice: as a network secret, which the image tool uses, and in the `OPENROUTER_API_KEY` variable, where any command in a session can read it. The variable can go back to a placeholder. |
+
+Known faults an agent chose to leave. Each is small, and each is a reason to paint a page again if the owner wants it gone.
+
+| Page | What |
+|---|---|
+| 5 and 29 | Hiral's yellow sneakers have laces. On the character sheet they are not described, and on the cover's back they are the same shoes. Erik's green shoes have two straps on some pages and one on others. |
+| 13 | Pappa has no kitchen towel on his shoulder. He is sitting at the table. |
+| 17 | Erik's shoes stand beside his bag. On page 16 they sit on top of it. |
+| 19 | Moomis's tail shows beside her shoulder, above the table |
+| 21 | The step stool stands in front of Erik, not under him |
+| 26 | A crease on Erik's sleeve looks a little like a letter Z. It is under a tenth of an inch on the page. |
+| 29 | Erik's arms come down from the top of the picture, with no body above them |
+| 31 | Erik lies on top of his quilt, not under it |
+| All | The rug in the hallway has narrow stripes on some pages and wide ones on others. Moomis's patches differ a little from page to page. |
 
 ## Decisions
 
@@ -71,6 +70,7 @@ Made by an agent under [ADR 0006](../../docs/adrs/0006-agents-decide-under-deleg
 | 2026-11-24 | A story is made of spreads, each one folder with a left and a right page. Proposed at the owner's request and accepted by an agent after the owner answered "You choose". | [ADR 0024](../../docs/adrs/0024-a-story-spread-as-a-second-unit-of-content.md) |
 | 2026-11-24 | The trim and the outputs are the owner's choice. An agent added the typeface, the colours, the paper, and the two printers of the first book. | [ADR 0025](../../docs/adrs/0025-erik-mooves-in-in-the-format-of-helpful-little-tricks.md) |
 | 2026-11-24 | Approved by the owner: the manuscript, the page plan, the characters, and the painting style | [ADR 0026](../../docs/adrs/0026-the-story-characters-and-painting-style-of-erik-mooves-in.md) |
+| 2026-11-24 | The cover: Erik leaning on Moomis under the title, a back that names the family and says the book is about being adopted, and two pictures from inside | [ADR 0027](../../docs/adrs/0027-cover-for-erik-mooves-in.md) |
 
 Smaller choices, not worth an ADR each. Those about the story are in the table at the end of [manuscript.md](manuscript.md).
 
@@ -87,9 +87,37 @@ Smaller choices, not worth an ADR each. Those about the story are in the table a
 | The first book's pictures were sent as style references for the line-up, and for nothing after it | Three of its pictures with no child in them set the painting style. Every later request is sent this book's own sheets. |
 | The model sheets were made at 2K, 16:9 | A reference is sent at 1536 px at most, so 4K would be paid for and not used |
 | Erik rides in a booster seat on page 3 | A four-year-old in a car is in a child's seat |
-| Approved 1K drafts are kept in `art/drafts/` | `build/` is not tracked, and the account ran out of credit before they could be rendered at 4K. Delete each when its master exists. |
+| The pictures are soft-edged, with bare paper round them | The model paints them so, as in the first book, and it looks right. The character sheet and ADR 0026 said a picture reaches the left, right, and bottom edges. The owner was told. |
+| Hiral has no mark on her forehead | The first draft of her gave her a red dot the line-up does not have. The owner said to fix it. |
+| Page 9 has no shadow | The first draft's shadow on the wall looked like a monster. Erik now looks at something out of the picture. |
+| Page 14 is mirrored | Hiral ran toward the right in three drafts, away from Erik and Moomis on the facing page. `promote --mirror` turned the picture, and nothing in it depends on left and right. |
+| Pages 6 and 27 were made smaller, to 88% and 91% | Pappa's head was in the text area of page 6. Moomis's face was cut by the edge of page 27. |
+| Pages 7 and 22 were faded into paper at the top | The 4K render grew a door and a wall up into the text area. The drafts had stopped short. |
+| The title page shows Moomis lying down and looking up at the title | The title is a pun on her. Erik is on the cover. |
+| The type on page 32 is 17 pt | At 14 pt the page was half empty |
 
 ## Log
+
+### 2026-11-24: all 30 pictures, the cover, and the whole book built
+
+70 image requests, US$5.88. The spend so far is US$6.26.
+
+- The owner saved a key for an OpenRouter account with credit. Requests went through from then on.
+- Drafted the 28 pages that had no kept draft, four at a time, and looked at every draft. 24 of the book's 30 pictures passed on their first draft. Six were drafted again: page 5 three times before the row held four boots, page 7 for Hiral's red dot, page 9 for a shadow that looked like a monster, page 10 for the rug, page 14 for a faint dot, and page 31 because Erik's hand was on Moomis's head and the text says her side.
+- Rendered all 30 at 4K, looked at each, and looked at the hands and faces at full size. No render changed what its draft showed, apart from two that grew a door and a wall into the text area.
+- Promoted them. Four needed an option: `--shrink` on pages 6 and 27, `--fade-top` on pages 7 and 22, and a new `--mirror` on page 14.
+- Painted the cover picture, chose the second of two drafts, and promoted it at 80% so the title has room. Added the cover to `book.yaml` ([ADR 0027](../../docs/adrs/0027-cover-for-erik-mooves-in.md)).
+- Listed every spread in `pages` and built. 259 checks pass and none fail. Looked at the contact sheet, at three spreads at full preview size, and at both covers.
+- Corrected four alt texts to say what the final pictures show.
+- `art/drafts/` is gone: every draft has its master.
+
+Not done, and not checked:
+
+- Nobody but an agent has seen any picture. No Gujarati speaker has read the text. No child has been read the book.
+- The book has not been reviewed as a whole with the `review-book` skill.
+- The faults listed under "Waiting on the owner" were left.
+- How the night pages and the soft edges print. No proof has been ordered.
+- Neither printer's previewer, and no ebook reader, has opened the files.
 
 ### 2026-11-24: fixes from the first drafts, and a prompt for every page
 

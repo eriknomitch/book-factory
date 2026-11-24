@@ -1,0 +1,10 @@
+# The picture on the front cover. It is not a page: `cover.front` in book.yaml places it.
+# It is written like a title page so that the art tool measures the room for the title above it.
+template: title
+clear_top: 56
+alt: >-
+  The small boy sits on the floor and leans against the cow, who lies behind him
+  with her long ears on the rug. His green shoes stand beside him.
+art: cover-front.jpg
+prompt: |
+  A wide, low picture in the bottom part of the image, on plain cream paper with no room around it. MOOMIS lies on her belly on a long runner rug with narrow stripes of red, teal, yellow, green and pink, seen from the side and a little from the front, facing left, with her front legs folded under her, her head up, and her long rust-red ears hanging. She is wide and fills most of the width of the image. ERIK sits on the rug in front of her, in the middle of the image, leaning back against her side with his legs stretched out in front of him, small, in his dusty blue hooded sweatshirt, brown corduroy trousers and grey socks. His hands are in his lap, one resting on the other. He looks straight at the viewer with a small, real smile, and the tuft of hair stands up on his head. Moomis has turned her head to look down at him fondly. On the rug beside his feet stand his pair of leaf-green sneakers, side by side. Only Erik and Moomis are in the picture.

@@ -73,3 +73,6 @@ date,model,resolution,cost_usd,purpose,output
 2026-11-24,google/gemini-nano-banana-2.1,4K,0.1225,story/04-moomis/left/final,build/erik-mooves-in/art/story/04-moomis/left/final/01-gemini-nano-banana-2.1-4K.png
 2026-11-24,google/gemini-nano-banana-2.1,4K,0.1262,matter/title-page/final,build/erik-mooves-in/art/matter/title-page/final/01-gemini-nano-banana-2.1-4K.png
 2026-11-24,google/gemini-nano-banana-2.1,4K,0.1211,story/06-the-tour/left/final,build/erik-mooves-in/art/story/06-the-tour/left/final/02-gemini-nano-banana-2.1-4K.png
+2026-11-24,google/gemini-nano-banana-2.1,1K,0.0445,matter/cover-front,build/erik-mooves-in/art/matter/cover-front/01-gemini-nano-banana-2.1-1K.png
+2026-11-24,google/gemini-nano-banana-2.1,1K,0.0453,matter/cover-front,build/erik-mooves-in/art/matter/cover-front/02-gemini-nano-banana-2.1-1K.png
+2026-11-24,google/gemini-nano-banana-2.1,4K,0.1230,matter/cover-front/final,build/erik-mooves-in/art/matter/cover-front/final/01-gemini-nano-banana-2.1-4K.png

@@ -99,7 +99,7 @@ python3 -m factory.art clear <book> lessons/<slug>:trick build/<book>/art/lesson
 
 If a draft fails, change the prompt and draft again. Do not render a failed draft at 4K hoping it improves.
 
-One draft per page is usually enough: in the first book, 50 of 56 pages passed on the first. Draft several pages at once, and look at them side by side.
+One draft per page is usually enough: in the first book, 50 of 56 pages passed on the first, and in the second, a story with five recurring characters, 24 of 30. Draft several pages at once, and look at them side by side.
 
 The tool asks OpenRouter what the model accepts and sends only that. A resolution, aspect ratio, or number of references the model would refuse stops the run before anything is spent. To see what a model accepts and costs:
 
