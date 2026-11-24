@@ -125,12 +125,13 @@ python3 -m factory.art promote <book> build/<book>/art/lessons/<slug>/trick/fina
 
 This corrects the paper tone to the book's paper color, resizes to the master size, and saves the JPEG.
 
-Two options change the picture, and both leave it a 300 ppi master:
+Three options change the picture, and each leaves it a 300 ppi master:
 
 | Option | What it does | When |
 |---|---|---|
 | `--fade-top 30` | Fades the picture into blank paper above 30% of its height | A render grew a trunk or a wall into the headline area |
 | `--shrink 85` | Makes the whole picture 85% of its size, standing on the bottom edge | The type needs more room than the picture left |
+| `--mirror` | Flips the picture left to right | A figure runs or looks the wrong way across a spread. Never where the page depends on left and right: a hand, a turning lid, a towel on one shoulder. |
 
 Look at the result. A fade through a face or a hand is not a fix.
 

@@ -76,24 +76,23 @@ art:
     - art/references/moomis.jpg
 
 # Page order: 32 pages. Three pages of front matter, so every spread of the story is one opening.
-# A story entry is added here when its masters exist: the build stops if a page's master is missing.
-# The planned order is in manuscript.md.
+# A story entry is listed here when its masters exist: the build stops if a page's master is missing.
 pages:
   - title-page            # 1
   - belongs-to            # 2
-  # - story: 00-before          3, a right-hand page on its own
-  # - story: 01-the-door        4-5
-  # - story: 02-hello           6-7
-  # - story: 03-a-large-face    8-9
-  # - story: 04-moomis          10-11
-  # - story: 05-first-dinner    12-13
-  # - story: 06-the-tour        14-15
-  # - story: 07-first-night     16-17
-  # - story: 08-ben             18-19
-  # - story: 09-rotli           20-21
-  # - story: 10-behind-moomis   22-23
-  # - story: 11-mummy-sits      24-25
-  # - story: 12-more-dal        26-27
-  # - story: 13-shoes           28-29
-  # - story: 14-our-cow         30-31
+  - story: 00-before      # 3, a right-hand page on its own
+  - story: 01-the-door    # 4-5
+  - story: 02-hello       # 6-7
+  - story: 03-a-large-face   # 8-9
+  - story: 04-moomis      # 10-11
+  - story: 05-first-dinner   # 12-13
+  - story: 06-the-tour    # 14-15
+  - story: 07-first-night # 16-17
+  - story: 08-ben         # 18-19
+  - story: 09-rotli       # 20-21
+  - story: 10-behind-moomis   # 22-23
+  - story: 11-mummy-sits  # 24-25
+  - story: 12-more-dal    # 26-27
+  - story: 13-shoes       # 28-29
+  - story: 14-our-cow     # 30-31
   - words                 # 32

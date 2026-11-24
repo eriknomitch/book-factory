@@ -20,12 +20,14 @@ right:
   text: |
     It was a very large face.
   picture: >-
-    Erik, close up, with wide eyes, hugging his bag and his shoes. A large soft shadow
-    lies across the floor toward him.
+    Erik, close up, with wide eyes, hugging his bag and his shoes. He is looking at
+    something out of the picture. The first draft had a tall shadow on the wall, and it
+    looked like a monster.
   alt: >-
     The small boy stands still with wide eyes and hugs his backpack and his green shoes.
-    A large soft shadow lies across the floor toward him.
+    He is
+    looking at something out of the picture.
   art: right.jpg
   clear_top: 30
   prompt: |
-    The hallway of a family home, with the wooden floor and the striped runner rug. ERIK stands in the right half of the image, seen from the knees up, small, facing left, in his grey socks. He hugs his navy blue backpack and his pair of leaf-green sneakers against his chest with both arms, so that his hands are hidden behind them. His eyes are very wide, his eyebrows are up, and his mouth is closed tight. He leans back a little. From the left edge of the image a large, soft, rounded grey-brown shadow lies across the floor and reaches his feet. Whatever casts the shadow is not in the picture. Only Erik is in the picture.
+    The hallway of a family home, with the wooden floor and the striped runner rug. ERIK stands in the right half of the image, seen from the knees up, small, facing left, in his grey socks. He hugs his navy blue backpack and his pair of leaf-green sneakers against his chest with both arms, so that his hands are hidden behind them. His eyes are very wide, his eyebrows are up, and his mouth is closed tight. He leans back a little, and the tuft of hair on his head stands straight up. He is looking at something out of the picture on the left. The left half of the image is only the empty hallway floor and rug: there is no shadow on the wall or the floor, and no animal. Only Erik is in the picture.

@@ -26,6 +26,8 @@ Usage:
         wall grow up into the headline area when its draft had stopped short.
         --shrink makes the whole picture that percent of its size, standing on the
         bottom edge with blank paper around it, when the type needs more room above.
+        --mirror flips the picture left to right, for a figure that moves or looks
+        the wrong way across a spread. Not for a picture where left and right matter.
     python3 -m factory.art paper BOOK MASTER
         Makes the blank paper image for text-only pages from the empty top of a master.
     python3 -m factory.art spend BOOK
@@ -325,6 +327,8 @@ def cmd_promote(a) -> None:
     if not a.keep_paper:
         im = match_paper(im, cfg["colors"]["paper"])
     im = im.resize((size, size), Image.LANCZOS)
+    if a.mirror:
+        im = im.transpose(Image.FLIP_LEFT_RIGHT)
     if a.shrink:
         im = shrink(im, Image.open(book_dir(a.book) / cfg["art"]["paper"]).convert("RGB"), a.shrink)
     if a.fade_top:
@@ -416,6 +420,7 @@ def main() -> None:
     m.add_argument("--keep-paper", action="store_true", help="do not correct the paper tone")
     m.add_argument("--shrink", type=float, default=None, help="make the picture this percent of its size, standing on the bottom edge")
     m.add_argument("--fade-top", type=float, default=None, help="fade the picture into blank paper above this percent of the height")
+    m.add_argument("--mirror", action="store_true", help="flip the picture left to right")
     m.set_defaults(fn=cmd_promote)
     cl = sub.add_parser("clear")
     cl.add_argument("book")
