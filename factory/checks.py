@@ -7,6 +7,7 @@ checklist in docs/producing-a-book.md.
 from __future__ import annotations
 
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -304,10 +305,15 @@ def check_pdf(book: Book, pdf: Path, prof: dict, name: str, r: Report) -> None:
 # --------------------------------------------------------------------- EPUB
 
 def check_epub(epub: Path, r: Report) -> None:
-    if not EPUBCHECK_JAR.exists():
-        r.add("FAIL", "epub: EPUBCheck is installed", f"{EPUBCHECK_JAR} not found; see docs/producing-a-book.md")
+    if EPUBCHECK_JAR.exists():
+        cmd = ["java", "-jar", str(EPUBCHECK_JAR)]
+    elif shutil.which("epubcheck"):
+        cmd = ["epubcheck"]
+    else:
+        r.add("FAIL", "epub: EPUBCheck is installed",
+              f"neither {EPUBCHECK_JAR} nor an epubcheck command found; see docs/producing-a-book.md")
         return
-    p = subprocess.run(["java", "-jar", str(EPUBCHECK_JAR), str(epub)], capture_output=True, text=True)
+    p = subprocess.run([*cmd, str(epub)], capture_output=True, text=True)
     out = p.stdout + p.stderr
     m = re.search(r"Messages: (\d+) fatals? / (\d+) errors? / (\d+) warnings?", out)
     problems = [l for l in out.splitlines() if re.match(r"(FATAL|ERROR|WARNING)", l)]
