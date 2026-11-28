@@ -75,6 +75,8 @@ COMPARE_MODELS = [
     "openai/gpt-image-2.5-sunburst",
     "openai/gpt-5-image-mini",
     "google/gemini-2.5-flash-image",
+    "google/gemini-nano-banana-2.1",
+    "google/gemini-3.1-flash-image",
 ]
 LEDGER_FIELDS = ["date", "model", "resolution", "cost_usd", "purpose", "output"]
 
