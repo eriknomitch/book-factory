@@ -43,8 +43,9 @@ bench name *flags:
     {{py}} -m factory.art bench {{name}} {{flags}}
 
 # A free image for no book, e.g. `just image fox --prompt "a fox in snow" --style gouache`. Saved in build/images/.
+[positional-arguments]
 image name *flags:
-    {{py}} -m factory.art image {{name}} {{flags}}
+    {{py}} -m factory.art image "$@"
 
 # Measure the text area of one or more drafts or renders
 clear target +images:
