@@ -120,6 +120,8 @@ The first form sends the page's prompt and references, as `page` builds them. Th
 
 The images, the prompt, and a labelled `sheet.jpg` that shows them side by side are written to `build/<book>/art/<name>/compare/<run>-seed<seed>/`. Every image is counted against the budget and logged, like a draft. A picture from another model is a comparison, not a draft of the book: a master is painted with the model of the book's style.
 
+`compare` is a quick look at one page. To find out which model or which wording is better, with several prompts, scores, and a written result, use the `benchmark-images` skill in [.claude/skills/benchmark-images/](../.claude/skills/benchmark-images/SKILL.md). Its pictures are logged in [benchmarks/](../benchmarks/README.md) and count against no book's budget ([ADR 0030](adrs/0030-image-benchmarks-with-their-own-cases-and-ledger.md)).
+
 ### 3. Render the approved draft at 4K
 
 ```

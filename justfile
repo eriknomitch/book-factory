@@ -38,6 +38,10 @@ draft target count="1" b=book:
 compare target *flags:
     {{py}} -m factory.art compare {{book}} {{target}} {{flags}}
 
+# A benchmark of image models or wording, e.g. `just bench models --dry-run`. Belongs to no book.
+bench name *flags:
+    {{py}} -m factory.art bench {{name}} {{flags}}
+
 # Measure the text area of one or more drafts or renders
 clear target +images:
     {{py}} -m factory.art clear {{book}} {{target}} {{images}}
