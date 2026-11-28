@@ -109,6 +109,17 @@ The tool asks OpenRouter what the model accepts and sends only that. A resolutio
 python3 -m factory.art model <model>
 ```
 
+To see how other image models paint the same page, run its prompt on several at once:
+
+```
+python3 -m factory.art compare <book> lessons/<slug>:trick
+python3 -m factory.art compare <book> <name> --prompt-file <file> --models <model> <model> --seed 7
+```
+
+The first form sends the page's prompt and references, as `page` builds them. The second sends a text file as the whole prompt. Without `--models` the models are the `COMPARE_MODELS` list in `factory/art.py`. Each model gets the same prompt, references, aspect ratio, and seed, as far as it accepts them. A seed is sent only to a model that takes one, and the report says which did. On 2026-11-28 none of the five default models took a seed. A model that takes fewer references gets the first ones it has room for, and a model that would refuse the request is left out while the others run. An OpenAI model is sent quality `high` unless `--quality` says otherwise.
+
+The images, the prompt, and a labelled `sheet.jpg` that shows them side by side are written to `build/<book>/art/<name>/compare/<run>-seed<seed>/`. Every image is counted against the budget and logged, like a draft. A picture from another model is a comparison, not a draft of the book: a master is painted with the model of the book's style.
+
 ### 3. Render the approved draft at 4K
 
 ```

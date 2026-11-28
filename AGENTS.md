@@ -24,6 +24,7 @@ There are two books.
 python3 -m factory.build <book>                           Build PDFs, covers, EPUB, previews; run all checks
 python3 -m factory.art page <book> lessons/<slug>:trick   Draft an illustration at 1K
 python3 -m factory.art page <book> story/<slug>:left      The same, for a page of a story spread
+python3 -m factory.art compare <book> <target>            Run one prompt on several image models, side by side
 python3 -m factory.art clear <book> <target> <image>      Measure a draft's or a render's text area
 python3 -m factory.art finalize <book> <target> <draft>   Re-render an approved draft at 4K
 python3 -m factory.art promote <book> <candidate> <path>  Make a reviewed 4K image a master
@@ -31,7 +32,9 @@ python3 -m factory.art spend <book>                       Image spend so far
 python3 -m factory.art model [<model>]                    What an image model accepts and costs
 ```
 
-The `justfile` at the root wraps these (`just` lists the recipes; `just build`, `just draft lessons/<slug>:trick 2`, `just spend`), and adds `just doctor` to check a session's tools and `just links` to check every relative link in the `.md` files.
+The `justfile` at the root wraps these (`just` lists the recipes; `just build`, `just draft lessons/<slug>:trick 2`, `just compare lessons/<slug>:trick`, `just spend`), and adds `just doctor` to check a session's tools and `just links` to check every relative link in the `.md` files.
+
+`compare` sends a page's prompt and references, or a text file with `--prompt-file`, to each model in `COMPARE_MODELS` in `factory/art.py`, or to the models named with `--models`. It writes the images and a labelled `sheet.jpg` to `build/<book>/art/<name>/compare/`. Each model gets the same prompt, references, aspect ratio, and seed, as far as it accepts them. As of 2026-11-28 none of the five default models accepts a seed. The details are in step 2 of the runbook.
 
 There is no linter and no test suite. The build's checks are the tests: `python3 -m factory.build <book>` exits 1 if any fails.
 
@@ -54,6 +57,7 @@ When something only the owner can supply is missing, carry on with everything el
 ## While working
 
 - Make and edit artwork only with `factory.art`. The OpenRouter plugin has an image skill that offers itself when an illustration is asked for. Do not use it for a book: it skips the budget, the spend ledger, the style text, and the reference images ([ADR 0010](docs/adrs/0010-artwork-requests-only-through-the-art-tool.md)). The plugin is for looking things up, as described in the runbook.
+- `compare` spends from the book's budget like any draft: one image per model, and the OpenAI models at quality `high` unless `--quality` says otherwise. A picture from another model is a comparison, not a draft of the book. A master is painted with the model of the book's style.
 - Look at every image you generate before using it. A script cannot tell whether an arrow turns the right way or a hand has five fingers. Use the review checklist in the runbook.
 - Send the owner preview images as spreads are finished. Previews are written to `books/<book>/previews/` by every build.
 - Add to `progress.md`, commit, and push after each finished lesson. The container is temporary.
