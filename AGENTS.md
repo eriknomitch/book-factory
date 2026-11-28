@@ -24,6 +24,7 @@ There are two books.
 python3 -m factory.build <book>                           Build PDFs, covers, EPUB, previews; run all checks
 python3 -m factory.art page <book> lessons/<slug>:trick   Draft an illustration at 1K
 python3 -m factory.art page <book> story/<slug>:left      The same, for a page of a story spread
+python3 -m factory.art compare <book> <target>            Run one prompt on several image models, side by side
 python3 -m factory.art clear <book> <target> <image>      Measure a draft's or a render's text area
 python3 -m factory.art finalize <book> <target> <draft>   Re-render an approved draft at 4K
 python3 -m factory.art promote <book> <candidate> <path>  Make a reviewed 4K image a master

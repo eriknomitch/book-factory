@@ -76,3 +76,7 @@ date,model,resolution,cost_usd,purpose,output
 2026-11-24,google/gemini-nano-banana-2.1,1K,0.0445,matter/cover-front,build/erik-mooves-in/art/matter/cover-front/01-gemini-nano-banana-2.1-1K.png
 2026-11-24,google/gemini-nano-banana-2.1,1K,0.0453,matter/cover-front,build/erik-mooves-in/art/matter/cover-front/02-gemini-nano-banana-2.1-1K.png
 2026-11-24,google/gemini-nano-banana-2.1,4K,0.1230,matter/cover-front/final,build/erik-mooves-in/art/matter/cover-front/final/01-gemini-nano-banana-2.1-4K.png
+2026-11-28,black-forest-labs/flux.2-klein-4b,1K,0.0140,tests/boat/compare,build/erik-mooves-in/art/tests/boat/compare/01-seed492123420/black-forest-labs--flux.2-klein-4b.png
+2026-11-28,google/gemini-2.5-flash-image,1K,0.0387,tests/boat/compare,build/erik-mooves-in/art/tests/boat/compare/01-seed492123420/google--gemini-2.5-flash-image.png
+2026-11-28,openai/gpt-5-image-mini,1K,0.0022,tests/boat/compare,build/erik-mooves-in/art/tests/boat/compare/01-seed492123420/openai--gpt-5-image-mini.png
+2026-11-28,openai/gpt-image-2.5-sunburst,1K,0.0060,tests/boat/compare,build/erik-mooves-in/art/tests/boat/compare/01-seed492123420/openai--gpt-image-2.5-sunburst.png

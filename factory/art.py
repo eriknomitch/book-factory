@@ -17,6 +17,15 @@ Usage:
         its composition. Review the result again: it is a new painting.
     python3 -m factory.art generate BOOK NAME --prompt-file FILE [--ref IMG ...]
         [--model ID] [--resolution 1K|2K|4K] [--aspect 1:1] [--count N]
+    python3 -m factory.art compare BOOK TARGET [--models ID ...] [--seed N] [--resolution 1K|2K|4K] [--quality Q]
+    python3 -m factory.art compare BOOK NAME --prompt-file FILE [--ref IMG ...] [--aspect 1:1] ...
+        One prompt on several image models, to see them side by side. With a TARGET the
+        prompt and references are the page's, as `page` builds them. Each model is sent
+        the same prompt, references, aspect ratio and seed, as far as it accepts them:
+        a seed goes only to models that take one, and the report says which did.
+        Without --models the models are COMPARE_MODELS below. The images and a labelled
+        sheet.jpg go to build/BOOK/art/NAME/compare/NN-seedN/. Every image is counted
+        against the budget and logged like any other.
     python3 -m factory.art clear BOOK TARGET IMAGE [IMAGE ...]
         How much of the page's text area a draft or a render has painted, measured
         the way the build measures a master. Spends nothing.
@@ -47,6 +56,7 @@ import datetime
 import functools
 import io
 import os
+import random
 import sys
 import time
 from pathlib import Path
@@ -60,6 +70,12 @@ from .style import load_config, style_text
 REPO = Path(__file__).resolve().parent.parent
 API = "https://openrouter.ai/api/v1/images"
 DEFAULT_MODEL = "google/gemini-nano-banana-2.1"
+# What `compare` runs a prompt on when no --models are given. The owner's list, 2026-11-28.
+COMPARE_MODELS = [
+    "openai/gpt-image-2.5-sunburst",
+    "openai/gpt-5-image-mini",
+    "google/gemini-2.5-flash-image",
+]
 LEDGER_FIELDS = ["date", "model", "resolution", "cost_usd", "purpose", "output"]
 
 
@@ -128,12 +144,16 @@ def accepted(model: str) -> dict:
     return merged
 
 
-def build_payload(prompt: str, refs: list[Path], model: str, resolution: str, aspect: str, quality: str | None) -> dict:
+def build_payload(prompt: str, refs: list[Path], model: str, resolution: str, aspect: str, quality: str | None,
+                  seed: int | None = None, trim_refs: bool = False) -> dict:
     """The request for one image, holding only parameters the model accepts.
 
     Models differ: on 2026-11-22 the Gemini and Flux models took a resolution tier
     and the OpenAI models took a quality tier instead. The model's own parameter
     list decides, so a value the model would refuse stops the run before any spend.
+
+    A seed is sent only to a model that takes one: `"seed" in payload` tells the caller.
+    With trim_refs, a model that takes fewer references gets the first ones it has room for.
     """
     params = accepted(model)
 
@@ -154,13 +174,18 @@ def build_payload(prompt: str, refs: list[Path], model: str, resolution: str, as
         payload["quality"] = quality or "high"
     if "png" in params.get("output_format", {}).get("values", []):
         payload["output_format"] = "png"
+    if seed is not None and "seed" in params:
+        payload["seed"] = seed
     if refs:
         most = params.get("input_references", {}).get("max", 0)
+        if trim_refs:
+            refs = refs[:most]
         if len(refs) > most:
             sys.exit(f"{model} takes at most {most} reference images. {len(refs)} were given.")
-        payload["input_references"] = [
-            {"type": "image_url", "image_url": {"url": as_data_url(r)}} for r in refs
-        ]
+        if refs:
+            payload["input_references"] = [
+                {"type": "image_url", "image_url": {"url": as_data_url(r)}} for r in refs
+            ]
     return payload
 
 
@@ -195,14 +220,19 @@ def page_spec(book: str, target: str) -> tuple[str, dict]:
     return path, yaml.safe_load((d / f"{path}.yaml").read_text())
 
 
-def cmd_page(a) -> None:
-    d = book_dir(a.book)
+def page_request(book: str, target: str) -> tuple[str, str, list[str], dict]:
+    """Return (candidate name, full prompt, reference images, art settings) for a page of a book."""
+    d = book_dir(book)
     book_cfg = load_config(d)
     cfg = book_cfg["art"]
-    name, page = page_spec(a.book, a.target)
+    name, page = page_spec(book, target)
     layout = (d / "art" / "layout.txt").read_text().format(clear_top=page.get("clear_top", cfg["clear_top"]))
-    a.prompt_text = "\n\n".join([style_text(d, book_cfg), page["prompt"].strip(), layout.strip()])
-    a.ref = [str(d / r) for r in cfg["references"] + page.get("references", [])]
+    prompt = "\n\n".join([style_text(d, book_cfg), page["prompt"].strip(), layout.strip()])
+    return name, prompt, [str(d / r) for r in cfg["references"] + page.get("references", [])], cfg
+
+
+def cmd_page(a) -> None:
+    name, a.prompt_text, a.ref, cfg = page_request(a.book, a.target)
     a.name, a.model, a.aspect, a.quality = name, a.model or cfg["model"], "1:1", None
     cmd_generate(a)
 
@@ -260,6 +290,92 @@ def cmd_generate(a) -> None:
                 "purpose": a.name, "output": out.relative_to(REPO).as_posix(),
             })
             print(f"{out.relative_to(REPO)}  {size[0]}x{size[1]}  ${cost:.4f}")
+    print(f"Spent so far: ${spent(a.book):.2f} of ${cap:.2f}")
+
+
+def contact_sheet(shots: list[tuple[str, Path]], out: Path, height: int = 768) -> None:
+    """The images side by side at one height, each with its label underneath."""
+    from PIL import ImageDraw, ImageFont
+    font = ImageFont.load_default(size=22)
+    gap, strip = 16, 44
+    tiles = []
+    for label, path in shots:
+        im = Image.open(path).convert("RGB")
+        tiles.append((label, im.resize((round(im.width * height / im.height), height), Image.LANCZOS)))
+    sheet = Image.new("RGB", (sum(t.width for _, t in tiles) + gap * (len(tiles) + 1), height + strip + gap), "white")
+    draw, x = ImageDraw.Draw(sheet), gap
+    for label, tile in tiles:
+        sheet.paste(tile, (x, gap))
+        draw.text((x, gap + height + 8), label, fill="black", font=font)
+        x += tile.width + gap
+    sheet.save(out, "JPEG", quality=90)
+
+
+def cmd_compare(a) -> None:
+    """One prompt on several models, each sent the same request as far as it accepts it."""
+    total, cap = spent(a.book), budget(a.book)
+    if total >= cap:
+        sys.exit(f"Art budget used up: ${total:.2f} of ${cap:.2f}. Raising it is the owner's decision.")
+    if a.prompt_file:
+        name, prompt, refs = a.target, Path(a.prompt_file).read_text().strip(), a.ref
+    else:
+        name, prompt, refs, _ = page_request(a.book, a.target)
+        refs = refs + a.ref
+    models = list(dict.fromkeys(a.models or COMPARE_MODELS))
+    seed = a.seed if a.seed is not None else random.randrange(2**31)
+
+    # Build every request first. A model that would refuse a value is left out, and the others still run.
+    jobs = []
+    for model in models:
+        try:
+            payload = build_payload(prompt, [Path(r) for r in refs], model, a.resolution, a.aspect, a.quality,
+                                    seed=seed, trim_refs=True)
+        except SystemExit as e:
+            print(f"SKIPPED {model}: {e}")
+            continue
+        notes = [f"seed {seed}" if "seed" in payload else "takes no seed"]
+        notes += [f"{k} {payload[k]}" for k in ("resolution", "quality") if k in payload]
+        sent = len(payload.get("input_references", []))
+        if sent < len(refs):
+            notes.append(f"first {sent} of {len(refs)} references")
+        jobs.append((model, payload, ", ".join(notes)))
+    if not jobs:
+        sys.exit("No model could take this request.")
+
+    parent = REPO / "build" / a.book / "art" / name / "compare"
+    parent.mkdir(parents=True, exist_ok=True)
+    out_dir = parent / f"{len([p for p in parent.iterdir() if p.is_dir()]) + 1:02}-seed{seed}"
+    out_dir.mkdir()
+    (out_dir / "prompt.txt").write_text(prompt + "\n")
+
+    def one(model: str, payload: dict):
+        data, cost = call(payload)
+        im = Image.open(io.BytesIO(data)).convert("RGB")
+        out = out_dir / (model.replace("/", "--") + ".png")
+        im.save(out)
+        return out, im.size, cost
+
+    shots = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(jobs)) as ex:
+        futures = {ex.submit(one, model, payload): (model, notes) for model, payload, notes in jobs}
+        for f in concurrent.futures.as_completed(futures):
+            model, notes = futures[f]
+            try:
+                out, size, cost = f.result()
+            except Exception as e:  # report and keep the other models
+                print(f"FAILED  {model}: {e}")
+                continue
+            log_spend(a.book, {
+                "date": datetime.date.today().isoformat(), "model": model,
+                "resolution": a.resolution, "cost_usd": f"{cost:.4f}",
+                "purpose": f"{name}/compare", "output": out.relative_to(REPO).as_posix(),
+            })
+            shots[model] = out
+            print(f"{out.relative_to(REPO)}  {size[0]}x{size[1]}  ${cost:.4f}  ({notes})")
+    if shots:
+        sheet = out_dir / "sheet.jpg"
+        contact_sheet([(m, shots[m]) for m in models if m in shots], sheet)
+        print(f"Side by side: {sheet.relative_to(REPO)}")
     print(f"Spent so far: ${spent(a.book):.2f} of ${cap:.2f}")
 
 
@@ -411,6 +527,17 @@ def main() -> None:
     pg.add_argument("--resolution", default="1K")
     pg.add_argument("--count", type=int, default=1)
     pg.set_defaults(fn=cmd_page)
+    cp = sub.add_parser("compare")
+    cp.add_argument("book")
+    cp.add_argument("target", help="a page target as for `page`, or with --prompt-file a name for the output folder")
+    cp.add_argument("--prompt-file", default=None, help="send this text as the whole prompt, in place of a page's")
+    cp.add_argument("--ref", action="append", default=[], help="a reference image; with a page target, added after the page's own")
+    cp.add_argument("--models", nargs="+", default=None, help="default: " + " ".join(COMPARE_MODELS))
+    cp.add_argument("--seed", type=int, default=None, help="default: one drawn at random and shared by every model that takes a seed")
+    cp.add_argument("--resolution", default="1K")
+    cp.add_argument("--aspect", default="1:1")
+    cp.add_argument("--quality", default=None)
+    cp.set_defaults(fn=cmd_compare)
     fz = sub.add_parser("finalize")
     fz.add_argument("book")
     fz.add_argument("target")

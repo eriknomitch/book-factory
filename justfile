@@ -34,6 +34,10 @@ previews b=book:
 draft target count="1" b=book:
     {{py}} -m factory.art page {{b}} {{target}} --count {{count}}
 
+# One prompt on several image models, side by side, e.g. `just compare story/<slug>:left --seed 7`
+compare target *flags:
+    {{py}} -m factory.art compare {{book}} {{target}} {{flags}}
+
 # Measure the text area of one or more drafts or renders
 clear target +images:
     {{py}} -m factory.art clear {{book}} {{target}} {{images}}
