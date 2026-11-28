@@ -43,6 +43,18 @@ Usage:
         image. Spending is logged in benchmarks/spend.csv and has no cap (ADR 0030).
         --dry-run shows what would be sent and spends nothing.
     python3 -m factory.art bench-spend
+    python3 -m factory.art image NAME (--prompt TEXT | --prompt-file FILE) [--style STYLE | --book BOOK]
+        [--style-text TEXT] [--model ID|draft|quality ...] [--ref IMG ...] [--aspect 1:1]
+        [--resolution 1K|2K|4K] [--quality Q] [--seed N] [--count N] [--dry-run]
+        A free image that belongs to no book (ADR 0032). With --style the prompt is put
+        in the {subject} place of styles/STYLE/style.txt and the style's references are
+        sent; with --book the book's whole art style, with its characters and references,
+        comes before the prompt; with neither, the prompt is sent as it is. --style-text
+        adds a style in free words. Several models paint the same prompt, each COUNT times.
+        The images go to build/images/DATE-NAME/, which is not tracked. Each PNG carries
+        its metadata in its text chunks and in a .json file beside it: the prompt, the
+        model, the parameters sent, the seed, the cost, the time. No ledger and no cap:
+        the .json files are the record. --dry-run shows what would be sent.
     python3 -m factory.art clear BOOK TARGET IMAGE [IMAGE ...]
         How much of the page's text area a draft or a render has painted, measured
         the way the build measures a master. Spends nothing.
@@ -73,8 +85,10 @@ import csv
 import datetime
 import functools
 import io
+import json
 import os
 import random
+import re
 import sys
 import time
 from pathlib import Path
@@ -82,8 +96,9 @@ from pathlib import Path
 import requests
 import yaml
 from PIL import Image
+from PIL.PngImagePlugin import PngInfo
 
-from .style import image_models, load_config, style_text
+from .style import image_models, load_config, style_dir, style_text
 
 REPO = Path(__file__).resolve().parent.parent
 API = "https://openrouter.ai/api/v1/images"
@@ -309,6 +324,114 @@ def cmd_generate(a) -> None:
             })
             print(f"{out.relative_to(REPO)}  {size[0]}x{size[1]}  ${cost:.4f}")
     print(f"Spent so far: ${spent(a.book):.2f} of ${cap:.2f}")
+
+
+def rel(path: Path) -> str:
+    """A path as the metadata names it: from the root of the repository when it is inside."""
+    path = Path(path).resolve()
+    return path.relative_to(REPO).as_posix() if path.is_relative_to(REPO) else str(path)
+
+
+def image_request(a) -> tuple[str, str, list[Path]]:
+    """Return (what was asked for, the whole prompt, reference images) for a free image."""
+    asked = (a.prompt or Path(a.prompt_file).read_text()).strip()
+    if not asked:
+        sys.exit("The prompt is empty.")
+    refs = [Path(r) for r in a.ref]
+    if a.book:
+        d = book_dir(a.book)
+        cfg = load_config(d)
+        parts = [style_text(d, cfg), asked]
+        refs += cfg["art"]["references"]
+    elif a.style:
+        sdir = style_dir(a.style)
+        style = yaml.safe_load((sdir / "style.yaml").read_text()) or {}
+        text = (sdir / "style.txt").read_text().strip()
+        parts = [text.replace("{subject}", asked) if "{subject}" in text else text + "\n\n" + asked]
+        refs += [sdir / r for r in style.get("references", [])]
+    else:
+        parts = [asked]
+    if a.style_text:
+        parts.insert(0, a.style_text.strip())
+    missing = [str(r) for r in refs if not Path(r).is_file()]
+    if missing:
+        sys.exit(f"No such reference image: {', '.join(missing)}")
+    return asked, "\n\n".join(parts), refs
+
+
+def cmd_image(a) -> None:
+    if a.book and a.style:
+        sys.exit("Give --style or --book, not both. A book brings its own style.")
+    names = image_models()
+    models = [names[f"{m}-model"] if m in ("draft", "quality") else m for m in a.model or ["draft"]]
+    asked, prompt, refs = image_request(a)
+    seed = a.seed if a.seed is not None else random.randrange(1, 2**31)
+    slug = re.sub(r"[^a-z0-9]+", "-", a.name.lower()).strip("-") or "image"
+    out_dir = REPO / "build" / "images" / f"{datetime.date.today().isoformat()}-{slug}"
+
+    jobs = []
+    for model in models:
+        most = accepted(model).get("input_references", {}).get("max", 0)
+        payload = build_payload(prompt, refs, model, a.resolution, a.aspect, a.quality, seed, trim_refs=True)
+        sent = {k: v for k, v in payload.items() if k not in ("prompt", "input_references")}
+        note = f"  ({min(len(refs), most)} of {len(refs)} references)" if len(refs) > most else ""
+        print("  ".join(f"{k}={v}" for k, v in sent.items()) + note)
+        # The same seed would paint the same picture again, so each further image of a model gets the next one.
+        for i in range(a.count):
+            p = dict(payload, seed=seed + i) if "seed" in payload else payload
+            jobs.append((model, p, refs[:most]))
+    if a.dry_run:
+        print(f"\n{prompt}\n\nReferences: {', '.join(rel(r) for r in refs) or 'none'}")
+        print(f"Dry run: {len(jobs)} image(s) would go to {out_dir.relative_to(REPO)}/. Nothing was sent.")
+        return
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    first = len(list(out_dir.glob("*.png"))) + 1
+
+    def one(n: int, model: str, payload: dict, used: list[Path]):
+        t0 = time.time()
+        data, cost = call(payload)
+        seconds = time.time() - t0
+        im = Image.open(io.BytesIO(data)).convert("RGB")
+        out = out_dir / f"{n:02}-{model.split('/')[-1]}.png"
+        meta = {
+            "file": out.name,
+            "created": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+            "name": a.name,
+            "model": model,
+            "prompt": asked,
+            "style": a.style,
+            "style_text": a.style_text,
+            "book": a.book,
+            "full_prompt": prompt,
+            "references": [rel(r) for r in used],
+            "parameters": {k: v for k, v in payload.items() if k not in ("model", "prompt", "input_references")},
+            "width": im.width,
+            "height": im.height,
+            "cost_usd": round(cost, 4),
+            "seconds": round(seconds, 1),
+            "tool": "python3 -m factory.art image",
+        }
+        info = PngInfo()
+        for k, v in meta.items():
+            if v not in (None, [], {}):
+                info.add_itxt(k, v if isinstance(v, str) else json.dumps(v, ensure_ascii=False))
+        im.save(out, pnginfo=info)
+        out.with_suffix(".json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
+        return out, meta
+
+    total = 0.0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(len(jobs), a.parallel)) as ex:
+        futures = [ex.submit(one, first + i, *job) for i, job in enumerate(jobs)]
+        for f in concurrent.futures.as_completed(futures):
+            try:
+                out, meta = f.result()
+            except Exception as e:  # report and keep the other images
+                print(f"FAILED: {e}")
+                continue
+            total += meta["cost_usd"]
+            print(f"{out.relative_to(REPO)}  {meta['width']}x{meta['height']}  ${meta['cost_usd']:.4f}  {meta['seconds']}s")
+    print(f"This run: ${total:.2f}. Metadata is in each PNG and in the .json beside it.")
 
 
 def contact_sheet(shots: list[tuple[str, Path]], out: Path, height: int = 768, per_row: int | None = None) -> None:
@@ -781,6 +904,24 @@ def main() -> None:
     bn.add_argument("--dry-run", action="store_true", help="show what would be sent; spend nothing")
     bn.set_defaults(fn=cmd_bench)
     sub.add_parser("bench-spend").set_defaults(fn=cmd_bench_spend)
+    im = sub.add_parser("image")
+    im.add_argument("name", help="a short name for the output folder, e.g. fox-in-snow")
+    what = im.add_mutually_exclusive_group(required=True)
+    what.add_argument("--prompt", default=None, help="what to paint, in words")
+    what.add_argument("--prompt-file", default=None, help="a text file that holds what to paint")
+    im.add_argument("--style", default=None, help="a folder in styles/; default: no style, the prompt as it is")
+    im.add_argument("--book", default=None, help="paint in this book's style, with its characters and references")
+    im.add_argument("--style-text", default=None, help="a style in free words, put before everything else")
+    im.add_argument("--model", nargs="+", default=None, help="model ids, or `draft` or `quality` for those in image-models.yaml; default: draft")
+    im.add_argument("--ref", action="append", default=[], help="a reference image, sent before the style's or the book's")
+    im.add_argument("--aspect", default="1:1")
+    im.add_argument("--resolution", default="1K")
+    im.add_argument("--quality", default=None)
+    im.add_argument("--seed", type=int, default=None, help="default: one drawn at random, sent to models that take a seed, and recorded")
+    im.add_argument("--count", type=int, default=1, help="images per model")
+    im.add_argument("--parallel", type=int, default=8, help="requests in flight at once")
+    im.add_argument("--dry-run", action="store_true", help="show what would be sent; spend nothing")
+    im.set_defaults(fn=cmd_image)
     fz = sub.add_parser("finalize")
     fz.add_argument("book")
     fz.add_argument("target")

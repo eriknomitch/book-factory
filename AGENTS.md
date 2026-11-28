@@ -18,6 +18,7 @@ There are two books.
 2. Follow [docs/producing-a-book.md](docs/producing-a-book.md). It has the working loop, the artwork review checklist, and the list of what the build checks.
 3. To review or improve a book that already has pages, use the `review-book` skill in [.claude/skills/review-book/](.claude/skills/review-book/SKILL.md) ([ADR 0020](docs/adrs/0020-books-are-reviewed-top-down-in-four-stages.md)). It works in four stages, from the whole book down to the small details, and files each review in the book's `reviews/` folder.
 4. To benchmark image models or prompt wording, or to test whether pictures are good enough, use the `benchmark-images` skill in [.claude/skills/benchmark-images/](.claude/skills/benchmark-images/SKILL.md) ([ADR 0030](docs/adrs/0030-image-benchmarks-with-their-own-cases-and-ledger.md)). The agent scores the pictures blind and the owner decides.
+5. To create a one-off image that is not a page of a book, use the `create-image` skill in [.claude/skills/create-image/](.claude/skills/create-image/SKILL.md) ([ADR 0032](docs/adrs/0032-free-images-outside-any-book.md)). It asks for the style, the subject, and the model, and saves the image with its metadata under `build/images/`.
 
 ## Commands
 
@@ -33,6 +34,7 @@ python3 -m factory.art spend <book>                       Image spend so far
 python3 -m factory.art model [<model>]                    What an image model accepts and costs
 python3 -m factory.art bench <name> [--dry-run]           A benchmark: several prompts on several models, numbered for blind scoring
 python3 -m factory.art bench-spend                        Benchmark spend so far
+python3 -m factory.art image <name> --prompt "..."         A free image for no book, in any style, on any model, saved untracked with metadata
 ```
 
 The `justfile` at the root wraps these (`just` lists the recipes; `just build`, `just draft lessons/<slug>:trick 2`, `just compare lessons/<slug>:trick`, `just spend`), and adds `just doctor` to check a session's tools and `just links` to check every relative link in the `.md` files.
@@ -40,6 +42,8 @@ The `justfile` at the root wraps these (`just` lists the recipes; `just build`, 
 `compare` sends a page's prompt and references, or a text file with `--prompt-file`, to each model in `compare-models` in [image-models.yaml](image-models.yaml), or to the models named with `--models`. It writes the images and a labelled `sheet.jpg` to `build/<book>/art/<name>/compare/`. Each model gets the same prompt, references, aspect ratio, and seed, as far as it accepts them. As of 2026-11-28 five of the eleven default models accept a seed: the Flux models, except `flux-3-image`. The details are in step 2 of the runbook.
 
 `bench` is for a benchmark, and belongs to no book. It runs the fixed cases in `benchmarks/cases.yaml`, pages of a book, or prompt files, on several models, and writes numbered images, sheets, and a key to `build/benchmarks/<date>-<name>/`. Its spending is logged in `benchmarks/spend.csv` and has no cap: the owner set none on 2026-11-28. Run it with `--dry-run` first and say what the run will cost. Use it through the `benchmark-images` skill.
+
+`image` is for a picture that belongs to no book. The style is a folder in `styles/` (`--style`), a book's (`--book`), free words (`--style-text`), or none. The models are ids, or `draft` or `quality`. It writes each PNG and a `.json` of its metadata to `build/images/<date>-<name>/`, which is not tracked. It has no ledger and no cap. Use it through the `create-image` skill.
 
 There is no linter and no test suite. The build's checks are the tests: `python3 -m factory.build <book>` exits 1 if any fails.
 
