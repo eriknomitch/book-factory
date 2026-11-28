@@ -63,6 +63,8 @@ Learn the book from its own files before judging it. Do not assume it is built l
 4. Look at the cover, front and back, as a stranger would in a shop or at thumbnail size.
 5. Take no notes on small faults yet.
 
+By now you have read the book's files, so you cannot meet the book as a stranger does. For a reading by someone who can, use the `read-aloud` skill in [../read-aloud/](../read-aloud/SKILL.md): a fresh agent reads the book aloud as a persona and reports where it predicts the voice trips and the listener is lost. Its report is evidence for stage 1, and a second reading after stage 2 shows whether the changes helped. It is a prediction, not a reader.
+
 ### Keep the owner's request
 
 Create `B/reviews/YYYY-MM-DD-<topic>/` with today's date. The topic is `top-down` unless the request is narrower. Save the owner's request word for word in `prompt.md` there, and add every later message of theirs that steers the review. The request is the brief: when a question comes up in stage 3, the answer is often in a sentence of it.
