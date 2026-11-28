@@ -34,7 +34,7 @@ python3 -m factory.art model [<model>]                    What an image model ac
 
 The `justfile` at the root wraps these (`just` lists the recipes; `just build`, `just draft lessons/<slug>:trick 2`, `just compare lessons/<slug>:trick`, `just spend`), and adds `just doctor` to check a session's tools and `just links` to check every relative link in the `.md` files.
 
-`compare` sends a page's prompt and references, or a text file with `--prompt-file`, to each model in `COMPARE_MODELS` in `factory/art.py`, or to the models named with `--models`. It writes the images and a labelled `sheet.jpg` to `build/<book>/art/<name>/compare/`. Each model gets the same prompt, references, aspect ratio, and seed, as far as it accepts them. As of 2026-11-28 five of the ten default models accept a seed: the Flux models, except `flux-3-image`. The details are in step 2 of the runbook.
+`compare` sends a page's prompt and references, or a text file with `--prompt-file`, to each model in `COMPARE_MODELS` in `factory/art.py`, or to the models named with `--models`. It writes the images and a labelled `sheet.jpg` to `build/<book>/art/<name>/compare/`. Each model gets the same prompt, references, aspect ratio, and seed, as far as it accepts them. As of 2026-11-28 five of the eleven default models accept a seed: the Flux models, except `flux-3-image`. The details are in step 2 of the runbook.
 
 There is no linter and no test suite. The build's checks are the tests: `python3 -m factory.build <book>` exits 1 if any fails.
 
