@@ -37,7 +37,7 @@ Each one is there because the reading goes wrong without it.
 | The stage manager | You, the agent running this skill | Everything | Builds the book, makes the pack, casts the persona, hands over, checks, debriefs, writes the report |
 | The reader | Another agent, started fresh for this reading | The pack, the persona, and four reference files | Reads the book as the persona and writes the transcript, the marks, and the events |
 
-If you have a tool that starts another agent, the reader is always another agent, even when you have not looked at the book yourself. If you have none, you are both. Then do steps 1 to 4 before you open any file in `B`, and if you have already read the book's sources in this session, do the reading anyway and say in the report that the reader was not cold.
+If you have a tool that starts another agent, the reader is always another agent, even when you have not looked at the book yourself. If you have none, you are both. Then do the reading before you open any file in `B` beyond its previews and `book.yaml`, and if you have already read the book's sources in this session, do the reading anyway and say in the report that the reader was not cold.
 
 ## 1. Settle who reads, to whom, and how many times
 
@@ -47,7 +47,7 @@ Take these from the request. Do not ask about anything the request or the book a
 |---|---|
 | The reader | A parent |
 | The listener's age | The middle of the age range the book gives itself: its back cover, or `B/README.md` |
-| The sitting | Leave it to the draw in step 3 |
+| The sitting | Leave it to the draw in step 2 |
 | Which reading | The first |
 | How many readings | One |
 
@@ -55,24 +55,9 @@ Take these from the request. Do not ask about anything the request or the book a
 
 **One reading or a panel.** One reading is one reader's view, and one reader finds only part of what is there. Use a panel of three when the report will decide what is changed in the book, or when the owner asks how sure the result is. A panel is three readers of the same kind with three different listeners, each started fresh. Say what a panel will cost in time before starting one: it is three readings.
 
-Save the owner's request, word for word, at the top of `persona.md` in step 3.
+Save the owner's request, word for word, at the top of `persona.md` in step 2.
 
-## 2. Build the book and make the pack
-
-```
-python3 -m factory.build <book>
-python3 S/reading_pack.py <book> <pack dir> --wpm <pace>
-```
-
-Put the pack in a scratch folder, not in the book. It holds one image per stop, each page alone and larger, the printed words of every stop with a reading time, and the three empty files the reader fills in. A stop is what lies open at one time: the front cover, page 1, each pair of facing pages, the back cover.
-
-The pack leaves out everything a reader at home would not have. Do not add to it.
-
-`--wpm` is the reader's pace from the persona card, so make the card first if the pace matters to you, or make the pack again: it takes half a minute. For a book that is not in `books/`, `reading_pack.py --pdf FILE.pdf <pack dir>` makes a pack from any PDF.
-
-Note the commit of the book that was read: `git rev-parse --short HEAD`.
-
-## 3. Cast the persona
+## 2. Cast the persona
 
 ```
 python3 S/cast.py "<the persona as the request gave it>" --age <age>
@@ -84,9 +69,24 @@ It prints a persona card with every line drawn at random: how the reader is toni
 2. Keep every other draw as it fell. Do not re-draw because a draw looks unkind to the book. An unkind draw is the point.
 3. Add what the owner has told you about a real child or a real reader, in their words, marked "from the owner". A persona built from a real person is worth more than any draw.
 4. Add nothing else. Each extra detail makes the persona stand for fewer real people.
-5. Write the card to `persona.md` in the pack, with the request above it and the seed below it. The template is in [references/documents.md](references/documents.md).
+5. Write the card as `persona.md`, with the request above it and the seed below it. The template is in [references/documents.md](references/documents.md). The card says nothing about the book: it goes into the pack in the next step.
 
-For a panel, `cast.py ... --panel 3` draws three cards with three different temperaments. Make three copies of the pack, one card in each.
+For a panel, `cast.py ... --panel 3` draws three cards with three different temperaments. In the next step, make three copies of the pack, with one card in each.
+
+## 3. Build the book and make the pack
+
+```
+python3 -m factory.build <book>
+python3 S/reading_pack.py <book> <pack dir> --wpm <pace>
+```
+
+Put the pack in a scratch folder, not in the book. It holds one image per stop, each page alone and larger, the printed words of every stop with a reading time, and the three empty files the reader fills in. A stop is what lies open at one time: the front cover, page 1, each pair of facing pages, the back cover.
+
+The pack leaves out everything a reader at home would not have. Do not add to it.
+
+`--wpm` is the reader's pace from the persona card. Copy `persona.md` into the pack. For a book that is not in `books/`, `reading_pack.py --pdf FILE.pdf <pack dir>` makes a pack from any PDF.
+
+Note the commit of the book that was read: `git rev-parse --short HEAD`.
 
 ## 4. Hand the book to the reader
 
@@ -199,8 +199,8 @@ All are run from the repository root. Each prints its usage with `--help`.
 
 | Script | What it does | When |
 |---|---|---|
-| `scripts/reading_pack.py` | Cuts the built book into stops, writes the printed words of each with a reading time, and the empty mark files | Step 2 |
-| `scripts/cast.py` | Draws the parts of a persona the request left open, and prints a persona card | Step 3 |
+| `scripts/cast.py` | Draws the parts of a persona the request left open, and prints a persona card | Step 2 |
+| `scripts/reading_pack.py` | Cuts the built book into stops, writes the printed words of each with a reading time, and the empty mark files | Step 3 |
 | `scripts/tally.py` | Checks the marks and events, and prints the tables of the report. With several folders, a panel. | Steps 5 and 6 |
 | `scripts/sound_check.py` | Lists the places a voice or an ear may trip, and every line the picture has to agree with | Step 6. Never before the reading: it is not what a reader sees. |
 
