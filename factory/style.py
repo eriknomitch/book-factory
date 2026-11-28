@@ -8,7 +8,7 @@ and places (art/subject.txt), its composition rule (art/layout.txt), its referen
 images, its budget and its ledger.
 
     styles/<name>/
-      style.yaml    description, model, paper colour, paper image, optional references
+      style.yaml    description, model, paper colour, paper image, what a 4K render adds, optional references
       style.txt     the painting technique; {subject} marks where the book's subject.txt goes
 
 A book may override any of the style's settings: `art.model`, `art.paper` and
@@ -48,6 +48,7 @@ def load_config(book_dir: Path) -> dict:
     style = yaml.safe_load((sdir / "style.yaml").read_text()) or {}
     art["style_dir"] = sdir
     art.setdefault("model", style["model"])
+    art["detail"] = style.get("detail", "finer detail in the same technique")
     art["paper"] = book_dir / art["paper"] if art.get("paper") else sdir / style["paper"]
     art["references"] = [book_dir / r for r in art.get("references", [])] + [sdir / r for r in style.get("references", [])]
     cfg.setdefault("colors", {}).setdefault("paper", style["paper_color"])

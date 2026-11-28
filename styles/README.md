@@ -14,12 +14,17 @@ The decision is [ADR 0028](../docs/adrs/0028-art-styles-shared-across-books.md).
 | Style | Look | Used by |
 |---|---|---|
 | [watercolor-pencil](watercolor-pencil/style.txt) | Soft watercolor washes with warm brown colored-pencil outlines, on cream paper with a visible grain | [Helpful Little Tricks](../books/helpful-little-tricks/README.md), [Erik Mooves In](../books/erik-mooves-in/README.md) |
+| [cut-paper-collage](cut-paper-collage/style.txt) | Hand-painted paper, cut or torn, glued flat on white board. No outlines. | No book yet |
+| [gouache](gouache/style.txt) | Opaque, matte paint in flat shapes on warm off-white paper. No outlines. | No book yet |
+| [block-print](block-print/style.txt) | A relief print in a few flat inks on off-white paper, slightly out of register, with details carved out | No book yet |
+
+The last three were added on 2026-11-28 ([ADR 0029](../docs/adrs/0029-three-more-art-styles.md), [research](../docs/research/2026-11-28-illustration-styles.md)). Each has a sample picture in its `references/` folder. They have been tried on two pictures each and on no book.
 
 ## What a style holds, and what a book keeps
 
 ```
 styles/<name>/
-  style.yaml     description, model, paper_color, paper, references
+  style.yaml     description, model, paper_color, paper, detail, references
   style.txt      the painting technique and the rules every picture keeps;
                  {subject} marks where the book's subject.txt goes
   paper.jpg      the blank paper sheet behind text-only pages (Git LFS)
@@ -33,6 +38,8 @@ books/<book>/art/
 ```
 
 The prompt for a page is the style's `style.txt` with the book's `subject.txt` put in place of `{subject}`, then the page's own prompt, then the book's `layout.txt`. The references sent are the book's `art.references`, then the style's.
+
+`detail` in `style.yaml` is what a 4K render is asked to add to a draft, in the style's own terms, such as "finer brushstrokes".
 
 A book may override the style's settings in its `book.yaml`: `art.model`, `art.paper` (a path inside the book), and `colors.paper`.
 
@@ -48,5 +55,8 @@ A change reaches every book that uses the style: its words at the next drawing, 
 
 1. Copy an existing folder to `styles/<new-name>/`.
 2. Rewrite `style.txt`: the technique, the surface, what the pictures must not look like, and the rules every picture keeps (no text, five fingers). Keep a `{subject}` line. Leave out characters and palette: they belong to the book.
-3. Set the model and the paper colour in `style.yaml`. Make a paper sheet from a first master with `python3 -m factory.art paper`, then move it into the style folder.
-4. Add a row to the table above.
+3. Set the model, the paper colour, and `detail` in `style.yaml`. Make a paper sheet from a first master with `python3 -m factory.art paper`, then move it into the style folder.
+4. If no book's character sheet shows the style, put one picture in the style, with no book's characters in it, in `references/` and list it in `style.yaml`.
+5. Add a row to the table above.
+
+A book in a new style needs its own `art/layout.txt`: the paper it names ("cream paper", "white board") must be the style's.

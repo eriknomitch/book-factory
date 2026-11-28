@@ -34,6 +34,7 @@ One file per decision. A record states the context, the decision, and the conseq
 | [0026](0026-the-story-characters-and-painting-style-of-erik-mooves-in.md) | The story, the characters, and the painting style of Erik Mooves In | Accepted | 2026-11-24 |
 | [0027](0027-cover-for-erik-mooves-in.md) | Cover for Erik Mooves In | Accepted | 2026-11-24 |
 | [0028](0028-art-styles-shared-across-books.md) | Art styles shared across books | Accepted | 2026-11-28 |
+| [0029](0029-three-more-art-styles.md) | Three more art styles: cut-paper collage, gouache, block print | Accepted | 2026-11-28 |
 
 ## Statuses
 

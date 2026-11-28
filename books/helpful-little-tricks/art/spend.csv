@@ -147,3 +147,15 @@ date,model,resolution,cost_usd,purpose,output
 2026-11-22,google/gemini-nano-banana-2.1,4K,0.1232,lessons/eat-a-rainbow/benefit/final,build/helpful-little-tricks/art/lessons/eat-a-rainbow/benefit/final/01-gemini-nano-banana-2.1-4K.png
 2026-11-22,google/gemini-nano-banana-2.1,1K,0.0580,lessons/bottom-button/benefit,build/helpful-little-tricks/art/lessons/bottom-button/benefit/01-gemini-nano-banana-2.1-1K.png
 2026-11-22,google/gemini-nano-banana-2.1,4K,0.1210,lessons/bottom-button/benefit/final,build/helpful-little-tricks/art/lessons/bottom-button/benefit/final/01-gemini-nano-banana-2.1-4K.png
+2026-11-28,google/gemini-3.1-flash-image,1K,0.0692,lessons/righty-tighty/trick/compare,build/helpful-little-tricks/art/lessons/righty-tighty/trick/compare/01-seed1379262184/google--gemini-3.1-flash-image.png
+2026-11-28,google/gemini-2.5-flash-image,1K,0.0391,lessons/righty-tighty/trick/compare,build/helpful-little-tricks/art/lessons/righty-tighty/trick/compare/01-seed1379262184/google--gemini-2.5-flash-image.png
+2026-11-28,google/gemini-nano-banana-2.1,1K,0.0516,lessons/righty-tighty/trick/compare,build/helpful-little-tricks/art/lessons/righty-tighty/trick/compare/01-seed1379262184/google--gemini-nano-banana-2.1.png
+2026-11-28,openai/gpt-5-image-mini,1K,0.0456,lessons/righty-tighty/trick/compare,build/helpful-little-tricks/art/lessons/righty-tighty/trick/compare/01-seed1379262184/openai--gpt-5-image-mini.png
+2026-11-28,openai/gpt-image-2.5-sunburst,1K,0.0904,lessons/righty-tighty/trick/compare,build/helpful-little-tricks/art/lessons/righty-tighty/trick/compare/01-seed1379262184/openai--gpt-image-2.5-sunburst.png
+2026-11-28,google/gemini-nano-banana-2.1,4K,0.1212,style-tests/block-print,build/helpful-little-tricks/art/style-tests/block-print/01-gemini-nano-banana-2.1-4K.png
+2026-11-28,google/gemini-nano-banana-2.1,4K,0.1248,style-tests/cut-paper-collage,build/helpful-little-tricks/art/style-tests/cut-paper-collage/01-gemini-nano-banana-2.1-4K.png
+2026-11-28,google/gemini-nano-banana-2.1,4K,0.1234,style-tests/gouache,build/helpful-little-tricks/art/style-tests/gouache/01-gemini-nano-banana-2.1-4K.png
+2026-11-28,google/gemini-nano-banana-2.1,4K,0.1207,style-tests/cut-paper-collage,build/helpful-little-tricks/art/style-tests/cut-paper-collage/02-gemini-nano-banana-2.1-4K.png
+2026-11-28,google/gemini-nano-banana-2.1,1K,0.0473,style-tests/block-print-child,build/helpful-little-tricks/art/style-tests/block-print-child/01-gemini-nano-banana-2.1-1K.png
+2026-11-28,google/gemini-nano-banana-2.1,1K,0.0461,style-tests/gouache-child,build/helpful-little-tricks/art/style-tests/gouache-child/01-gemini-nano-banana-2.1-1K.png
+2026-11-28,google/gemini-nano-banana-2.1,1K,0.0467,style-tests/cut-paper-collage-child,build/helpful-little-tricks/art/style-tests/cut-paper-collage-child/01-gemini-nano-banana-2.1-1K.png
