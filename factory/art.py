@@ -242,8 +242,8 @@ def cmd_page(a) -> None:
 FINALIZE = (
     "Repaint the first reference image at high resolution. Keep it the same picture: the same composition, "
     "the same positions and sizes of everything, the same poses, expressions, colours and empty areas, and the "
-    "same number of fingers, objects and arrows pointing the same way. Only add finer watercolor and "
-    "colored-pencil detail and crisp paper grain. Do not add, remove or move anything."
+    "same number of fingers, objects and arrows pointing the same way. Only add {detail}. "
+    "Do not add, remove or move anything."
 )
 
 
@@ -253,7 +253,7 @@ def cmd_finalize(a) -> None:
     cfg = book_cfg["art"]
     name, _ = page_spec(a.book, a.target)
     style = style_text(d, book_cfg)
-    a.prompt_text = FINALIZE + "\n\n" + style
+    a.prompt_text = FINALIZE.format(detail=cfg["detail"]) + "\n\n" + style
     a.ref = [a.draft] + [str(d / r) for r in cfg["references"][:1]]
     a.name, a.model, a.aspect, a.quality, a.count = name + "/final", a.model or cfg["model"], "1:1", None, 1
     cmd_generate(a)
