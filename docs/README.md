@@ -12,6 +12,8 @@ Documentation shared by every book in the factory. Documentation for a single bo
 | `books/<book>/open-decisions.md` | Decisions that are still pending for one book, with the options and constraints for each | Remove an entry when it becomes an ADR |
 | `books/<book>/reviews/` | Dated reviews of one whole book: the owner's request, the data, the review and plan, and the outcome | Add a folder for each review. Do not rewrite a review once its plan is approved. |
 | [../.claude/skills/review-book/](../.claude/skills/review-book/SKILL.md) | The skill that carries out a review, with its document templates and scripts | Edit when the review process changes |
+| [../.claude/skills/benchmark-images/](../.claude/skills/benchmark-images/SKILL.md) | The skill that benchmarks image models and wording and tests pictures, with its rubric, scorecard template, and tally script | Edit when the benchmark procedure or the rubric changes |
+| [../benchmarks/](../benchmarks/README.md) | The fixed benchmark cases, the benchmark spend ledger, and the runs that were written up | Add a run's scorecard and a row to its table after each benchmark |
 
 ## Conventions
 

@@ -26,6 +26,19 @@ Usage:
         Without --models the models are COMPARE_MODELS below. The images and a labelled
         sheet.jpg go to build/BOOK/art/NAME/compare/NN-seedN/. Every image is counted
         against the budget and logged like any other.
+    python3 -m factory.art bench NAME [--cases ID ...] [--style STYLE | --book BOOK [--pages TARGET ...]]
+        [--prompt-file FILE ...] [--models ID ...] [--count N] [--seed N] [--resolution 1K] [--dry-run]
+        A benchmark: several prompts on several models, kept apart from every book.
+        The prompts are the fixed cases in benchmarks/cases.yaml, painted in a style
+        with the benchmark's own child (benchmarks/subject.txt), or with --book in
+        that book's style, with its characters and references. --pages adds real pages
+        of the book, and --prompt-file adds text files that are each a whole prompt.
+        The images go to build/benchmarks/DATE-NAME/CASE/ under numbers, not model
+        names, so they can be scored without knowing which model painted which.
+        results.csv is the key, with the cost, the time and two measurements of each
+        image. Spending is logged in benchmarks/spend.csv and has no cap (ADR 0030).
+        --dry-run shows what would be sent and spends nothing.
+    python3 -m factory.art bench-spend
     python3 -m factory.art clear BOOK TARGET IMAGE [IMAGE ...]
         How much of the page's text area a draft or a render has painted, measured
         the way the build measures a master. Spends nothing.
@@ -73,12 +86,21 @@ DEFAULT_MODEL = "google/gemini-nano-banana-2.1"
 # What `compare` runs a prompt on when no --models are given. The owner's list, 2026-11-28.
 COMPARE_MODELS = [
     "openai/gpt-image-2.5-sunburst",
-    "openai/gpt-5-image-mini",
     "google/gemini-2.5-flash-image",
     "google/gemini-nano-banana-2.1",
     "google/gemini-3.1-flash-image",
+    "meta/muse-image",
+    "black-forest-labs/flux.2-pro",
+    "black-forest-labs/flux.2-klein-4b",
+    "black-forest-labs/flux.2-max",
+    "black-forest-labs/flux.2-flex",
+    "black-forest-labs/flux-3-image-klein",
+    "black-forest-labs/flux-3-image",
 ]
 LEDGER_FIELDS = ["date", "model", "resolution", "cost_usd", "purpose", "output"]
+# Benchmarks belong to the factory, not to a book: their cases, their ledger, and their written-up runs.
+BENCH = REPO / "benchmarks"
+BENCH_CLEAR_TOP = 40  # percent of the image a fixed case keeps empty at the top, when no book says otherwise
 
 
 def book_dir(book: str) -> Path:
@@ -104,8 +126,9 @@ def budget(book: str) -> float:
     return float(load_config(book_dir(book))["art"]["budget_usd"])
 
 
-def log_spend(book: str, row: dict) -> None:
-    p = ledger_path(book)
+def log_spend(book: str | None, row: dict) -> None:
+    """Append to a book's ledger, or with no book to the benchmark ledger."""
+    p = ledger_path(book) if book else BENCH / "spend.csv"
     new = not p.exists()
     with p.open("a", newline="") as f:
         w = csv.DictWriter(f, fieldnames=LEDGER_FIELDS)
@@ -295,8 +318,8 @@ def cmd_generate(a) -> None:
     print(f"Spent so far: ${spent(a.book):.2f} of ${cap:.2f}")
 
 
-def contact_sheet(shots: list[tuple[str, Path]], out: Path, height: int = 768) -> None:
-    """The images side by side at one height, each with its label underneath."""
+def contact_sheet(shots: list[tuple[str, Path]], out: Path, height: int = 768, per_row: int | None = None) -> None:
+    """The images side by side at one height, each with its label underneath. With per_row, in rows of that many."""
     from PIL import ImageDraw, ImageFont
     font = ImageFont.load_default(size=22)
     gap, strip = 16, 44
@@ -304,12 +327,17 @@ def contact_sheet(shots: list[tuple[str, Path]], out: Path, height: int = 768) -
     for label, path in shots:
         im = Image.open(path).convert("RGB")
         tiles.append((label, im.resize((round(im.width * height / im.height), height), Image.LANCZOS)))
-    sheet = Image.new("RGB", (sum(t.width for _, t in tiles) + gap * (len(tiles) + 1), height + strip + gap), "white")
-    draw, x = ImageDraw.Draw(sheet), gap
-    for label, tile in tiles:
-        sheet.paste(tile, (x, gap))
-        draw.text((x, gap + height + 8), label, fill="black", font=font)
-        x += tile.width + gap
+    per_row = per_row or len(tiles)
+    rows = [tiles[i:i + per_row] for i in range(0, len(tiles), per_row)]
+    width = max(sum(t.width for _, t in row) + gap * (len(row) + 1) for row in rows)
+    sheet = Image.new("RGB", (width, (height + strip + gap) * len(rows)), "white")
+    draw = ImageDraw.Draw(sheet)
+    for n, row in enumerate(rows):
+        x, y = gap, gap + n * (height + strip + gap)
+        for label, tile in row:
+            sheet.paste(tile, (x, y))
+            draw.text((x, y + height + 8), label, fill="black", font=font)
+            x += tile.width + gap
     sheet.save(out, "JPEG", quality=90)
 
 
@@ -379,6 +407,208 @@ def cmd_compare(a) -> None:
         contact_sheet([(m, shots[m]) for m in models if m in shots], sheet)
         print(f"Side by side: {sheet.relative_to(REPO)}")
     print(f"Spent so far: ${spent(a.book):.2f} of ${cap:.2f}")
+
+
+def top_band(im: Image.Image, clear_top: float, paper_hex: str) -> tuple[float, float]:
+    """Two measurements of the area a picture is asked to leave empty at the top.
+
+    The first is the share of it that is painted, measured as the build measures a master's
+    text area: the area is shrunk so paper grain averages out, then every pixel is compared
+    with the area's median colour. The second is how far that median is from the paper colour,
+    as the largest change any colour channel would need: `promote` refuses more than 0.08.
+    The area stops 3 percent short of clear_top and 6 percent short of each side.
+    """
+    import numpy as np
+    w, h = im.size
+    band = im.convert("RGB").crop((round(w * 0.06), round(h * 0.03), round(w * 0.94), round(h * (clear_top - 3) / 100)))
+    k = max(1, band.width // 128)
+    band = band.resize((max(1, band.width // k), max(1, band.height // k)), Image.BOX)
+    a = np.asarray(band, dtype=np.int16)
+    median = np.median(a.reshape(-1, 3), axis=0)
+    target = np.array([int(paper_hex.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)], dtype=np.float32)
+    painted = float((np.abs(a - median).max(axis=2) > 22).mean())
+    return painted, float(np.abs(target / np.maximum(median, 1) - 1).max())
+
+
+def bench_cases(a) -> tuple[list[dict], str]:
+    """The prompts of a benchmark run, as dicts of id, prompt, refs and clear_top, and the paper colour."""
+    if a.book and a.style:
+        sys.exit("Give --style or --book, not both: with a book, the style is the book's.")
+    if a.pages and not a.book:
+        sys.exit("--pages needs --book.")
+    if a.book:
+        d = book_dir(a.book)
+        cfg = load_config(d)
+        style, layout = style_text(d, cfg), (d / "art" / "layout.txt").read_text()
+        refs, clear, paper = [str(r) for r in cfg["art"]["references"]], cfg["art"]["clear_top"], cfg["colors"]["paper"]
+    else:
+        from .style import style_dir
+        sdir = style_dir(a.style or "watercolor-pencil")
+        s = yaml.safe_load((sdir / "style.yaml").read_text()) or {}
+        style = (sdir / "style.txt").read_text().strip().replace("{subject}", (BENCH / "subject.txt").read_text().strip())
+        layout, clear, paper = (BENCH / "layout.txt").read_text(), BENCH_CLEAR_TOP, s["paper_color"]
+        refs = [str(sdir / r) for r in s.get("references", [])]
+
+    cases = []
+    if not a.no_cases:
+        known = yaml.safe_load((BENCH / "cases.yaml").read_text())["cases"]
+        ids = a.cases or list(known)
+        for i in ids:
+            if i not in known:
+                sys.exit(f"No such case: {i}. The cases in benchmarks/cases.yaml: {', '.join(known)}")
+            prompt = "\n\n".join([style, known[i]["prompt"].strip(), layout.format(clear_top=clear).strip()])
+            cases.append({"id": i, "prompt": prompt, "refs": refs, "clear_top": clear})
+    for target in a.pages:
+        name, prompt, page_refs, cfg_art = page_request(a.book, target)
+        _, page = page_spec(a.book, target)
+        cases.append({"id": name.replace("/", "--"), "prompt": prompt, "refs": page_refs,
+                      "clear_top": page.get("clear_top", cfg_art["clear_top"])})
+    for f in a.prompt_file:
+        cases.append({"id": Path(f).stem, "prompt": Path(f).read_text().strip(), "refs": list(a.ref), "clear_top": clear})
+    if not cases:
+        sys.exit("Nothing to run: no cases, no pages and no prompt files.")
+    if len({c["id"] for c in cases}) < len(cases):
+        sys.exit("Two prompts have the same name. Rename a prompt file.")
+    return cases, paper
+
+
+def cmd_bench(a) -> None:
+    """Several prompts on several models, numbered so they can be scored blind. No budget applies."""
+    cases, paper = bench_cases(a)
+    models = list(dict.fromkeys(a.models or COMPARE_MODELS))
+    seed = a.seed if a.seed is not None else random.randrange(2**31)
+
+    # Build every request first. A model that would refuse a value is left out, and the others still run.
+    jobs, skipped = [], set()
+    for case in cases:
+        for model in models:
+            if model in skipped:
+                continue
+            try:
+                payload = build_payload(case["prompt"], [Path(r) for r in case["refs"]], model, a.resolution, "1:1",
+                                        a.quality, seed=seed, trim_refs=True)
+            except SystemExit as e:
+                print(f"SKIPPED {model}: {e}")
+                skipped.add(model)
+                continue
+            notes = [f"seed {seed}" if "seed" in payload else "no seed"]
+            notes += [f"{k} {payload[k]}" for k in ("resolution", "quality") if k in payload]
+            sent = len(payload.get("input_references", []))
+            if sent < len(case["refs"]):
+                notes.append(f"first {sent} of {len(case['refs'])} references")
+            for n in range(a.count):
+                # Repeats of a seeded model get seeds that differ, or they would be one picture.
+                p = dict(payload, seed=seed + n) if "seed" in payload else payload
+                jobs.append({"case": case, "model": model, "repeat": n + 1, "payload": p, "sent": "; ".join(notes)})
+    jobs = [j for j in jobs if j["model"] not in skipped]
+    if not jobs:
+        sys.exit("No model could take this request.")
+    # Number the images of each case in an order that says nothing about the model.
+    for case in cases:
+        mine = [j for j in jobs if j["case"] is case]
+        random.Random(f"{seed}-{case['id']}").shuffle(mine)
+        for n, j in enumerate(mine):
+            j["tile"] = f"{n + 1:02}"
+
+    print(f"{len(cases)} prompt(s) x {len(models) - len(skipped)} model(s) x {a.count} = {len(jobs)} images at {a.resolution}, seed {seed}")
+    if a.dry_run:
+        for case in cases:
+            print(f"  {case['id']}: {len(case['prompt'])} characters, {len(case['refs'])} reference(s), top {case['clear_top']}% empty")
+        for model in models:
+            first = next((j for j in jobs if j["model"] == model), None)
+            print(f"  {model}: {first['sent'] if first else 'skipped'}")
+        print("Dry run: nothing sent, nothing spent.")
+        return
+
+    stamp = datetime.date.today().isoformat()
+    parent = REPO / "build" / "benchmarks"
+    run, n = f"{stamp}-{a.name}", 1
+    while (parent / run).exists():
+        n += 1
+        run = f"{stamp}-{a.name}-{n}"
+    out_dir = parent / run
+    for case in cases:
+        (out_dir / case["id"]).mkdir(parents=True)
+        (out_dir / case["id"] / "prompt.txt").write_text(case["prompt"] + "\n")
+
+    def one(j: dict):
+        start = time.time()
+        data, cost = call(j["payload"])
+        seconds = time.time() - start
+        im = Image.open(io.BytesIO(data)).convert("RGB")
+        out = out_dir / j["case"]["id"] / f"{j['tile']}.png"
+        im.save(out)
+        return out, im, cost, seconds
+
+    rows, done, total = [], 0, 0.0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(a.parallel, len(jobs))) as ex:
+        futures = {ex.submit(one, j): j for j in jobs}
+        for f in concurrent.futures.as_completed(futures):
+            j = futures[f]
+            row = {"case": j["case"]["id"], "tile": j["tile"], "model": j["model"], "repeat": j["repeat"], "sent": j["sent"]}
+            try:
+                out, im, cost, seconds = f.result()
+            except Exception as e:  # record it and keep the others
+                rows.append(dict(row, error=str(e)[:300]))
+                print(f"FAILED  {j['case']['id']} {j['tile']}: {e}")
+                continue
+            log_spend(None, {
+                "date": stamp, "model": j["model"], "resolution": a.resolution, "cost_usd": f"{cost:.4f}",
+                "purpose": f"{run}/{j['case']['id']}", "output": out.relative_to(REPO).as_posix(),
+            })
+            painted, off = top_band(im, j["case"]["clear_top"], paper)
+            rows.append(dict(row, cost_usd=f"{cost:.4f}", seconds=f"{seconds:.0f}", width=im.width, height=im.height,
+                             top_painted=f"{painted:.3f}", paper_off=f"{off:.3f}", file=out.relative_to(out_dir).as_posix()))
+            done, total = done + 1, total + cost
+            print(f"{done}/{len(jobs)}  {out.relative_to(REPO)}")
+
+    rows.sort(key=lambda r: (r["case"], r["tile"]))
+    fields = ["case", "tile", "model", "repeat", "cost_usd", "seconds", "width", "height", "top_painted", "paper_off", "sent", "file", "error"]
+    with (out_dir / "results.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        w.writerows(rows)
+    good = [r for r in rows if "file" in r]
+    with (out_dir / "scores.csv").open("w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["case", "tile"] + SCORE_GATES + SCORE_MARKS + ["notes"])
+        w.writerows([r["case"], r["tile"]] + [""] * (len(SCORE_GATES) + len(SCORE_MARKS) + 1) for r in good)
+    # Numbered sheets for scoring, and named ones for after.
+    for case in cases:
+        mine = [r for r in good if r["case"] == case["id"]]
+        if mine:
+            contact_sheet([(r["tile"], out_dir / r["file"]) for r in mine], out_dir / case["id"] / "sheet.jpg", per_row=6)
+            named = sorted(mine, key=lambda r: (models.index(r["model"]), r["repeat"]))
+            (out_dir / "named").mkdir(exist_ok=True)
+            contact_sheet([(f"{r['model']} #{r['repeat']}" if a.count > 1 else r["model"], out_dir / r["file"]) for r in named],
+                          out_dir / "named" / f"{case['id']}.jpg", per_row=6)
+    if len(cases) > 1:
+        for model in models:
+            mine = sorted((r for r in good if r["model"] == model), key=lambda r: ([c["id"] for c in cases].index(r["case"]), r["repeat"]))
+            if mine:
+                (out_dir / "named" / "by-model").mkdir(parents=True, exist_ok=True)
+                contact_sheet([(r["case"], out_dir / r["file"]) for r in mine],
+                              out_dir / "named" / "by-model" / (model.replace("/", "--") + ".jpg"), per_row=8)
+    print(f"{done} of {len(jobs)} images, ${total:.2f}. Benchmarks so far: ${bench_spent():.2f}, with no cap.")
+    print(f"Score from the numbered sheets first: {out_dir.relative_to(REPO)}/<case>/sheet.jpg")
+    print(f"Then the key: {out_dir.relative_to(REPO)}/results.csv, and the sheets in named/")
+
+
+# The columns of a run's scores.csv. The rubric is in .claude/skills/benchmark-images/references/rubric.md.
+SCORE_GATES = ["correct", "hands", "no_text", "clear_top"]          # pass, fail, or na
+SCORE_MARKS = ["style", "character", "composition", "appeal"]      # 1 to 5
+
+
+def bench_spent() -> float:
+    p = BENCH / "spend.csv"
+    if not p.exists():
+        return 0.0
+    with p.open() as f:
+        return sum(float(r["cost_usd"] or 0) for r in csv.DictReader(f))
+
+
+def cmd_bench_spend(a) -> None:
+    print(f"${bench_spent():.2f} on benchmarks, with no cap")
 
 
 def match_paper(im: Image.Image, target_hex: str) -> Image.Image:
@@ -540,6 +770,24 @@ def main() -> None:
     cp.add_argument("--aspect", default="1:1")
     cp.add_argument("--quality", default=None)
     cp.set_defaults(fn=cmd_compare)
+    bn = sub.add_parser("bench")
+    bn.add_argument("name", help="a short name for the run, e.g. models or gouache-wording")
+    bn.add_argument("--cases", nargs="+", default=None, help="ids from benchmarks/cases.yaml; default: all of them")
+    bn.add_argument("--no-cases", action="store_true", help="leave the fixed cases out; run only --pages and --prompt-file")
+    bn.add_argument("--style", default=None, help="a folder in styles/; default: watercolor-pencil")
+    bn.add_argument("--book", default=None, help="paint in this book's style, with its characters and references")
+    bn.add_argument("--pages", nargs="+", default=[], help="page targets of --book, as for `page`")
+    bn.add_argument("--prompt-file", nargs="+", default=[], help="text files that are each a whole prompt")
+    bn.add_argument("--ref", action="append", default=[], help="a reference image for the --prompt-file prompts")
+    bn.add_argument("--models", nargs="+", default=None, help="default: " + " ".join(COMPARE_MODELS))
+    bn.add_argument("--count", type=int, default=1, help="images per prompt and model")
+    bn.add_argument("--seed", type=int, default=None)
+    bn.add_argument("--resolution", default="1K")
+    bn.add_argument("--quality", default=None)
+    bn.add_argument("--parallel", type=int, default=8, help="requests in flight at once")
+    bn.add_argument("--dry-run", action="store_true", help="show what would be sent; spend nothing")
+    bn.set_defaults(fn=cmd_bench)
+    sub.add_parser("bench-spend").set_defaults(fn=cmd_bench_spend)
     fz = sub.add_parser("finalize")
     fz.add_argument("book")
     fz.add_argument("target")

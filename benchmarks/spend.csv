@@ -1,0 +1,5 @@
+date,model,resolution,cost_usd,purpose,output
+2026-11-28,black-forest-labs/flux-3-image-klein,1K,0.0090,2026-11-28-smoke/kite-and-dog,build/benchmarks/2026-11-28-smoke/kite-and-dog/01.png
+2026-11-28,black-forest-labs/flux-3-image-klein,1K,0.0090,2026-11-28-smoke/shoelaces,build/benchmarks/2026-11-28-smoke/shoelaces/02.png
+2026-11-28,meta/muse-image,1K,0.0100,2026-11-28-smoke/shoelaces,build/benchmarks/2026-11-28-smoke/shoelaces/01.png
+2026-11-28,meta/muse-image,1K,0.0100,2026-11-28-smoke/kite-and-dog,build/benchmarks/2026-11-28-smoke/kite-and-dog/02.png
