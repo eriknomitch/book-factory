@@ -20,8 +20,7 @@ font:
   bold: Fredoka-SemiBold.ttf
   regular: Fredoka-Regular.ttf
 
-colors:
-  paper: "#fbf4e9"      # every master is corrected to this tone when it is promoted
+colors:                 # the paper colour comes from the art style (styles/watercolor-pencil)
   blue: "#1f55a5"
   red: "#d8362b"
   yellow: "#f7c531"
@@ -64,11 +63,10 @@ layout:
   number: {x: 0.5, bottom: 0.5, size: 0.56, pt: 20}
 
 art:
+  style: watercolor-pencil  # the shared painting style in styles/: technique, paper sheet and colour, model
   budget_usd: 25          # the owner set no limit (2026-11-24). This is an agent's guard: the top of its estimate.
                           # Raising it is the owner's decision.
   master_px: 2700         # square masters; 8.75 in at 300 ppi needs 2625
-  model: google/gemini-nano-banana-2.1
-  paper: art/paper.jpg    # blank paper, the background of text-only pages. The first book's sheet.
   clear_top: 40           # percent asked for in the prompt. Four lines of story text need about 30.
   references:             # the character sheets, sent with every page so the five stay the same
     - art/references/cast.jpg

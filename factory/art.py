@@ -9,8 +9,9 @@ the API once the book's art budget is used up.
 Usage:
     python3 -m factory.art page BOOK TARGET [--resolution 1K|2K|4K] [--count N] [--model ID]
         TARGET is lessons/SLUG:trick, lessons/SLUG:benefit, story/SLUG:left, story/SLUG:right, or matter/NAME.
-        The prompt is the book's art/style.txt + art/layout.txt + the page's own prompt,
-        and the references are the ones listed in book.yaml.
+        The prompt is the book's art style (styles/<name>/style.txt, with the book's
+        art/subject.txt in its place), then the page's own prompt, then the book's
+        art/layout.txt. The references are the book's, then the style's.
     python3 -m factory.art finalize BOOK TARGET DRAFT [--resolution 4K]
         Re-render an approved low-resolution draft at print resolution, keeping
         its composition. Review the result again: it is a new painting.
@@ -29,7 +30,8 @@ Usage:
         --mirror flips the picture left to right, for a figure that moves or looks
         the wrong way across a spread. Not for a picture where left and right matter.
     python3 -m factory.art paper BOOK MASTER
-        Makes the blank paper image for text-only pages from the empty top of a master.
+        Makes a blank paper image for text-only pages from the empty top of a master.
+        It is written to the book's art/paper.jpg; set art.paper to use it in place of the style's.
     python3 -m factory.art spend BOOK
     python3 -m factory.art model [ID]
         What an image model accepts and what it costs, per provider. Needs no key
@@ -52,6 +54,8 @@ from pathlib import Path
 import requests
 import yaml
 from PIL import Image
+
+from .style import load_config, style_text
 
 REPO = Path(__file__).resolve().parent.parent
 API = "https://openrouter.ai/api/v1/images"
@@ -79,8 +83,7 @@ def spent(book: str) -> float:
 
 
 def budget(book: str) -> float:
-    cfg = yaml.safe_load((book_dir(book) / "book.yaml").read_text())
-    return float(cfg["art"]["budget_usd"])
+    return float(load_config(book_dir(book))["art"]["budget_usd"])
 
 
 def log_spend(book: str, row: dict) -> None:
@@ -194,10 +197,11 @@ def page_spec(book: str, target: str) -> tuple[str, dict]:
 
 def cmd_page(a) -> None:
     d = book_dir(a.book)
-    cfg = yaml.safe_load((d / "book.yaml").read_text())["art"]
+    book_cfg = load_config(d)
+    cfg = book_cfg["art"]
     name, page = page_spec(a.book, a.target)
     layout = (d / "art" / "layout.txt").read_text().format(clear_top=page.get("clear_top", cfg["clear_top"]))
-    a.prompt_text = "\n\n".join([(d / "art" / "style.txt").read_text().strip(), page["prompt"].strip(), layout.strip()])
+    a.prompt_text = "\n\n".join([style_text(d, book_cfg), page["prompt"].strip(), layout.strip()])
     a.ref = [str(d / r) for r in cfg["references"] + page.get("references", [])]
     a.name, a.model, a.aspect, a.quality = name, a.model or cfg["model"], "1:1", None
     cmd_generate(a)
@@ -213,9 +217,10 @@ FINALIZE = (
 
 def cmd_finalize(a) -> None:
     d = book_dir(a.book)
-    cfg = yaml.safe_load((d / "book.yaml").read_text())["art"]
+    book_cfg = load_config(d)
+    cfg = book_cfg["art"]
     name, _ = page_spec(a.book, a.target)
-    style = (d / "art" / "style.txt").read_text().strip()
+    style = style_text(d, book_cfg)
     a.prompt_text = FINALIZE + "\n\n" + style
     a.ref = [a.draft] + [str(d / r) for r in cfg["references"][:1]]
     a.name, a.model, a.aspect, a.quality, a.count = name + "/final", a.model or cfg["model"], "1:1", None, 1
@@ -318,7 +323,7 @@ def shrink(im: Image.Image, paper: Image.Image, percent: float) -> Image.Image:
 
 def cmd_promote(a) -> None:
     """Copy a reviewed candidate into the book as a master (JPEG, quality 95, full chroma)."""
-    cfg = yaml.safe_load((book_dir(a.book) / "book.yaml").read_text())
+    cfg = load_config(book_dir(a.book))
     size = a.size or cfg["art"]["master_px"]
     src, dst = Path(a.candidate), book_dir(a.book) / a.master
     im = Image.open(src).convert("RGB")
@@ -330,9 +335,9 @@ def cmd_promote(a) -> None:
     if a.mirror:
         im = im.transpose(Image.FLIP_LEFT_RIGHT)
     if a.shrink:
-        im = shrink(im, Image.open(book_dir(a.book) / cfg["art"]["paper"]).convert("RGB"), a.shrink)
+        im = shrink(im, Image.open(cfg["art"]["paper"]).convert("RGB"), a.shrink)
     if a.fade_top:
-        im = fade_top(im, Image.open(book_dir(a.book) / cfg["art"]["paper"]).convert("RGB"), a.fade_top)
+        im = fade_top(im, Image.open(cfg["art"]["paper"]).convert("RGB"), a.fade_top)
     dst.parent.mkdir(parents=True, exist_ok=True)
     im.save(dst, "JPEG", quality=95, subsampling=0)
     print(f"{dst.relative_to(REPO)}  {im.size[0]}x{im.size[1]}  {dst.stat().st_size / 1e6:.1f} MB")
@@ -340,7 +345,6 @@ def cmd_promote(a) -> None:
 
 def cmd_paper(a) -> None:
     """Make the blank paper image for text-only pages from the empty top of a master."""
-    cfg = yaml.safe_load((book_dir(a.book) / "book.yaml").read_text())
     src = Image.open(book_dir(a.book) / a.master).convert("RGB")
     band = src.crop((0, 0, src.width, int(src.height * a.fraction)))
     flipped = band.transpose(Image.FLIP_TOP_BOTTOM)
@@ -357,9 +361,11 @@ def cmd_paper(a) -> None:
     x, y0 = np.asarray(out, dtype=np.int16), np.asarray(soft, dtype=np.int16)
     mask = Image.fromarray(((np.abs(x - y0).max(axis=2) > 12) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9))
     out = Image.composite(soft, out, mask.filter(ImageFilter.GaussianBlur(2)))
-    dst = book_dir(a.book) / cfg["art"]["paper"]
+    # Written to the book, never to the shared style: other books use the style's sheet.
+    dst = book_dir(a.book) / "art" / "paper.jpg"
     out.save(dst, "JPEG", quality=95, subsampling=0)
     print(f"{dst.relative_to(REPO)}  {out.size[0]}x{out.size[1]}")
+    print("To use it, set `art.paper: art/paper.jpg` in book.yaml. Until then the book uses its style's paper.")
 
 
 def cmd_spend(a) -> None:

@@ -87,7 +87,7 @@ def chart_art(book: Book, page: Page, out: Path) -> Path:
     The pictures fade into the paper at their edges, as on the cover. Numbers, names and stars are type, set on top."""
     c, px = chart_layout(book), book.cfg["art"]["master_px"]
     ppi = px / (book.trim[0] + 0.25)
-    sheet = Image.open(book.dir / book.cfg["art"]["paper"]).convert("RGB").resize((px, px), Image.LANCZOS)
+    sheet = Image.open(book.cfg["art"]["paper"]).convert("RGB").resize((px, px), Image.LANCZOS)
     side = round(c["thumb"] * ppi)
     for i, cell in enumerate(page.cells):
         im = Image.open(cell["art"]).convert("RGB")
@@ -110,18 +110,15 @@ def padded_pages(book: Book) -> list[Page]:
     """Printers need an even page count; add a blank paper page if the count is odd."""
     pages = list(book.pages)
     if len(pages) % 2:
-        blank = Page(kind="blank", source="(padding)", art=book.dir / book.cfg["art"]["paper"])
+        blank = Page(kind="blank", source="(padding)", art=book.cfg["art"]["paper"])
         blank.number = len(pages) + 1
         pages.append(blank)
     return pages
 
 
 def art_for(book: Book, page: Page) -> Path | None:
-    """Text-only pages sit on the book's blank paper image so every page has the same paper."""
-    if page.art:
-        return page.art
-    paper = book.cfg["art"].get("paper")
-    return book.dir / paper if paper else None
+    """Text-only pages sit on the blank paper image of the book's style (or the book's own) so every page has the same paper."""
+    return page.art or book.cfg["art"]["paper"]
 
 
 # ---------------------------------------------------------------- print PDF

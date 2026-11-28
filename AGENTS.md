@@ -63,6 +63,7 @@ When something only the owner can supply is missing, carry on with everything el
 ## Factory and book are separate
 
 - `factory/` is the build code and page templates. `docs/` is the shared documentation: ADRs in `docs/adrs/`, research notes in `docs/research/`.
+- `styles/<name>/` is a painting style that books share: the technique in words, the paper sheet and colour, the image model. A book names it as `art.style` and keeps its own palette and characters in `art/subject.txt` ([ADR 0028](docs/adrs/0028-art-styles-shared-across-books.md)). A change to a style reaches every book that uses it.
 - `books/<book>/` holds everything specific to one title. Its layout is described in the runbook.
 
 Placement rule: if a fact or file would be true for a second book, it belongs to the factory. If it is true for one title only, it belongs in that book's folder. Type sizes, colors, and page order are in the book's `book.yaml`, not in the templates.

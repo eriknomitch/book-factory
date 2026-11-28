@@ -77,7 +77,7 @@ def geometry(book: Book, cov: dict, pages: int) -> Geometry:
 
 def paper_sheet(book: Book, w_px: int, h_px: int) -> Image.Image:
     """Paper for the whole cover: the book's blank paper image, mirrored tile by tile so no seam shows."""
-    tile = Image.open(book.dir / book.cfg["art"]["paper"]).convert("RGB")
+    tile = Image.open(book.cfg["art"]["paper"]).convert("RGB")
     sheet = Image.new("RGB", (w_px, h_px), book.cfg["colors"]["paper"])
     for j, y in enumerate(range(0, h_px, tile.height)):
         for i, x in enumerate(range(0, w_px, tile.width)):
