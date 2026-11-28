@@ -73,10 +73,16 @@ DEFAULT_MODEL = "google/gemini-nano-banana-2.1"
 # What `compare` runs a prompt on when no --models are given. The owner's list, 2026-11-28.
 COMPARE_MODELS = [
     "openai/gpt-image-2.5-sunburst",
-    "openai/gpt-5-image-mini",
     "google/gemini-2.5-flash-image",
     "google/gemini-nano-banana-2.1",
     "google/gemini-3.1-flash-image",
+    "meta/muse-image",
+    "black-forest-labs/flux.2-pro",
+    "black-forest-labs/flux.2-klein-4b",
+    "black-forest-labs/flux.2-max",
+    "black-forest-labs/flux.2-flex",
+    "black-forest-labs/flux-3-image-klein",
+    "black-forest-labs/flux-3-image",
 ]
 LEDGER_FIELDS = ["date", "model", "resolution", "cost_usd", "purpose", "output"]
 
