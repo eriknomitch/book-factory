@@ -1,0 +1,36 @@
+title: Zip's program, the answer
+nav_label: "Answer 4"
+
+left:
+  text: |
+    Cog stops at the *magnet*. Clang!
+    He was facing you, so his right
+    was your left. Did you turn the book?
+  picture: >-
+    The floor page again, with the way Cog rolls drawn as one arrow: from the yellow tile
+    down two tiles, across two tiles to the reader's left, and down to the magnet's tile.
+  alt: >-
+    The floor of tiles, with Cog on the yellow tile at the top. An orange-red arrow
+    starts under his feet, runs two tiles down, two tiles to the left, and then down
+    to the tile with the magnet.
+  art: left.jpg
+  references: [art/blueprints/p4-answer.png]
+  # The layout is the master of the floor page with the arrow drawn on it by art/blueprints/make.py.
+  # The master was rendered from the layout itself: factory.art finalize ... art/blueprints/p4-answer.png
+  prompt: |
+    Redraw the layout diagram among the reference images exactly as it is: the square floor of five by five tiles from straight above, with COG standing on the yellow tile in the middle of the top row, small, facing the viewer. One thick orange-red arrow starts under his feet, runs straight down two tiles, turns and runs two tiles to the left, turns and runs down, and ends in one arrowhead that points down at the red horseshoe magnet on the first tile of the fourth row. A blue can, a yellow light bulb and a green battery lie on their tiles as in the diagram.
+
+right:
+  text: |
+    *Try it!* Hide a treasure in your room.
+    Write a program that leads a friend to it.
+    Use only forward, turn left, turn right.
+  picture: >-
+    Cog carries a small treasure chest. Zip flies ahead and looks back at him.
+  alt: >-
+    Cog walks along carrying a small open treasure chest full of golden bricks. Zip
+    flies ahead of him and looks back.
+  art: right.jpg
+  clear_top: 34
+  prompt: |
+    COG walks to the right across the workbench, seen from the side, carrying a small open treasure chest in both claws in front of him. The chest is built from brown and yellow toy bricks and is full of shiny yellow round studs. ZIP flies ahead of him on the right, a little higher than the chest, turned back to look at Cog.

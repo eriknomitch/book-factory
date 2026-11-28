@@ -1,0 +1,43 @@
+title: Zip's program
+teaches: Following turns from the robot's own point of view, when it faces the other way
+
+# The floor, the things on it and the program are data in art/blueprints/make.py, which runs the program
+# and proves that it ends on the magnet, and that each likely slip ends on one of the other three things.
+trick:
+  headline: |
+    Zip's *program*
+  caption: |
+    Cog starts on the yellow tile and does just what
+    it says. Each turn is a quarter turn on the spot.
+  labels:    # the program, set on the empty screen
+    - {text: "Roll forward 2 tiles.", x: 4.25, y: 3.5, pt: 22, width: 5.6}
+    - {text: "Turn right.", x: 4.25, y: 4.0, pt: 22, width: 5.6}
+    - {text: "Roll forward 2 tiles.", x: 4.25, y: 4.5, pt: 22, width: 5.6}
+    - {text: "Turn left.", x: 4.25, y: 5.0, pt: 22, width: 5.6}
+    - {text: "Roll forward 1 tile.", x: 4.25, y: 5.5, pt: 22, width: 5.6}
+  alt: >-
+    Zip beams a large screen into the air. Five lines are on it: Roll forward 2
+    tiles. Turn right. Roll forward 2 tiles. Turn left. Roll forward 1 tile. Cog
+    stands below and reads them.
+  art: trick.jpg
+  references: [art/blueprints/p4-program.png]
+  # The master was rendered from the layout itself: factory.art finalize ... art/blueprints/p4-program.png
+  prompt: |
+    Redraw the layout diagram among the reference images exactly as it is. A large, wide, empty screen with rounded corners, pale mint, hangs in the air. It is completely blank: nothing is written or drawn on it. Below it on the right, ZIP hovers and projects the screen with a pale cyan beam of light from its lens. Below it on the left, COG stands small, seen from the front, looking up at the screen. The bottom left corner of the image stays empty.
+
+benefit:
+  headline: |
+    Where does Cog *stop?*
+  turn: |
+    Cog is looking at you. Turn the book
+    around, so that you face his way.
+  alt: >-
+    A floor of five by five tiles from above. Cog stands on a yellow tile in the
+    middle of the top row, facing the reader. An oil can is on the left tile of the
+    second row and a light bulb on the right tile of that row. A magnet is on the
+    left tile of the fourth row and a battery on the right tile of that row.
+  art: benefit.jpg
+  references: [art/blueprints/p4-floor.png]
+  # The master was rendered from the layout itself: factory.art finalize ... art/blueprints/p4-floor.png
+  prompt: |
+    Redraw the layout diagram among the reference images exactly as it is: a square floor of five by five square tiles seen from straight above, in two pale blue-grey tones like a chessboard. The middle tile of the top row is yellow, and COG stands on it, small, seen from the front, facing the viewer. Four things lie on four tiles, one each: a blue oil can on the first tile of the second row, a yellow light bulb on the last tile of the second row, a red horseshoe magnet on the first tile of the fourth row, and a green battery on the last tile of the fourth row. Every other tile is empty.

@@ -1,0 +1,11 @@
+# Technical drawing: the style of Brick Bot Puzzles. A book uses it with `art.style: technical-drawing`
+# in its book.yaml. See styles/README.md and docs/adrs/0034-a-technical-drawing-art-style.md.
+description: >-
+  A crisp technical illustration, like a toy construction set's building instructions crossed with a
+  robot engineer's drawing. Ruled edges, one even navy outline, flat colours with one shade tone,
+  three-quarter view from above, small technological details, on a flat pale cool grey-white sheet.
+paper_color: "#f3f6f8"   # every master is corrected to this tone when it is promoted; a book's colors.paper wins
+paper: paper.jpg         # the blank sheet, the background of text-only pages; a book's art.paper wins
+detail: sharper ruled edges, cleaner even outlines, and finer bolts, seams and circuit traces   # what a 4K render adds to a draft
+references:              # images that show the style alone, sent after the book's own
+  - references/sample.jpg

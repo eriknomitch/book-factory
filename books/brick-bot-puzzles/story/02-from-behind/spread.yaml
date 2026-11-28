@@ -1,0 +1,35 @@
+title: The view from behind, the answer
+nav_label: "Answer 2"
+
+left:
+  text: |
+    The answer is *D*.
+    Zip sees Cog's back and his wind-up key.
+    And the flag has changed sides:
+    your left is Zip's right.
+  picture: >-
+    The same moment from where Zip is. Zip, near and large, seen from behind. Beyond it,
+    Cog's back, with the flag on the right of the picture.
+  alt: >-
+    Zip, seen from behind, hovers in the foreground. Beyond it stands Cog with his
+    back to us, the yellow wind-up key in the middle of his back, and the red flag in
+    the claw on the right.
+  art: left.jpg
+  references: [art/blueprints/p2-answer.png]
+  # The master was rendered from the layout itself: factory.art finalize ... art/blueprints/p2-answer.png
+  prompt: |
+    Redraw the layout diagram among the reference images exactly as it is. ZIP hovers in the left foreground, large and near, seen from behind: its plain white back with three small vent slots, and no lens. Beyond it, in the middle of a pale floor, COG stands with his back to the viewer: no face, the yellow wind-up key in the middle of his back. He holds the grey pole of a red triangular flag upright in the claw on the RIGHT side of the picture, and the flag points to the right, away from him.
+
+right:
+  text: |
+    *Try it!* Face a friend.
+    Both of you lift your right hand.
+    Are your two hands on the same side?
+  picture: >-
+    Cog waves one claw at the reader. Zip hovers beside him.
+  alt: >-
+    Cog stands facing us and waves one raised claw. Zip hovers beside his shoulder.
+  art: right.jpg
+  clear_top: 34
+  prompt: |
+    COG stands facing the viewer and waves cheerfully with one claw raised beside his head, the arm bent up at the shoulder, with two short curved motion lines beside the raised claw. His other arm hangs at his side. ZIP hovers beside his other shoulder, level with his head, looking at the viewer.

@@ -1,0 +1,37 @@
+title: The missing piece, the answer
+nav_label: "Answer 3"
+
+left:
+  text: |
+    The answer is *B*.
+    Give it one quarter turn and it drops in.
+    A and D would fit only flipped over,
+    and then their studs point down!
+  picture: >-
+    Piece B as it lay, a curved arrow that turns to the left, the piece after its quarter
+    turn, a straight arrow, and the pad with the yellow piece in its hole.
+  alt: >-
+    Piece B lying on its side. A curved arrow shows a quarter turn to the left. Below,
+    the same piece standing as a capital L. An arrow points from it to the landing pad,
+    where the yellow piece fills the hole.
+  art: left.jpg
+  references: [art/blueprints/p3-answer.png]
+  # The master was rendered from the layout itself: factory.art finalize ... art/blueprints/p3-answer.png
+  prompt: |
+    Redraw the layout diagram among the reference images exactly as it is, seen from straight above, flat. Top left: a flat yellow piece of four square bricks, three in a row with one more hanging down under the left end. Under it, one curved orange-red arrow that runs along the bottom of a circle from left to right and ends on the right with its head pointing up. Under that, the same yellow piece after a quarter turn: three squares in a column with one more to the right of the lowest. A short straight orange-red arrow points from it to the right. On the right, a square landing pad of five by five teal square bricks in which four yellow square bricks fill an L-shaped place. No characters.
+
+right:
+  text: |
+    *Try it!* Take four square bricks.
+    Join them side to side, flat on the table.
+    How many shapes can you find?
+  picture: >-
+    Four loose yellow square bricks lie apart on the workbench. Cog looks at them and
+    thinks. No finished shape is shown.
+  alt: >-
+    Four single yellow square bricks lie apart on a workbench. Cog bends over them
+    with one claw at his chin, thinking.
+  art: right.jpg
+  clear_top: 34
+  prompt: |
+    Exactly four small square yellow toy bricks, each with one round stud, lie apart from each other on the workbench, not touching and not in a row. COG bends over them from behind the workbench, seen from the front, with one claw raised to the lower edge of his face screen, thinking. Only Cog is in the picture.
