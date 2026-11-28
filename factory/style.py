@@ -2,17 +2,23 @@
 
 A style is a folder under styles/ at the root of the repository. It holds what
 two books painted the same way have in common: the painting technique in words,
-the blank paper sheet and its colour, and the image model. A book names its style
+and the blank paper sheet and its colour. A book names its style
 in book.yaml (`art.style`) and keeps what is its own: its palette, its characters
 and places (art/subject.txt), its composition rule (art/layout.txt), its reference
 images, its budget and its ledger.
 
     styles/<name>/
-      style.yaml    description, model, paper colour, paper image, what a 4K render adds, optional references
+      style.yaml    description, paper colour, paper image, what a 4K render adds, optional references
       style.txt     the painting technique; {subject} marks where the book's subject.txt goes
 
-A book may override any of the style's settings: `art.model`, `art.paper` and
-`colors.paper` in its book.yaml win over the style's.
+A book may override any of the style's settings: `art.paper` and `colors.paper`
+in its book.yaml win over the style's.
+
+The image models are in image-models.yaml at the root of the repository, for every
+style and book: `quality-model` paints what is printed, `draft-model` paints drafts,
+and `compare-models` is the list `compare` and `bench` run. A style may set `model`
+and `draft_model` in its style.yaml, and a book `art.model` and `art.draft_model`,
+to use another model than the factory's. The book's wins, then the style's.
 """
 from __future__ import annotations
 
@@ -23,6 +29,16 @@ import yaml
 
 REPO = Path(__file__).resolve().parent.parent
 STYLES = REPO / "styles"
+IMAGE_MODELS = REPO / "image-models.yaml"
+
+
+def image_models() -> dict:
+    """The factory's image models: `quality-model`, `draft-model` and the list `compare-models`."""
+    models = yaml.safe_load(IMAGE_MODELS.read_text()) or {}
+    missing = [k for k in ("quality-model", "draft-model", "compare-models") if not models.get(k)]
+    if missing:
+        sys.exit(f"{IMAGE_MODELS.name} does not set {', '.join(missing)}.")
+    return models
 
 
 def style_dir(name: str) -> Path:
@@ -47,7 +63,9 @@ def load_config(book_dir: Path) -> dict:
     sdir = style_dir(name)
     style = yaml.safe_load((sdir / "style.yaml").read_text()) or {}
     art["style_dir"] = sdir
-    art.setdefault("model", style["model"])
+    models = image_models()
+    art.setdefault("model", style.get("model") or models["quality-model"])
+    art.setdefault("draft_model", style.get("draft_model") or models["draft-model"])
     art["detail"] = style.get("detail", "finer detail in the same technique")
     art["paper"] = book_dir / art["paper"] if art.get("paper") else sdir / style["paper"]
     art["references"] = [book_dir / r for r in art.get("references", [])] + [sdir / r for r in style.get("references", [])]

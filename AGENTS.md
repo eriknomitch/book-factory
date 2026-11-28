@@ -23,11 +23,11 @@ There are two books.
 
 ```
 python3 -m factory.build <book>                           Build PDFs, covers, EPUB, previews; run all checks
-python3 -m factory.art page <book> lessons/<slug>:trick   Draft an illustration at 1K
+python3 -m factory.art page <book> lessons/<slug>:trick   Draft an illustration at 1K, with the draft model
 python3 -m factory.art page <book> story/<slug>:left      The same, for a page of a story spread
 python3 -m factory.art compare <book> <target>            Run one prompt on several image models, side by side
 python3 -m factory.art clear <book> <target> <image>      Measure a draft's or a render's text area
-python3 -m factory.art finalize <book> <target> <draft>   Re-render an approved draft at 4K
+python3 -m factory.art finalize <book> <target> <draft>   Re-render an approved draft at 4K, with the quality model
 python3 -m factory.art promote <book> <candidate> <path>  Make a reviewed 4K image a master
 python3 -m factory.art spend <book>                       Image spend so far
 python3 -m factory.art model [<model>]                    What an image model accepts and costs
@@ -37,7 +37,7 @@ python3 -m factory.art bench-spend                        Benchmark spend so far
 
 The `justfile` at the root wraps these (`just` lists the recipes; `just build`, `just draft lessons/<slug>:trick 2`, `just compare lessons/<slug>:trick`, `just spend`), and adds `just doctor` to check a session's tools and `just links` to check every relative link in the `.md` files.
 
-`compare` sends a page's prompt and references, or a text file with `--prompt-file`, to each model in `COMPARE_MODELS` in `factory/art.py`, or to the models named with `--models`. It writes the images and a labelled `sheet.jpg` to `build/<book>/art/<name>/compare/`. Each model gets the same prompt, references, aspect ratio, and seed, as far as it accepts them. As of 2026-11-28 five of the eleven default models accept a seed: the Flux models, except `flux-3-image`. The details are in step 2 of the runbook.
+`compare` sends a page's prompt and references, or a text file with `--prompt-file`, to each model in `compare-models` in [image-models.yaml](image-models.yaml), or to the models named with `--models`. It writes the images and a labelled `sheet.jpg` to `build/<book>/art/<name>/compare/`. Each model gets the same prompt, references, aspect ratio, and seed, as far as it accepts them. As of 2026-11-28 five of the eleven default models accept a seed: the Flux models, except `flux-3-image`. The details are in step 2 of the runbook.
 
 `bench` is for a benchmark, and belongs to no book. It runs the fixed cases in `benchmarks/cases.yaml`, pages of a book, or prompt files, on several models, and writes numbered images, sheets, and a key to `build/benchmarks/<date>-<name>/`. Its spending is logged in `benchmarks/spend.csv` and has no cap: the owner set none on 2026-11-28. Run it with `--dry-run` first and say what the run will cost. Use it through the `benchmark-images` skill.
 
@@ -52,7 +52,7 @@ The owner has delegated decisions ([ADR 0006](docs/adrs/0006-agents-decide-under
 Stop and ask only for:
 
 - Spending past `art.budget_usd` in the book's `book.yaml`.
-- Changing a style's model, a book's model, or a style's text because of a benchmark. The agent recommends and the owner decides.
+- Changing a model in `image-models.yaml`, a style's model, a book's model, or a style's text because of a benchmark. The agent recommends and the owner decides.
 - The author name, copyright line, dedication, and any legal text.
 - ISBN, pricing, and store categories.
 - Uploading or submitting anything to a printer or store.
@@ -63,7 +63,7 @@ When something only the owner can supply is missing, carry on with everything el
 ## While working
 
 - Make and edit artwork only with `factory.art`. The OpenRouter plugin has an image skill that offers itself when an illustration is asked for. Do not use it for a book: it skips the budget, the spend ledger, the style text, and the reference images ([ADR 0010](docs/adrs/0010-artwork-requests-only-through-the-art-tool.md)). The plugin is for looking things up, as described in the runbook.
-- `compare` spends from the book's budget like any draft: one image per model, and the OpenAI models at quality `high` unless `--quality` says otherwise. A picture from another model is a comparison, not a draft of the book. A master is painted with the model of the book's style.
+- `compare` spends from the book's budget like any draft: one image per model, and the OpenAI models at quality `high` unless `--quality` says otherwise. A picture from `compare` is a comparison, not a draft of the book. A draft is painted with the draft model and a master with the quality model.
 - Look at every image you generate before using it. A script cannot tell whether an arrow turns the right way or a hand has five fingers. Use the review checklist in the runbook.
 - Send the owner preview images as spreads are finished. Previews are written to `books/<book>/previews/` by every build.
 - Add to `progress.md`, commit, and push after each finished lesson. The container is temporary.
@@ -74,7 +74,8 @@ When something only the owner can supply is missing, carry on with everything el
 
 - `factory/` is the build code and page templates. `docs/` is the shared documentation: ADRs in `docs/adrs/`, research notes in `docs/research/`.
 - `benchmarks/` is the image benchmark: the fixed cases, the spend ledger, and the runs that were written up ([ADR 0030](docs/adrs/0030-image-benchmarks-with-their-own-cases-and-ledger.md)).
-- `styles/<name>/` is a painting style that books share: the technique in words, the paper sheet and colour, the image model. A book names it as `art.style` and keeps its own palette and characters in `art/subject.txt` ([ADR 0028](docs/adrs/0028-art-styles-shared-across-books.md)). A change to a style reaches every book that uses it.
+- `image-models.yaml` names the image models for every style and book: `quality-model` paints what is printed (`finalize`), `draft-model` paints drafts (`page`), and `compare-models` is the list `compare` and `bench` run ([ADR 0031](docs/adrs/0031-image-models-in-one-file.md)). A style or a book may set its own.
+- `styles/<name>/` is a painting style that books share: the technique in words, the paper sheet and colour. A book names it as `art.style` and keeps its own palette and characters in `art/subject.txt` ([ADR 0028](docs/adrs/0028-art-styles-shared-across-books.md)). A change to a style reaches every book that uses it.
 - `books/<book>/` holds everything specific to one title. Its layout is described in the runbook.
 
 Placement rule: if a fact or file would be true for a second book, it belongs to the factory. If it is true for one title only, it belongs in that book's folder. Type sizes, colors, and page order are in the book's `book.yaml`, not in the templates.

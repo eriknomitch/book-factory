@@ -3,7 +3,6 @@
 description: >-
   Hand-painted paper, cut with scissors or torn, glued flat on white board. Bold simple shapes,
   visible brush marks in each piece, crisp cut edges and soft torn ones, no outlines.
-model: google/gemini-nano-banana-2.1   # the image model, unless a book sets art.model
 paper_color: "#fcfbf8"   # every master is corrected to this tone when it is promoted; a book's colors.paper wins
 paper: paper.jpg         # blank paper, the background of text-only pages; a book's art.paper wins
 detail: finer brush marks in the painted papers, crisp cut edges, soft torn edges and paper fibre   # what a 4K render adds to a draft

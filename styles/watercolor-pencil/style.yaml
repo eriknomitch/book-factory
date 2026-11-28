@@ -3,7 +3,6 @@
 description: >-
   Soft transparent watercolor washes with warm brown colored-pencil outlines, on cream
   watercolor paper with a visible grain. Gentle, rounded, hand-painted.
-model: google/gemini-nano-banana-2.1   # the image model, unless a book sets art.model
 paper_color: "#fbf4e9"   # every master is corrected to this tone when it is promoted; a book's colors.paper wins
 paper: paper.jpg         # blank paper, the background of text-only pages; a book's art.paper wins
 detail: finer watercolor and colored-pencil detail and crisp paper grain   # what a 4K render adds to a draft

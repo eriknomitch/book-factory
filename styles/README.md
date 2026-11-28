@@ -24,7 +24,7 @@ The last three were added on 2026-11-28 ([ADR 0029](../docs/adrs/0029-three-more
 
 ```
 styles/<name>/
-  style.yaml     description, model, paper_color, paper, detail, references
+  style.yaml     description, paper_color, paper, detail, references
   style.txt      the painting technique and the rules every picture keeps;
                  {subject} marks where the book's subject.txt goes
   paper.jpg      the blank paper sheet behind text-only pages (Git LFS)
@@ -41,7 +41,19 @@ The prompt for a page is the style's `style.txt` with the book's `subject.txt` p
 
 `detail` in `style.yaml` is what a 4K render is asked to add to a draft, in the style's own terms, such as "finer brushstrokes".
 
-A book may override the style's settings in its `book.yaml`: `art.model`, `art.paper` (a path inside the book), and `colors.paper`.
+A book may override the style's settings in its `book.yaml`: `art.paper` (a path inside the book) and `colors.paper`.
+
+## The image models
+
+A style does not name a model. The models are in [image-models.yaml](../image-models.yaml) at the root, for every style and book ([ADR 0031](../docs/adrs/0031-image-models-in-one-file.md)):
+
+| Key | Used by | Now |
+|---|---|---|
+| `quality-model` | `finalize`, which paints what is printed | `google/gemini-nano-banana-2.1` |
+| `draft-model` | `page`, which paints drafts | `meta/muse-image` |
+| `compare-models` | `compare` and `bench`, without `--models` | eleven models |
+
+A style that needs another model sets `model` (for the quality model) or `draft_model` in its `style.yaml`. A book sets `art.model` or `art.draft_model` in its `book.yaml`. The book's wins, then the style's, then the file. None does today.
 
 ## Changing a style
 
@@ -55,7 +67,7 @@ A change reaches every book that uses the style: its words at the next drawing, 
 
 1. Copy an existing folder to `styles/<new-name>/`.
 2. Rewrite `style.txt`: the technique, the surface, what the pictures must not look like, and the rules every picture keeps (no text, five fingers). Keep a `{subject}` line. Leave out characters and palette: they belong to the book.
-3. Set the model, the paper colour, and `detail` in `style.yaml`. Make a paper sheet from a first master with `python3 -m factory.art paper`, then move it into the style folder.
+3. Set the paper colour and `detail` in `style.yaml`. Make a paper sheet from a first master with `python3 -m factory.art paper`, then move it into the style folder.
 4. If no book's character sheet shows the style, put one picture in the style, with no book's characters in it, in `references/` and list it in `style.yaml`.
 5. Add a row to the table above.
 

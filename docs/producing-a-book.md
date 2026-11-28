@@ -65,7 +65,7 @@ books/<book>/
 
 Build outputs and art candidates go to `build/<book>/`, which is not tracked.
 
-The painting style is not in the book folder. A book names a shared style in `book.yaml` as `art.style`, and the style's folder under [styles/](../styles/README.md) holds the painting technique in words, the paper sheet, the paper colour, and the image model ([ADR 0028](adrs/0028-art-styles-shared-across-books.md)). For a new book, pick a style there, or add one, before writing `art/subject.txt`.
+The painting style is not in the book folder. A book names a shared style in `book.yaml` as `art.style`, and the style's folder under [styles/](../styles/README.md) holds the painting technique in words, the paper sheet, and the paper colour ([ADR 0028](adrs/0028-art-styles-shared-across-books.md)). The image models are in [image-models.yaml](../image-models.yaml) at the root, for every style and book ([ADR 0031](adrs/0031-image-models-in-one-file.md)): `draft-model` paints the drafts of step 2 and `quality-model` paints the 4K render of step 3. For a new book, pick a style there, or add one, before writing `art/subject.txt`.
 
 ## The loop
 
@@ -116,9 +116,9 @@ python3 -m factory.art compare <book> lessons/<slug>:trick
 python3 -m factory.art compare <book> <name> --prompt-file <file> --models <model> <model> --seed 7
 ```
 
-The first form sends the page's prompt and references, as `page` builds them. The second sends a text file as the whole prompt. Without `--models` the models are the `COMPARE_MODELS` list in `factory/art.py`. Each model gets the same prompt, references, aspect ratio, and seed, as far as it accepts them. A seed is sent only to a model that takes one, and the report says which did. On 2026-11-28 five of the eleven default models took a seed: the Flux models, except `flux-3-image`. A model that takes fewer references gets the first ones it has room for, and a model that would refuse the request is left out while the others run. An OpenAI model is sent quality `high` unless `--quality` says otherwise.
+The first form sends the page's prompt and references, as `page` builds them. The second sends a text file as the whole prompt. Without `--models` the models are the `compare-models` list in [image-models.yaml](../image-models.yaml). Each model gets the same prompt, references, aspect ratio, and seed, as far as it accepts them. A seed is sent only to a model that takes one, and the report says which did. On 2026-11-28 five of the eleven default models took a seed: the Flux models, except `flux-3-image`. A model that takes fewer references gets the first ones it has room for, and a model that would refuse the request is left out while the others run. An OpenAI model is sent quality `high` unless `--quality` says otherwise.
 
-The images, the prompt, and a labelled `sheet.jpg` that shows them side by side are written to `build/<book>/art/<name>/compare/<run>-seed<seed>/`. Every image is counted against the budget and logged, like a draft. A picture from another model is a comparison, not a draft of the book: a master is painted with the model of the book's style.
+The images, the prompt, and a labelled `sheet.jpg` that shows them side by side are written to `build/<book>/art/<name>/compare/<run>-seed<seed>/`. Every image is counted against the budget and logged, like a draft. A picture from `compare` is a comparison, not a draft of the book: a draft is painted with the draft model, and a master with the quality model.
 
 `compare` is a quick look at one page. To find out which model or which wording is better, with several prompts, scores, and a written result, use the `benchmark-images` skill in [.claude/skills/benchmark-images/](../.claude/skills/benchmark-images/SKILL.md). Its pictures are logged in [benchmarks/](../benchmarks/README.md) and count against no book's budget ([ADR 0030](adrs/0030-image-benchmarks-with-their-own-cases-and-ledger.md)).
 
@@ -128,7 +128,7 @@ The images, the prompt, and a labelled `sheet.jpg` that shows them side by side 
 python3 -m factory.art finalize <book> lessons/<slug>:trick build/<book>/art/lessons/<slug>/trick/<draft>.png
 ```
 
-The 4K image is a new painting that follows the draft. Measure its text area with `clear` and review it again, at full size around hands and faces, and wherever the lesson counts or orders things.
+The 4K image is a new painting that follows the draft. It is painted by the quality model, which is not the model that painted the draft, so expect the hand to change as well as the detail. Measure its text area with `clear` and review it again, at full size around hands and faces, and wherever the lesson counts or orders things.
 
 The render sometimes finishes what the draft left open. A tree trunk that faded out below the headline can come back as a whole trunk. See `--fade-top` under step 4.
 

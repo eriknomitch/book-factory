@@ -1,0 +1,28 @@
+# The image models of the factory, in one place (ADR 0031). factory/style.py reads this file,
+# and nothing else in the repository names a default model.
+#
+# Changing a line here reaches every style and every book that does not override it.
+# The owner decides these (AGENTS.md); an agent recommends, with a benchmark.
+#
+# To see what a model accepts and costs: python3 -m factory.art model <id>
+
+# Paints what is printed: `finalize` renders an approved draft at 4K with it.
+# Also the default of `generate` and `model`. A style's `model` or a book's `art.model` wins.
+quality-model: google/gemini-nano-banana-2.1
+
+# Paints drafts: `page` uses it. A style's `draft_model` or a book's `art.draft_model` wins.
+draft-model: meta/muse-image
+
+# What `compare` and `bench` run a prompt on when no --models are given. The owner's list, 2026-11-28.
+compare-models:
+  - openai/gpt-image-2.5-sunburst
+  - google/gemini-2.5-flash-image
+  - google/gemini-nano-banana-2.1
+  - google/gemini-3.1-flash-image
+  - meta/muse-image
+  - black-forest-labs/flux.2-pro
+  - black-forest-labs/flux.2-klein-4b
+  - black-forest-labs/flux.2-max
+  - black-forest-labs/flux.2-flex
+  - black-forest-labs/flux-3-image-klein
+  - black-forest-labs/flux-3-image
