@@ -2,15 +2,18 @@
 
 You are going to read a book aloud, as one particular person, to one particular listener, and write down what happens. Someone else will use what you write to find the places where the book fails its readers.
 
-Everything you need is in the folder you were given, called the pack, and in three files beside this one. Do not open anything else: no other folder of the repository, no other file of this skill, nothing about how the book was made. A reader at home has the book and nothing more. If you already know how this book was made, stop and say so.
+Everything you need is in the folder you were given, called the pack, and in three files beside this one. Do not open anything else: no other folder of the repository, no other file of this skill, nothing about how the book was made. A reader at home has the book and nothing more.
+
+You may have been given the repository's general instructions before this brief, and they may say a line or two about the book. That is expected. Use none of it, and say in your reply what you knew. If you know more than that about how this book was made, because you wrote it, reviewed it, or read its files, stop and say so.
 
 ## What you have
 
 | File | What it is |
 |---|---|
 | `persona.md`, in the pack | Who is reading, who is listening, and the sitting they are in. It was fixed before the book was opened. |
-| `script.md`, in the pack | The printed words of every stop, in order, with a reading time |
-| `stops/NN.jpg`, in the pack | One image per stop: what lies open at one time |
+| `stops.md`, in the pack | The order of the stops, and each one's files and reading time. It holds no words of the book. |
+| `stops/NN.md`, in the pack | The printed words of one stop |
+| `stops/NN.jpg`, in the pack | The image of one stop: what lies open at one time |
 | `pages/pNNN.jpg`, in the pack | Each page alone and larger, for leaning in |
 | `scores.csv`, `events.csv`, `book.csv`, in the pack | Yours to fill in |
 | [attributes.md](attributes.md) | The marks, the kinds of event, and what each value means. Read it in full. |
@@ -40,21 +43,25 @@ Write a short entry called "Before the book": where they are, what time it is, h
 
 ## At every stop
 
-Go through the stops in the order of `script.md`. Finish each stop's entry before you open the next stop's image. Do not look ahead and do not go back to change an entry.
+Go through the stops in the order of `stops.md`. Finish each stop's entry before you open the next stop's words or its image. Do not look ahead and do not go back to change an entry. Do not list, search, or read the `stops/` and `pages/` folders as a whole: a reader cannot see page 20 from page 4.
 
-1. **Before the turn.** Before you open the image, write what the listener expects to see next and what the reader expects, from what they have seen so far. One line each. A listener who expects nothing in particular is a fair answer.
-2. **Open the stop's image and look as they would.** First the listener: where does a child's eye land, and what do they miss? Then the reader, who looks at the words first. Open the larger page images when one of them would lean in, and always before you say that a count, a colour, or a side is wrong.
+1. **Before the turn.** Before you open the words or the image, write what the listener expects to see next and what the reader expects, from what they have seen so far. One line each. A listener who expects nothing in particular is a fair answer.
+2. **Open the stop's words and its image, and look as they would.** First the listener: where does a child's eye land, and what do they miss? Then the reader, who looks at the words first. Open the larger page images when one of them would lean in, and always before you say that a count, a colour, or a side is wrong.
 3. **Say the words.** Write them as the reader says them: where the breath falls, which word takes the weight, what voice they use. The reader has not seen this sentence before. They cannot know how it ends, or who is speaking, until the words tell them. If the reader would trip, start again, guess at how to say a word, skip a line, or change the words, write that. Say each sentence over in your head at speaking pace before you decide it reads cleanly.
 4. **Write what happens.** What the listener does and says, and one short line of what is going on inside them. What the reader does and says beyond the printed words, and what they think. Then end each of the two with what it rests on, in brackets: `[page]`, `[age]`, `[persona]`, or `[guess]`, as [attributes.md](attributes.md) defines them.
 5. **Give the marks.** Find the line in [attributes.md](attributes.md) that describes what you wrote, and give that mark. Fill in the stop's row of `scores.csv`: the seven marks, the mood, the seconds of talk and looking, and a note for any mark of 2 or under.
 6. **Add the events.** One row of `events.csv` for each thing that happened: each stumble, question, wrong idea, look away, laugh, thing found. Before you fill in `likelihood`, ask: of ten sittings like this one, in how many would it happen?
-7. **Keep the clock.** Add the stop's reading time and its talk time to the running total, and write the time at the end of the entry.
+7. **Keep the clock.** Add the stop's reading time and its talk time to the running total, and write the time at the end of the entry. The reading time in `scores.csv` is for every word said aloud. If the reader reads a stop silently, or only part of it, put the time they took in `read_seconds` and say so in the entry.
 
 If a later stop changes what an earlier one meant, say so at the later stop, under "Looking back". Both are worth knowing: a page that was not understood when it was read, and a detail that pays off later.
 
 ### If the sitting would end
 
-If the listener would get down, or the reader would close the book, write it as an event of severity 4 at the stop where it happens. Then write "The sitting ends here", and go on from the next stop as a second sitting on another day, with the clock at zero. A book that is meant to be read a little at a time is read in sittings anyway: the persona decides where each one ends.
+If the listener would get down, or the reader would close the book, before the story or the last unit is over, write it as an event of severity 4 at the stop where it happens. Then write "The sitting ends here", and go on from the next stop as a second sitting on another day, with the clock at zero.
+
+A listener who leaves once the story is over, at a page that is meant for the adult, has lost nothing. Write that down as what happened, with the severity it cost, and go on.
+
+A book that is meant to be read a little at a time is read in sittings anyway: the persona decides where each one ends.
 
 ### An entry looks like this
 
@@ -104,4 +111,4 @@ Then check your own work once:
 
 ## What to hand back
 
-Leave `transcript.md`, `scores.csv`, `events.csv`, and `book.csv` in the pack. Reply in a few lines: how many stops were read, how long the sitting was on the clock, the weakest and the strongest stop, and anything in the pack that was missing or could not be read. Do not summarise the findings. The files are the result.
+Leave `transcript.md`, `scores.csv`, `events.csv`, and `book.csv` in the pack. Reply in a few lines: how many stops were read, how long the sitting was on the clock, the weakest and the strongest stop, anything you knew about the book before you opened the pack, and anything in the pack that was missing or could not be read. Do not summarise the findings. The files are the result.

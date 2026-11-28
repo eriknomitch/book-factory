@@ -191,7 +191,8 @@ def one(folder: Path) -> None:
         print("\nNo sag: attention is never 3 or under for two stops in a row.")
 
     print("\n### The peak and the end\n")
-    body = [r for r in scores if r["section"] == "body"] or scores
+    # the reader may rename the body's stops into the parts they felt the book had, so the body is what is left
+    body = [r for r in scores if r["section"] not in ("cover", "front", "back")] or scores
 
     def listener(r):
         return mean(r[m] for m in LISTENER_MARKS)

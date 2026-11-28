@@ -64,4 +64,18 @@ A book is read through with the skill in [.claude/skills/read-aloud/](../../.cla
 
 ## Verification
 
-Filled in on 2026-11-28, after the skill was run. See the last section of this record's text below for what was run and what was not.
+Run on 2026-11-28.
+
+- `reading_pack.py` made a pack for each book: 19 stops for Erik Mooves In and 36 for Helpful Little Tricks. The cover crops and the single first and last pages were looked at. With `--pdf` it made a pack of 17 stops from a built interior PDF.
+- `sound_check.py` ran on both books. `cast.py` drew one card and a panel of three. `tally.py` refused an unfinished pack and listed what was missing, and printed its tables for a finished reading and, with made-up marks, for a panel of three.
+- The skill was run once from start to finish, on Erik Mooves In, with a parent and a child of four. The reader was a fresh agent that did not write the skill and was given only the brief's two lines. It read all 19 stops in about 15 minutes and wrote a transcript, the marks, and 66 events. The [report](../../books/erik-mooves-in/readings/2026-11-28-parent-child-4/report.md) is filed.
+- Every prediction of that reading that rested on a page was looked for on the page by the stage manager. Each was there. One was a fault the makers had already listed and the reader had not seen listed. Three were faults in the pictures that nobody had listed.
+- The run changed the skill in four ways, listed at the end of that report: each stop's words are now in a file of their own, the brief expects the reader to have seen `AGENTS.md`, a listener who leaves after the story is over is no longer a severity 4, and `tally.py` no longer mistakes the back cover for the end of the story.
+
+Not run:
+
+- No reading has been set against a person reading a book to a child. The method's error is unknown, and `calibration.md` is empty.
+- No panel of three real readings was run. `tally.py`'s panel tables were tested on made-up marks only.
+- The skill was not run on Helpful Little Tricks, on a group, on a child reading alone, or on an adult choosing a book. Those kinds of reader are described in the skill and have not been tried.
+- The reader in the trial worked from the pack as it was before the four changes. The changed brief and pack have not been through a reading.
+- `python3 -m factory.build` passed for both books on the same day: 259 checks and 853 checks, none failing. Nothing in `factory/` was changed.

@@ -80,7 +80,7 @@ python3 -m factory.build <book>
 python3 S/reading_pack.py <book> <pack dir> --wpm <pace>
 ```
 
-Put the pack in a scratch folder, not in the book. It holds one image per stop, each page alone and larger, the printed words of every stop with a reading time, and the three empty files the reader fills in. A stop is what lies open at one time: the front cover, page 1, each pair of facing pages, the back cover.
+Put the pack in a scratch folder, not in the book. It holds one image per stop, each page alone and larger, the printed words of each stop in a file of its own with a reading time, and the three empty files the reader fills in. A stop is what lies open at one time: the front cover, page 1, each pair of facing pages, the back cover.
 
 The pack leaves out everything a reader at home would not have. Do not add to it.
 
@@ -95,6 +95,8 @@ Start a fresh agent for each reading and give it this, with the paths filled in 
 > Read `.claude/skills/read-aloud/references/reader-brief.md` and follow it exactly. Your pack is `<pack dir>`. Do not open any other folder of this repository.
 
 Do not describe the book. Do not say who made it, what you think of it, or what you want to learn. Do not paste the persona into the message: it is in the pack. For a panel, start the readers at the same time, and give none of them another's pack.
+
+An agent started in this repository is given `AGENTS.md`, which says a line or two about each book. The brief tells the reader to use none of it and to say what it knew. Put what it says it knew in the report.
 
 The reader writes `transcript.md` in the pack and fills in `scores.csv`, `events.csv`, and `book.csv`. The brief tells it to:
 
@@ -120,7 +122,7 @@ Then read the whole transcript, and check four things:
 |---|---|
 | Every mark has a behaviour behind it in that stop's entry | Lower or raise the mark to the anchor the entry supports. List each change in the report. |
 | The listener speaks and thinks like a child of that age ([references/listeners-by-age.md](references/listeners-by-age.md)) | Strike the line and anything that rests on it. If it happens at many stops, the reading is not usable: run it again with a fresh reader. |
-| The reader stayed inside the pack | If the transcript knows something the pages do not show, the reading was not cold. Run it again. |
+| The reader stayed inside the pack | If the transcript knows something the pages do not show, beyond the line or two in `AGENTS.md`, the reading was not cold. Run it again. |
 | Each stop's entry was written before the next was opened | A prediction that fits the next page too well, at every stop, is a sign that it was not. Say so in the report. |
 
 Do not improve the transcript. It is the record. Corrections go in the report, with the reason.
@@ -190,6 +192,7 @@ Say this in every report, in the terms of that reading. Each line rests on the [
 - **One reader finds part of what is there.** Single human evaluators found about a third of the problems in an interface, and two evaluators often agree on less than half (3a, 4e, 4f). A panel finds more. Three readers that are the same model are not three independent people (12a, 12c), so a problem that all three found is likely real, and a problem that one found is not thereby wrong.
 - **It leans kind.** Simulated users like most things and care about everything (13a). The tally warns when the marks are all high. A report with no severe problem says less than it seems to.
 - **A first reading is not the fifth.** The look ahead to the fifth reading is a prediction about a prediction. Children ask for the same book again and learn more from it each time (7c, 7d), and what wears on an adult shows only with real repetition.
+- **Cold, with one leak.** The reader has not seen the manuscript, the picture briefs, or the alt text. It has seen `AGENTS.md`, as every agent here has, so it knows a book's page count and state before it opens the cover. A reader at home knows neither.
 - **Another day, another reading.** The same request can give a different result when the model or the wording changes (12b). The seed fixes the draw, not the reader. Do not compare two readings as if one book had been measured twice.
 - **Severity from one reader is rough.** One evaluator's severity ratings are not reliable by themselves (4c). Rank by what rests on the page first.
 

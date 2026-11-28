@@ -10,15 +10,17 @@ the built PDFs, so it shows the pages as they print.
 
 It writes to OUT_DIR:
 
+    stops.md                    the order of the stops, with each one's files and reading time, and no words
     stops/00.jpg, 01.jpg, ...   one image per stop, as it lies open
+    stops/00.md, 01.md, ...     the printed words of that stop, with a word count and a reading time
     pages/p001.jpg, ...         each page alone and larger, for leaning in
-    script.md                   the printed words of every stop, in order, with a word count and a reading time
     scores.csv                  one row per stop, the marks left empty for the reader
     events.csv                  the header only: the reader adds a row for each thing that happens
     book.csv                    one row per mark for the whole book, left empty
 
 The pack holds only what a reader sees. It leaves out the alt text, the picture briefs, the prompts,
-and the manuscript, so that a reader who is given the pack alone meets the book cold.
+and the manuscript, so that a reader who is given the pack alone meets the book cold. Each stop's
+words are in a file of their own, so that a reader does not see the words of a page before turning to it.
 
 --wpm is the pace of the reading in words a minute, taken from the persona. --pdf makes a pack from
 any PDF, one page of the PDF per page of the book, for a book that is not in books/. --single makes
@@ -173,10 +175,12 @@ def main() -> None:
         for p in pages:
             p["file"] = f"pages/p{p['number']:03}.jpg"
             p["image"].save(out / p["file"], "JPEG", quality=88)
-        script = [f"# Reading script: {title}", "",
-                  f"Each stop is what lies open at one time. Open one stop's image, read its words aloud, and finish "
-                  f"its entry in the transcript before opening the next. Reading times are for {a.wpm} words a minute, "
-                  f"and at least {PAGE_FLOOR} seconds for a page with any words, with no talk. Small print is not counted.", ""]
+        index = [f"# Stops: {title}", "",
+                 f"Each stop is what lies open at one time. Go down this list in order. At each stop open its words "
+                 f"and its image, and finish its entry in the transcript before opening anything of the next stop. "
+                 f"Reading times are for {a.wpm} words a minute, and at least {PAGE_FLOOR} seconds for a page with "
+                 f"any words, with no talk. Small print is not counted.", "",
+                 "| Stop | What lies open | Words | Image | Closer | Aloud |", "|---|---|---|---|---|---|"]
         rows, total_words, total_seconds = [], 0, 0
         for n, stop in enumerate(stops):
             image = f"stops/{n:02}.jpg"
@@ -195,28 +199,29 @@ def main() -> None:
             # a page with any words costs about 7 seconds, however few they are (research note, fact 10.4)
             seconds = round(sum(max(PAGE_FLOOR, n / a.wpm * 60) for n in per_page if n))
             total_seconds += seconds
-            script += [f"## Stop {n}: {where}", "", f"Image: `{image}`" + ("" if cover else
-                       ". Closer: " + ", ".join(f"`{p['file']}`" for p in stop)),
-                       f"Words: {count}. About {seconds} seconds aloud." if count else "No words to read aloud.", ""]
+            closer = "" if cover else ", ".join(f"`{p['file']}`" for p in stop)
+            index.append(f"| {n} | {where} | `stops/{n:02}.md` | `{image}` | {closer} | {count} words, {seconds} s |")
+            text = [f"# Stop {n}: {where}", "",
+                    f"Words: {count}. About {seconds} seconds aloud." if count else "No words to read aloud.", ""]
             for p in stop:
                 if not cover and len(stop) > 1:
-                    script += [f"Page {p['number']} ({'right' if p['number'] % 2 else 'left'})", ""]
+                    text += [f"Page {p['number']} ({'right' if p['number'] % 2 else 'left'})", ""]
                 if not p["lines"]:
-                    script += ["(no words)", ""]
-                for kind, text in p["lines"]:
+                    text += ["(no words)", ""]
+                for kind, line in p["lines"]:
                     tag = {"big": "", "text": "", "picture": " (set on the picture)", "write-in": " (with a line to write on)",
                            "small": " (small print)"}[kind]
-                    script.append(f"> {'**' + text + '**' if kind == 'big' else text}{tag}  ")
-                script.append("")
+                    text.append(f"> {'**' + line + '**' if kind == 'big' else line}{tag}  ")
+                text.append("")
+            (out / f"stops/{n:02}.md").write_text("\n".join(text), encoding="utf-8")
             units = list(dict.fromkeys(p["unit"] for p in stop if p["unit"]))
             sections = [p["section"] for p in stop]
             section = "body" if "body" in sections else sections[0]   # a stop that holds a page of the book's body counts as body
             rows.append({"stop": n, "pages": pages_label, "unit": " + ".join(units), "section": section,
                          "words": count, "read_seconds": seconds})
-        script += ["## The whole book", "",
-                   f"{len(stops)} stops, {len(pages)} pages, {total_words} words to read aloud: "
-                   f"{clock(total_seconds)} at {a.wpm} words a minute, before any talk.", ""]
-        (out / "script.md").write_text("\n".join(script), encoding="utf-8")
+        index += ["", f"{len(stops)} stops, {len(pages)} pages, {total_words} words to read aloud: "
+                  f"{clock(total_seconds)} at {a.wpm} words a minute, before any talk.", ""]
+        (out / "stops.md").write_text("\n".join(index), encoding="utf-8")
 
         with (out / "scores.csv").open("w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=SCORE_COLUMNS, restval="")
@@ -232,7 +237,7 @@ def main() -> None:
         shutil.rmtree(tmp, ignore_errors=True)
     print(f"{out}: {len(stops)} stops, {len(pages)} pages, {total_words} words, "
           f"{clock(total_seconds)} aloud at {a.wpm} words a minute")
-    print(f"Read {out / 'script.md'} beside the images in {out / 'stops'}, one stop at a time.")
+    print(f"The order is in {out / 'stops.md'}. Each stop's words and image are in {out / 'stops'}.")
 
 
 if __name__ == "__main__":

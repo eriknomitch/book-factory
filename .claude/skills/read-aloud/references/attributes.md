@@ -124,7 +124,8 @@ The person reading is a reader of the book as well. Whether they will pick it up
 | `mood` | The listener's feeling at this stop, in a word or two: curious, giggly, worried, bored, sleepy, cross. Always filled in. |
 | `talk_seconds` | The time at this stop beyond saying the words: looking, pointing, questions and answers, the reader's own remarks, an interruption. A whole number, 0 for none. A look around a busy picture is 5 to 15 seconds. A question and its answer is about 10. |
 | `note` | What was seen, in a few words, for any mark of 2 or under. Useful for any mark. |
-| `section` | Filled in by the pack as cover, front, body, or back. The reader may rename the body's stops into the parts they felt the book had, such as arrival, trouble, home. The tally groups by this column. |
+| `section` | Filled in by the pack as cover, front, body, or back. The reader may rename the body's stops into the parts they felt the book had, such as arrival, trouble, home, and leaves cover, front, and back as they are. The tally groups by this column. |
+| `read_seconds` | Filled in by the pack for every word said aloud. The reader changes it only where a stop was read silently or in part. |
 
 ## Events
 

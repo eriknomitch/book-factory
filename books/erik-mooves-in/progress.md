@@ -4,7 +4,7 @@ The working log for this book. Newest entry first. An agent starting a session r
 
 ## Where it stands
 
-Last updated: 2026-11-24.
+Last updated: 2026-11-28.
 
 | | |
 |---|---|
@@ -24,7 +24,7 @@ The book is not publishable yet. Every check passes, but no printer, store, or r
 
 ## Next
 
-1. The owner looks through the previews and says what to change. A picture costs about US$0.17 to paint again.
+1. The owner looks through the previews and says what to change. A picture costs about US$0.17 to paint again. A [mock reading](readings/2026-11-28-parent-child-4/report.md) of 2026-11-28 predicts where a parent and a child of four have trouble, proposes four changes, and asks five questions. It is a prediction by an agent, not a reading.
 2. A reader who speaks Gujarati reads the text and page 32.
 3. The owner completes `owner` in [book.yaml](book.yaml) if "2027" alone is not the copyright notice wanted, and decides whether the title stays.
 4. Review the book from the top down with the `review-book` skill. It has not been reviewed as a whole: each page was reviewed as it was made.
@@ -41,7 +41,8 @@ The book is not publishable yet. Every check passes, but no printer, store, or r
 | The back cover text | Written by an agent ([ADR 0027](../../docs/adrs/0027-cover-for-erik-mooves-in.md)) |
 | The rest of the legal text, and a dedication if wanted | Page 2 prints "2027" and nothing else of the owner's. A line about the AI-made illustrations belongs here ([ADR 0015](../../docs/adrs/0015-declare-ai-generated-artwork.md)). Its wording is the owner's. |
 | Whether the title stays | "Erik Mooves In" is a working title. Whether another book has it was not checked. |
-| A read-aloud with a child | No person has read the book |
+| A read-aloud with a child | No person has read the book. A [mock reading](readings/2026-11-28-parent-child-4/report.md) by an agent does not count. Its report ends with sixteen things to watch for when a person does read it. |
+| Answers to the five questions of the mock reading | Each touches something the owner's brief settled: how page 23 shows that Erik is sad, the word "adopted" on page 4, the line on page 3, whose words "ben" and "bhai" are, and whether page 32 names the shrine |
 | ISBNs, prices, and cover finish | As for the first book |
 | The declarations of AI-generated artwork | Made by the owner when uploading. [ADR 0015](../../docs/adrs/0015-declare-ai-generated-artwork.md) says what to answer. |
 | Uploading, the printed proof, and the decision that the book is finished | Only the owner can do these |
@@ -52,7 +53,10 @@ Known faults an agent chose to leave. Each is small, and each is a reason to pai
 | Page | What |
 |---|---|
 | 5 and 29 | Hiral's yellow sneakers have laces. On the character sheet they are not described, and on the cover's back they are the same shoes. Erik's green shoes have two straps on some pages and one on others. |
+| 12 and 13 | A rotli lies on Erik's plate on page 12, and on both plates on page 13, where the words say the cow got the first one. Seen in the mock reading of 2026-11-28. |
 | 13 | Pappa has no kitchen towel on his shoulder. He is sitting at the table. |
+| 16 and 17, 30 and 31 | The bed turns round between the two pages of each night spread: the pillow is at the left on pages 16 and 31 and at the right on pages 17 and 30. The rug changes as well. Seen in the mock reading of 2026-11-28. |
+| 21 | Neither rotli in the picture is shaped like a sock or is round: Pappa and Erik each hold a torn piece. The mock reading predicts that a child looks for the sock. |
 | 17 | Erik's shoes stand beside his bag. On page 16 they sit on top of it. |
 | 19 | Moomis's tail shows beside her shoulder, above the table |
 | 21 | The step stool stands in front of Erik, not under him |
@@ -98,6 +102,17 @@ Smaller choices, not worth an ADR each. Those about the story are in the table a
 | The type on page 32 is 17 pt | At 14 pt the page was half empty |
 
 ## Log
+
+### 2026-11-28: a mock reading by a parent and a child of four
+
+The book was read with the new `read-aloud` skill ([ADR 0033](../../docs/adrs/0033-a-simulated-reading-by-a-persona.md)). An agent that had not seen the manuscript or the picture briefs read it aloud as a parent to a tired child of four, one opening at a time, and predicted what both of them did. The files are in [readings/2026-11-28-parent-child-4/](readings/2026-11-28-parent-child-4/report.md). Nothing in the book was changed.
+
+- The story took 8 minutes 20 seconds on the reading's clock, of the ten the two had.
+- 26 predicted problems, none above severity 2. The three that matter most: the adult guesses at "Hiral", "dal", "rotli", and "bhai" and finds page 32 too late. The child looks for the sock on page 21 and it is not there. The child takes page 23 for hide and seek.
+- 40 good moments. The strongest are the cow's face on page 8 and the four red boots on page 29.
+- Every prediction that rests on a page was looked for on the page, and each was there. Three were new faults in the pictures and are now in the table above.
+- The report proposes four changes, three of which cost no artwork, and asks the owner five questions. None was carried out.
+- It is one reading by one agent, and no child was observed.
 
 ### 2026-11-28: the painting style moved to a shared style
 

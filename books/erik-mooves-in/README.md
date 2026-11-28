@@ -47,3 +47,4 @@ Helpful Little Tricks is thirty lessons that can be read in any order. This book
 | [fonts/](fonts/README.md) | Fredoka and its license |
 | [research/](research/2026-11-24-gujarati-words-and-customs.md) | What was checked about the words, the customs, and the cow |
 | `previews/` | Small images of every spread, rebuilt by each build |
+| [readings/](readings/README.md) | Mock read-throughs of the book by a persona, made by an agent with the `read-aloud` skill. Predictions, not readings by a person. |
