@@ -36,6 +36,7 @@ One file per decision. A record states the context, the decision, and the conseq
 | [0028](0028-art-styles-shared-across-books.md) | Art styles shared across books | Accepted | 2026-11-28 |
 | [0029](0029-three-more-art-styles.md) | Three more art styles: cut-paper collage, gouache, block print | Accepted | 2026-11-28 |
 | [0030](0030-image-benchmarks-with-their-own-cases-and-ledger.md) | Image benchmarks with their own cases and ledger, scored blind | Accepted | 2026-11-28 |
+| [0031](0031-image-models-in-one-file.md) | Image models in one file, with a draft model and a quality model | Accepted | 2026-11-28 |
 
 ## Statuses
 

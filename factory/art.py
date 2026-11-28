@@ -12,9 +12,13 @@ Usage:
         The prompt is the book's art style (styles/<name>/style.txt, with the book's
         art/subject.txt in its place), then the page's own prompt, then the book's
         art/layout.txt. The references are the book's, then the style's.
+        The model is the draft model: `draft-model` in image-models.yaml, unless
+        the book or its style sets another.
     python3 -m factory.art finalize BOOK TARGET DRAFT [--resolution 4K]
         Re-render an approved low-resolution draft at print resolution, keeping
         its composition. Review the result again: it is a new painting.
+        The model is the quality model: `quality-model` in image-models.yaml,
+        unless the book or its style sets another.
     python3 -m factory.art generate BOOK NAME --prompt-file FILE [--ref IMG ...]
         [--model ID] [--resolution 1K|2K|4K] [--aspect 1:1] [--count N]
     python3 -m factory.art compare BOOK TARGET [--models ID ...] [--seed N] [--resolution 1K|2K|4K] [--quality Q]
@@ -23,7 +27,7 @@ Usage:
         prompt and references are the page's, as `page` builds them. Each model is sent
         the same prompt, references, aspect ratio and seed, as far as it accepts them:
         a seed goes only to models that take one, and the report says which did.
-        Without --models the models are COMPARE_MODELS below. The images and a labelled
+        Without --models the models are `compare-models` in image-models.yaml. The images and a labelled
         sheet.jpg go to build/BOOK/art/NAME/compare/NN-seedN/. Every image is counted
         against the budget and logged like any other.
     python3 -m factory.art bench NAME [--cases ID ...] [--style STYLE | --book BOOK [--pages TARGET ...]]
@@ -58,6 +62,7 @@ Usage:
     python3 -m factory.art model [ID]
         What an image model accepts and what it costs, per provider. Needs no key
         and spends nothing. The same lookup decides what each request sends.
+        Without an ID, the quality model.
 """
 from __future__ import annotations
 
@@ -78,25 +83,13 @@ import requests
 import yaml
 from PIL import Image
 
-from .style import load_config, style_text
+from .style import image_models, load_config, style_text
 
 REPO = Path(__file__).resolve().parent.parent
 API = "https://openrouter.ai/api/v1/images"
-DEFAULT_MODEL = "google/gemini-nano-banana-2.1"
-# What `compare` runs a prompt on when no --models are given. The owner's list, 2026-11-28.
-COMPARE_MODELS = [
-    "openai/gpt-image-2.5-sunburst",
-    "google/gemini-2.5-flash-image",
-    "google/gemini-nano-banana-2.1",
-    "google/gemini-3.1-flash-image",
-    "meta/muse-image",
-    "black-forest-labs/flux.2-pro",
-    "black-forest-labs/flux.2-klein-4b",
-    "black-forest-labs/flux.2-max",
-    "black-forest-labs/flux.2-flex",
-    "black-forest-labs/flux-3-image-klein",
-    "black-forest-labs/flux-3-image",
-]
+# The models are in image-models.yaml at the root, for every style and book (ADR 0031).
+DEFAULT_MODEL = image_models()["quality-model"]
+COMPARE_MODELS = image_models()["compare-models"]
 LEDGER_FIELDS = ["date", "model", "resolution", "cost_usd", "purpose", "output"]
 # Benchmarks belong to the factory, not to a book: their cases, their ledger, and their written-up runs.
 BENCH = REPO / "benchmarks"
@@ -258,7 +251,7 @@ def page_request(book: str, target: str) -> tuple[str, str, list[str], dict]:
 
 def cmd_page(a) -> None:
     name, a.prompt_text, a.ref, cfg = page_request(a.book, a.target)
-    a.name, a.model, a.aspect, a.quality = name, a.model or cfg["model"], "1:1", None
+    a.name, a.model, a.aspect, a.quality = name, a.model or cfg["draft_model"], "1:1", None
     cmd_generate(a)
 
 

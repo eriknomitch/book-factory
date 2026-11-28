@@ -23,7 +23,7 @@ There are three kinds of run. If the request does not make the kind clear, ask t
 Then settle these, from the request or by asking once, all together:
 
 - **The style, or the book.** A style in `styles/` uses the benchmark's own child. A book uses its characters, palette, and references.
-- **The models**, for a run of models. Without a list they are `COMPARE_MODELS` in `factory/art.py`.
+- **The models**, for a run of models. Without a list they are `compare-models` in [image-models.yaml](../../../image-models.yaml).
 - **The prompts.** The fixed cases in [benchmarks/cases.yaml](../../../benchmarks/cases.yaml), some of them, real pages of a book, or all three.
 - **How many pictures of each.** One picture is one sample. See "How much a run can tell" below.
 
@@ -118,7 +118,7 @@ The scorecard ends with a recommendation and what it rests on. It does not end w
 
 Send the owner the ranking table, the recommendation in two or three sentences, and the sheets. Say how many pictures each model had. Then stop.
 
-Do not change a style's `model`, a book's `art.model`, `COMPARE_MODELS`, or a style's text on the strength of a benchmark. The owner chose to decide these. When the owner has decided, the change is ordinary work: a style's model or text is changed as [styles/README.md](../../../styles/README.md) describes, with an ADR.
+Do not change `image-models.yaml` (the quality model, the draft model, the list for comparisons), a style's `model`, a book's `art.model`, or a style's text on the strength of a benchmark. The owner chose to decide these. When the owner has decided, the change is ordinary work: a model is changed in `image-models.yaml`, and a style's text is changed as [styles/README.md](../../../styles/README.md) describes, with an ADR.
 
 ## A test of outputs
 
@@ -150,6 +150,6 @@ Say this in every scorecard, in the terms of that run.
 - **Scoring from the sheet.** A tile on a sheet is 768 pixels high. A sixth finger is three pixels.
 - **Mirror-image mistakes.** Name each hand from the figure's body, not from the side of the picture. A child facing the reader has their left hand on the reader's right.
 - **Changing a fixed case.** Runs are compared over time through the cases. Add a case under a new id. Do not edit the prompt of one that a written-up run used.
-- **Calling a comparison a draft.** A picture from a benchmark is not a page of a book, whatever it scored. A master is painted with the model of the book's style.
+- **Calling a comparison a draft.** A picture from a benchmark is not a page of a book, whatever it scored. A master is painted with the quality model in `image-models.yaml`, unless the book or its style sets another.
 - **Running everything because there is no cap.** Start with the cases that bear on the question and the models that are in doubt. Widen the run when the first one leaves the question open.
 - **Ranking on price alone, or ignoring it.** A master costs one draft and one 4K render. Over a 32-page book the price difference between two models is a few dollars. Say what it comes to for a book, and let the pictures carry the argument.

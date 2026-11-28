@@ -28,7 +28,8 @@ The build exists and the first book has been through it from the first page to t
 |---|---|---|
 | [books/](books/) | One folder per book | Everything specific to a title: text, artwork, type, page order, open decisions, progress log, and book-specific research |
 | [factory/](factory/) | Factory | Build code, page templates, and printer profiles |
-| [styles/](styles/README.md) | Factory | Art styles that books share: the painting technique in words, the paper sheet and colour, the image model |
+| [styles/](styles/README.md) | Factory | Art styles that books share: the painting technique in words, the paper sheet and colour |
+| [image-models.yaml](image-models.yaml) | Factory | The image models: one for drafts, one for what is printed, and the list that comparisons and benchmarks run |
 | [benchmarks/](benchmarks/README.md) | Factory | Tests of image models and prompt wording: the fixed cases, the spend ledger, and the runs that were written up |
 | [docs/](docs/README.md) | Factory | Documentation index and conventions |
 | [docs/producing-a-book.md](docs/producing-a-book.md) | Factory | The runbook: the working loop, the artwork review checklist, and what the build checks |

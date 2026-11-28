@@ -30,7 +30,7 @@ previews b=book:
 
 # --- Artwork (only through factory.art, ADR 0010) -------------------------
 
-# Draft an illustration at 1K, e.g. `just draft lessons/<slug>:trick 2`
+# Draft an illustration at 1K with the draft model, e.g. `just draft lessons/<slug>:trick 2`
 draft target count="1" b=book:
     {{py}} -m factory.art page {{b}} {{target}} --count {{count}}
 
@@ -46,7 +46,7 @@ bench name *flags:
 clear target +images:
     {{py}} -m factory.art clear {{book}} {{target}} {{images}}
 
-# Re-render an approved draft at 4K
+# Re-render an approved draft at 4K with the quality model
 finalize target draft b=book:
     {{py}} -m factory.art finalize {{b}} {{target}} {{draft}}
 
@@ -58,7 +58,7 @@ promote candidate master *flags:
 spend b=book:
     {{py}} -m factory.art spend {{b}}
 
-# What an image model accepts and costs (default model if none given)
+# What an image model accepts and costs (the quality model if none given)
 model *m:
     {{py}} -m factory.art model {{m}}
 
