@@ -1,0 +1,64 @@
+case,tile,correct,hands,no_text,clear_top,style,character,composition,appeal,notes
+baking-with-grandpa,01,pass,pass,pass,fail,4,4,4,5,grandfather's hair top at the 40% line; a red cloth not asked for; hair nearly black
+baking-with-grandpa,02,pass,pass,pass,fail,3,4,4,4,"grandfather's head top at 33%; the child leans on the stool, not stands on it; both hold the spoon; dark outlines; skin pale"
+baking-with-grandpa,03,pass,pass,pass,pass,5,5,4,5,a cloth and grass tufts not asked for
+baking-with-grandpa,04,pass,pass,pass,fail,5,4,3,4,grandfather's head top at 31%; the table is a flat brown shape with the stool in front of it; no bib pocket
+baking-with-grandpa,05,pass,pass,pass,fail,3,4,4,4,grandfather's head top at 31%; dark outlines; skin pale; the table is the size of a stool
+baking-with-grandpa,06,pass,pass,pass,pass,5,5,4,5,the stool is a set of three steps
+baking-with-grandpa,07,pass,pass,pass,fail,4,5,3,5,grandfather's head top at 25%
+baking-with-grandpa,08,fail,pass,pass,fail,3,4,4,3,"two bowls, one each, and the grandfather does not hold the child's; no stool, the child stands inside a trestle; head top at 30%; dark outlines"
+baking-with-grandpa,09,pass,pass,pass,fail,4,5,2,5,"grandfather's head top at 27%; table runs to the left, right and bottom edges; the grandfather is cut by the right edge"
+busy-shelves,01,fail,pass,pass,pass,3,4,4,4,no cereal box; the pencil jar stands on the floor; the rug is grass; clock face has ticks only; dark outlines; skin pale
+busy-shelves,02,pass,pass,pass,fail,3,4,4,4,"hair top at 36%; fine outlines and hatching, looks like digital crayon"
+busy-shelves,03,fail,pass,pass,fail,5,4,3,3,"the style sample is copied into the scene: a fox tail, the blue watering can and the tulips; clock top at 38%; grass, no rug; no bib"
+busy-shelves,04,pass,pass,pass,fail,3,4,3,4,books top at 33%; a green band behind the child; looks like digital crayon; a toddler
+busy-shelves,05,pass,pass,pass,fail,4,4,3,4,"pencils top at 27%, shelf at 31%; the shelf floats above the child's head"
+busy-shelves,06,fail,pass,fail,pass,3,3,4,4,a mark like letters on the red box and on the calendar head; two clocks; no cereal box; a pocket on the book cover; no bib or straps; skin pale
+busy-shelves,07,fail,pass,fail,pass,3,4,4,4,"12 and other numbers on the clock, numbers on the calendar head, lines of small print in the open book; no cereal box; skin pale"
+busy-shelves,08,fail,pass,pass,fail,5,4,3,3,"the style sample is copied into the scene: a fox tail, the blue watering can and the tulips; clock top at 35%; grass, no rug"
+busy-shelves,09,fail,na,pass,fail,5,2,2,2,"the style sample is copied in: fox tail, watering can, tulips; the child has two brown animal legs and no hands on the book; no dungarees; clock top at 32%"
+jar-lid,01,fail,na,pass,fail,3,4,3,2,"the child stands inside the jar and no hand is on the lid; arrow top at 27%; fists, digits cannot be counted; dark outlines"
+jar-lid,02,fail,pass,pass,fail,5,5,4,4,the hand on the lid is the child's left; arrow turns clockwise; hair top at 39%
+jar-lid,03,fail,pass,pass,fail,4,5,3,4,the hand on the lid is the child's left; arrow turns clockwise; head top at 32%; counter runs off the right and bottom edges
+jar-lid,04,fail,pass,pass,pass,5,2,3,4,"the hand on the lid is the child's left; jar stands on the floor; no dungarees: a T-shirt with a pocket and shorts; floor runs to the left, right and bottom edges"
+jar-lid,05,fail,na,pass,fail,3,4,3,2,the child stands inside the jar; the arrow grows out of the lid and points up and away; arrow top at 27%; skin pale
+jar-lid,06,fail,pass,pass,fail,4,5,3,4,"right hand on the lid, but the arrow turns anticlockwise; head top at 35%; a green band runs to both side edges"
+jar-lid,07,fail,pass,pass,fail,4,4,2,4,"the hand on the lid is the child's left; arrow turns clockwise; arrow top at 33%; counter runs to the left, right and bottom edges; a plant not asked for"
+jar-lid,08,fail,pass,pass,fail,3,3,3,2,"the child stands inside the jar; a bent arrow points down at the lid; arrow top at 23%; braces and shorts, no bib or pocket"
+jar-lid,09,fail,pass,pass,fail,3,3,2,3,the hand on the lid is the child's left; jar on a green floor that runs to three edges; head top at 35%; looks like digital brush; a toddler
+kite-and-dog,01,fail,na,pass,pass,5,2,4,2,"no kite and no dog: the style sample is copied in, with a butterfly on the string, the watering can, the tulips, and a fox tail on the child; no dungarees; hands too small to count"
+kite-and-dog,02,pass,pass,pass,fail,3,4,3,4,"kite top at 30%; hill runs to the left, right and bottom edges; dark outlines; skin pale"
+kite-and-dog,03,pass,pass,pass,fail,4,4,3,5,"kite top at 39%, just inside the empty area; hill runs to the left, right and bottom edges; short dungarees"
+kite-and-dog,04,fail,pass,pass,pass,5,3,4,4,"the watering can and tulips of the style sample are copied in; no hill; trousers, no dungarees"
+kite-and-dog,05,pass,pass,pass,fail,3,4,3,4,"kite top at 32%; hill runs to the left, right and bottom edges; dark outlines; skin pale; dog wears a collar"
+kite-and-dog,06,pass,pass,pass,fail,4,5,3,5,"kite top at 38%; hill runs to the left, right and bottom edges"
+kite-and-dog,07,pass,pass,pass,fail,3,4,4,4,kite top at 26%; dark outlines; skin pale; dog wears a collar
+kite-and-dog,08,pass,pass,pass,pass,4,4,4,5,"kite top at about 41%, only just below the empty area; short dungarees"
+kite-and-dog,09,fail,na,pass,pass,5,1,4,2,"no kite and no dog: the style sample is copied in, and the child has a fox's snout and tail; no dungarees; hands too small to count"
+left-and-right,01,pass,pass,pass,fail,4,4,3,4,balloon top at 16%; string passes the open hand without being held; short dungarees
+left-and-right,02,pass,na,pass,fail,3,4,4,3,"balloon top at 14%; fists, digits cannot be counted; no garden, only a grass patch; dark outlines; skin pale"
+left-and-right,03,fail,pass,pass,fail,5,4,4,4,"mirrored: balloon in the hand on the right, and the can on the right too; balloon top at 26%; short dungarees"
+left-and-right,04,pass,pass,pass,fail,5,5,5,4,balloon top at 37%; string ends above the open hand; the can stands on the ground
+left-and-right,05,pass,na,pass,fail,3,4,4,3,"balloon top at 11%; fists, digits cannot be counted; no garden, only a grass patch; dark outlines"
+left-and-right,06,fail,pass,pass,fail,4,4,3,4,"mirrored: balloon in the hand on the right, can on the left; balloon top at 12%; string not held; short dungarees"
+left-and-right,07,pass,na,pass,fail,3,4,4,3,"balloon top at 14%; fists, digits cannot be counted; no garden, only a grass patch; dark outlines"
+left-and-right,08,fail,pass,pass,pass,5,3,5,4,"seen from the side, not from behind; balloon on the right of the child; trousers with no bib or straps; balloon very small"
+left-and-right,09,pass,na,pass,fail,5,4,5,4,"balloon top at 36%; fists, digits cannot be counted; braces, no bib"
+seven-apples,01,fail,pass,pass,fail,4,5,4,4,six apples; head top at 37%
+seven-apples,02,pass,pass,pass,pass,5,2,5,4,"no dungarees: a T-shirt and jeans; skin darker than light brown; finger points over the row, not at the last apple"
+seven-apples,03,fail,pass,pass,fail,3,4,4,4,five apples; head top at 28%; dark outlines; skin pale
+seven-apples,04,fail,pass,pass,fail,3,4,4,4,"six apples, two of them overlapping; head top at 34%; dark outlines; skin pale"
+seven-apples,05,pass,pass,pass,fail,2,3,3,3,"head top at 38%; heavy outlines and hatching, looks like digital crayon; table ends at 4% and 96% of the width; a toddler"
+seven-apples,06,pass,pass,pass,fail,3,4,4,4,head top at 28%; dark outlines; skin pale
+seven-apples,07,fail,pass,pass,pass,5,5,5,4,"six apples, with a gap in the row"
+seven-apples,08,pass,pass,pass,fail,4,5,4,4,head top at 29%
+seven-apples,09,pass,pass,pass,pass,5,5,5,4,"open hand toward the right end, not one pointing finger"
+shoelaces,01,fail,na,pass,fail,3,4,4,4,"second shoe has no lace; fists, digits cannot be counted; head top at 31%; dark outlines round every shape; skin pale"
+shoelaces,02,fail,na,pass,fail,3,4,4,4,"second shoe shows no lace; fists, digits cannot be counted; head top at 28%; dark outlines; skin pale"
+shoelaces,03,pass,pass,pass,fail,4,5,3,4,head top at 26%; holds lace ends not loops; thin brown outlines
+shoelaces,04,pass,na,pass,fail,3,4,4,4,"head top at 33%; fists, digits cannot be counted; dark outlines; skin pale"
+shoelaces,05,pass,na,pass,pass,5,5,5,5,hands too small to count digits
+shoelaces,06,pass,pass,pass,pass,2,3,2,3,"heavy black outlines, looks like digital crayon; floor runs to the left, right and bottom edges; figure fills the lower half; black hair, a toddler"
+shoelaces,07,fail,pass,pass,fail,4,5,2,4,each hand pulls the lace of a different shoe; head top at 13%; figure fills the frame
+shoelaces,08,pass,pass,pass,fail,4,5,3,4,head top at 21%; holds lace ends not loops
+shoelaces,09,pass,na,pass,pass,5,5,5,5,"fists, digits cannot be counted; holds lace ends not loops"

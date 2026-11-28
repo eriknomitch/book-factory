@@ -39,8 +39,9 @@ Do not change the prompt of a case that a written-up run has used. Runs are comp
 | Run | Question | Finding |
 |---|---|---|
 | [2026-11-28 budget-models](runs/2026-11-28-budget-models/scorecard.md) | Which of the three cheapest models paints watercolor-pencil well enough to consider? | `meta/muse-image` is the only one that keeps the text area clear (20 of 21). `flux-3-image-klein` paints the best child and style and fills the text area (18 of 21). `flux.2-klein-4b` fails on counting and text. The style's own model was not in the run. |
+| [2026-11-28 budget-models-gouache](runs/2026-11-28-budget-models-gouache/scorecard.md) | Does the finding hold in gouache, with a style reference image? | `meta/muse-image` is first again, with the same left-and-right faults. `flux-3-image-klein` copies the reference image's contents into the scene (6 of 21). `flux.2-klein-4b` outlines every shape. Still no baseline. |
 
-All seven fixed cases were in this run. On 2026-11-28 four pictures were made to test the tool (two cases, two models, US$0.04). They were not scored and are not a benchmark.
+All seven fixed cases were in both runs. On 2026-11-28 four pictures were made to test the tool (two cases, two models, US$0.04). They were not scored and are not a benchmark.
 
 ## Spending
 
