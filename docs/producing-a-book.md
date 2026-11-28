@@ -122,6 +122,8 @@ The images, the prompt, and a labelled `sheet.jpg` that shows them side by side 
 
 `compare` is a quick look at one page. To find out which model or which wording is better, with several prompts, scores, and a written result, use the `benchmark-images` skill in [.claude/skills/benchmark-images/](../.claude/skills/benchmark-images/SKILL.md). Its pictures are logged in [benchmarks/](../benchmarks/README.md) and count against no book's budget ([ADR 0030](adrs/0030-image-benchmarks-with-their-own-cases-and-ledger.md)).
 
+For a picture that is not a page of any book, such as a try-out of a style, use the `create-image` skill in [.claude/skills/create-image/](../.claude/skills/create-image/SKILL.md). It saves the image with its metadata under `build/images/`, which is not tracked, and spends from no book's budget ([ADR 0032](adrs/0032-free-images-outside-any-book.md)).
+
 ### 3. Render the approved draft at 4K
 
 ```
