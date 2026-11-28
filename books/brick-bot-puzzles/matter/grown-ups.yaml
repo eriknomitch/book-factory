@@ -1,0 +1,18 @@
+# Page 24, for the adult. Wording by an agent under ADR 0006, and not yet approved by the owner.
+# The answers it gives are checked in research/2026-11-28-the-four-puzzles.md.
+template: text
+nav_label: For grown-ups
+headline: |
+  For *grown-ups*
+body_pt: 14.5
+body_top: 1.5
+body_margin: 0.95
+body_leading: 1.4
+body_gap: 0.55
+body_align: left
+body:
+  - "Each puzzle asks for a different way of picturing space. *One:* what a thing looks like from straight above. *Two:* what someone on the other side sees. *Three:* turning a shape in your head. *Four:* following left and right from somebody else's point of view."
+  - "*Let the book be turned.* Turning the page around, pointing, and walking around a toy are not cheating. They are how the picture gets into the head."
+  - "*Wait with the answer.* A wrong first guess is worth more than a quick right one. Ask “How could we check?” before you turn the page."
+  - "*The four things to try.* On page 9, a tower drawn from above is a square, however tall it is. On page 13, the two right hands are not on the same side: each is across from the other's left. On page 17, there are seven shapes when a shape may be turned but not flipped over, and five when flipping is allowed. On page 21, a program is only good if somebody else ends up where you meant."
+  - "*Real bricks help.* Every puzzle here can be built on a table with a handful of bricks and one toy."

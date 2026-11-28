@@ -1,0 +1,32 @@
+title: Meet Cog and Zip
+nav_label: "Meet Cog and Zip"
+
+left:
+  text: |
+    This is *Cog*.
+    Cog is big and careful,
+    and built brick by brick.
+  picture: >-
+    Cog stands and waves, a few loose bricks at his feet.
+  alt: >-
+    Cog, a big orange robot built from toy bricks, with a square head, a screen for a
+    face and two grey claws, stands among a few loose bricks and holds one up.
+  art: left.jpg
+  clear_top: 30
+  prompt: |
+    COG stands on the workbench, seen from the front and turned a little to the right, and holds one blue toy brick up in one claw, looking at it with a smile. A few loose toy bricks lie at his feet: two red, one yellow and one green. Only Cog is in the picture.
+
+right:
+  text: |
+    This is *Zip*.
+    Zip is small and quick,
+    and likes to see things from above.
+  picture: >-
+    Zip hovers over a small pile of bricks and looks down at it.
+  alt: >-
+    Zip, a small white flying robot with one round camera eye and a yellow propeller,
+    hovers over a short brick tower and looks down at it.
+  art: right.jpg
+  clear_top: 34
+  prompt: |
+    ZIP hovers in the middle of the picture, large, seen from the front and a little from the side, tipped forward to look down at a short tower of three toy bricks, red on yellow on blue, that stands on the workbench below it. Two thin curved lines beside the propeller show that it spins, and a small flat shadow lies on the workbench under Zip. Only Zip is in the picture.

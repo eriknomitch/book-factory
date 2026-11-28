@@ -1,0 +1,21 @@
+# Page 3. Wording by an agent under ADR 0006, and not yet approved by the owner.
+template: text
+nav_label: How this book works
+headline: |
+  How this book
+  *works*
+body_top: 2.3
+body_margin: 1.0
+body_pt: 21
+body_leading: 1.4
+body:
+  - >-
+    Cog and Zip are robots built from bricks, and they have four puzzles for you.
+  - >-
+    Each puzzle fills two pages. Look hard. Point with your finger. Turn the
+    book around. Get out real bricks, if you have some.
+  - >-
+    When you are sure, turn the page. The answer is waiting there, with
+    something new to try.
+  - >-
+    *No peeking.* A robot would never peek.

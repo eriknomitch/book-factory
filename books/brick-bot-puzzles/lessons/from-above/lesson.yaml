@@ -1,0 +1,46 @@
+title: The view from above
+teaches: A thing seen from straight above shows its place and its outline, and nothing of its height
+
+# The towers, the four photos and the answer are data in art/blueprints/make.py, which proves that only C matches.
+trick:
+  headline: |
+    The view from *above*
+  caption: |
+    Cog has built four towers. Zip flies up high,
+    looks straight down, and takes a photo.
+  alt: >-
+    Four brick towers stand on a square plate: a tall red one at the back left, a
+    green one at the middle right, a blue one at the front left, and one yellow
+    brick at the front right. Cog, an orange brick robot, stands beside the plate.
+    Zip, a small flying robot, hovers above it and looks straight down.
+  art: trick.jpg
+  references: [art/blueprints/p1-plate.png]
+  prompt: |
+    One of the reference images is a layout diagram: it shows only a square pale green brick plate with four towers of bricks on it, on an empty sheet. Draw that plate and its four towers exactly as the diagram shows them, in the same place in the image, at the same size, seen from the same angle, with the same colours and the same number of bricks in each tower: a tall red tower of four bricks at the back left corner of the plate, a green tower of three bricks at the right edge in the middle row, a blue tower of two bricks at the front left corner, and one single yellow brick at the front right corner. Five of the nine places on the plate stay empty, with only studs on them. Add nothing to the plate.
+    COG stands on the workbench to the right of the plate, a little behind it, seen from the front and turned a little toward the towers, with both claws on his hips, proud of his work. He is about as tall as the red tower.
+    ZIP hovers in the air high above the middle of the plate, tipped forward so that its round lens points straight down at the towers. A thin dashed cyan line runs from the lens straight down to the middle of the plate.
+    The bottom left corner of the image stays empty.
+
+benefit:
+  headline: |
+    What does Zip *see?*
+  turn: |
+    Look straight down into a cup.
+    How tall does it look?
+  labels:
+    - {text: "A", x: 1.49, y: 3.55}
+    - {text: "B", x: 4.30, y: 3.55}
+    - {text: "C", x: 1.49, y: 6.05}
+    - {text: "D", x: 4.30, y: 6.05}
+  alt: >-
+    Four photos. A shows the towers from the front, standing side by side. B, C and D
+    show the plate from straight above as coloured squares. In C the red square is
+    at the back left, the green at the middle right, the blue at the front left and
+    the yellow at the front right. B is its mirror image. In D the red and the blue
+    square have changed places.
+  art: benefit.jpg
+  references: [art/blueprints/p1-choices.png]
+  # The master was rendered from the layout itself, which is drawn large, and promoted with --shrink 64:
+  # factory.art finalize ... art/blueprints/p1-choices.png
+  prompt: |
+    Redraw the layout diagram among the reference images, the one with four white photo cards, exactly as it is: four square white photo cards in two rows of two. Top left card: the four towers seen from the front, a red tower rising behind a blue one on the left and a green tower rising behind a yellow brick on the right. The other three cards each show the square pale green plate from straight above, with four coloured square bricks on it, each with four studs. Keep every coloured square in the place the diagram gives it. No characters.

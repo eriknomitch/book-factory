@@ -1,0 +1,123 @@
+# Brick Bot Puzzles: everything the build needs to know about this book.
+title: Brick Bot Puzzles                        # a working title
+title_lines: ["Brick Bot", "*Puzzles*"]         # as set on the title page; *word* takes the accent colour
+subtitle: 4 Puzzles to Turn Around in Your Head # a leading number is set in a round badge, and the build counts the puzzles against it
+language: en
+identifier: urn:uuid:0d0a8a52-6c1f-4f0e-9d3a-2b7e5c4f9a16   # replaced by the ISBN when one exists
+
+# Text only the owner can supply. The build fails its "owner" checks while author or copyright is empty.
+owner:
+  author: ""        # as it should appear on the title page and the cover
+  copyright: ""     # the copyright line, printed on page 2
+  rights: ""        # any further legal text for page 2
+  dedication: ""    # optional
+
+# Trim and printers are those of the first two books (ADR 0035).
+trim: {width: 8.5, height: 8.5}
+
+# Typeface (ADR 0035). The files live in fonts/ with their license.
+font:
+  family: Chakra Petch
+  bold: ChakraPetch-SemiBold.ttf
+  regular: ChakraPetch-Regular.ttf
+
+colors:                 # the paper colour comes from the art style (styles/technical-drawing)
+  blue: "#16365f"       # the main type colour: a dark navy, like the outlines of the drawings
+  red: "#e8452c"        # the accent: safety orange-red
+  yellow: "#ffcc33"     # the badge behind a puzzle's number
+
+# Printer profiles to build, defined in factory/profiles.yaml. Previews come from the first.
+printers: [lulu-hardcover, kdp-paperback]
+
+# Type positions in inches from the top-left of the trimmed page; sizes in points.
+layout:
+  side_margin: 0.6
+  headline_top: 0.55     # answer text starts here as well
+  headline_pt: 40        # Chakra Petch is wider than Fredoka: 44 pt did not hold a six-word question
+  headline_leading: 1.1
+  caption_margin: 0.7
+  caption_top: 1.5       # every headline in this book is one line, so the caption sits close under it
+  caption_pt: 20
+  # Answer pages are story pages (ADR 0024): running text in the headline's place, line by line as written
+  story_pt: 24
+  story_leading: 1.32
+  story_lines: 4         # four lines end 2.31 in below the top trim
+  title_top: 0.6
+  title_pt: 88
+  subtitle_top: 3.15
+  subtitle_pt: 24
+  author_top: 3.85       # title page and cover; printed once owner.author is set
+  author_pt: 20
+  # Text pages (front and back matter)
+  body_margin: 1.1
+  body_top: 2.35
+  body_pt: 17
+  body_leading: 1.45
+  body_gap: 0.75         # space between paragraphs, in lines
+  small_bottom: 0.6      # small print sits this far above the bottom trim
+  small_pt: 10
+  write_in_top: 2.9
+  write_in_pt: 26
+  write_in_rule: 4.6     # length in inches of the line to write on
+  # Puzzle pages are lesson pages: the number badge, the hint line, and letters set on pictures
+  number: {x: 0.5, bottom: 0.5, size: 0.56, pt: 20}   # bottom outside corner of a puzzle's first page
+  turn_lead: "Hint:"     # set before the line on each right-hand puzzle page
+  label_pt: 26           # the letters A to D on the choices, unless a label gives its own size
+  label_min_pt: 14       # the build warns about a label smaller than this (ADR 0023)
+
+art:
+  style: technical-drawing  # the shared drawing style in styles/: technique, sheet and colour
+  budget_usd: 8           # an agent's guard, under the US$9.45 of credit the account had on 2026-11-28.
+                          # The owner set no limit. Raising it is the owner's decision.
+  master_px: 2700         # square masters; 8.75 in at 300 ppi needs 2625
+  clear_top: 36           # percent asked for in the prompt. A headline and a caption of two lines need about 27.
+  references:             # the character sheet, sent with every page so the two robots stay the same
+    - art/references/cast.jpg
+
+# The cover. The front panel repeats the title page's type over the title page's picture.
+# Positions are in inches from the top-left of the trimmed page on that panel. Panel sizes are in factory/profiles.yaml.
+cover:
+  spine_text: false       # 24 pages is below every printer's minimum for spine text
+  front:                  # the title page's master, placed as a page is: its picture sits in the lower half
+    art: matter/title-page.jpg
+    width: 8.75
+    x: -0.125
+    y: -0.125
+  back:                   # wording by an agent under ADR 0006, not yet approved by the owner
+    margin: 1.0
+    headline_top: 0.75
+    headline_pt: 34
+    headline: ["Four puzzles.", "Two *robots*."]
+    body_top: 2.05
+    body_pt: 14.5
+    body:
+      - "*Cog is big and careful. Zip is small and quick. Both are built from bricks, and both have puzzles for you.*"
+      - "What does a tower look like from straight above? What does a friend see from the other side? Which piece fits the hole? And where does a robot stop, when its right is not your right?"
+      - "Four puzzles to turn around in your head. Each has an answer to check, and something to try with real bricks."
+    small: ["Ages 7 to 9"]   # the owner's brief says a target age of 8
+    small_top: 4.8
+    small_pt: 14
+    text_bottom: 5.2      # the back text ends above this
+    pictures:             # two pictures from inside, clear of the barcode area
+      - {art: lessons/from-above/trick.jpg, crop: [0.1, 0.33, 0.9, 0.95], width: 2.5, x: 1.0, y: 5.25}
+      - {art: lessons/program/benefit.jpg, crop: [0.2, 0.35, 0.8, 0.95], width: 1.5, x: 4.0, y: 5.25}
+
+# Page order. A puzzle is a lesson (the puzzle spread) followed by a story spread (its answer),
+# so the answer is never on the opening that asks the question (ADR 0035).
+# An entry is listed here when its masters exist: the build stops if a page's master is missing.
+pages:
+  - title-page                # 1
+  - belongs-to                # 2
+  - how-it-works              # 3
+  - story: 00-meet            # 4-5
+  - lesson: from-above        # 6-7    puzzle 1
+  - story: 01-from-above      # 8-9    its answer, and something to try
+  - lesson: from-behind       # 10-11  puzzle 2
+  - story: 02-from-behind     # 12-13
+  - lesson: missing-piece     # 14-15  puzzle 3
+  - story: 03-missing-piece   # 16-17
+  - lesson: program           # 18-19  puzzle 4
+  - story: 04-program         # 20-21
+  - own-program               # 22
+  - well-done                 # 23
+  - grown-ups                 # 24

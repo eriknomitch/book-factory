@@ -1,0 +1,41 @@
+title: The view from behind
+teaches: Seen from the other side, left and right change places
+
+# Which side the flag is on in each photo is data in art/blueprints/make.py, which proves that only D matches.
+trick:
+  headline: |
+    The view from *behind*
+  caption: |
+    Cog holds up a flag. You stand in front of him.
+    Zip hovers behind him, and takes a photo.
+  alt: >-
+    Cog stands facing the reader and holds a red flag in the claw on the reader's
+    left. Zip hovers behind him, further back, with its lens pointed at Cog's back.
+  art: trick.jpg
+  references: [art/blueprints/p2-scene.png]
+  # The master was rendered from the layout itself: factory.art finalize ... art/blueprints/p2-scene.png
+  prompt: |
+    Redraw the layout diagram among the reference images exactly as it is. COG stands in the middle of a pale floor, seen from the front, facing the viewer. He holds the grey pole of a red triangular flag upright in the claw on the LEFT side of the picture, and the flag points to the left, away from him. His other claw is empty. ZIP hovers further back, behind Cog, smaller, to the upper right of him, with its lens turned toward the viewer and toward Cog's back.
+
+benefit:
+  headline: |
+    Which photo did Zip take?
+  turn: |
+    Stand a toy on a table.
+    Walk around and look at its back.
+  labels:
+    - {text: "A", x: 1.49, y: 3.55}
+    - {text: "B", x: 4.30, y: 3.55}
+    - {text: "C", x: 1.49, y: 6.05}
+    - {text: "D", x: 4.30, y: 6.05}
+  alt: >-
+    Four photos of Cog with the flag. In A his face shows and the flag is on the
+    left. In B his back and wind-up key show and the flag is on the left. In C his
+    face shows and the flag is on the right. In D his back and wind-up key show and
+    the flag is on the right.
+  art: benefit.jpg
+  references: [art/blueprints/p2-choices.png]
+  # The master was rendered from the layout itself, which is drawn large, and promoted with --shrink 64:
+  # factory.art finalize ... art/blueprints/p2-choices.png
+  prompt: |
+    Redraw the layout diagram among the reference images, the one with four white photo cards, exactly as it is: four square white photo cards in two rows of two, each with a small picture of COG holding a red triangular flag on a grey pole. Top left: Cog from the front, with his face screen, the flag in the claw on the left of the picture. Top right: Cog from behind, with the yellow wind-up key on his back and no face, the flag on the left of the picture. Bottom left: Cog from the front, the flag on the right of the picture. Bottom right: Cog from behind, with the wind-up key, the flag on the right of the picture. Each flag points away from Cog.

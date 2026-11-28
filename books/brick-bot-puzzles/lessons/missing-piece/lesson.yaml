@@ -1,0 +1,42 @@
+title: The missing piece
+teaches: Turning a shape in the mind, and telling a turned shape from a mirrored one
+
+# The hole and the four pieces are data in art/blueprints/make.py, which proves that only B fits without being flipped.
+trick:
+  headline: |
+    The *missing* piece
+  caption: |
+    Zip's landing pad has a hole. One piece fits it.
+    You may turn a piece, but never flip it over.
+  alt: >-
+    Zip hovers over a square teal landing pad built from bricks, which has a dark
+    hole in it. Cog kneels beside the pad and holds up a flat yellow piece.
+  art: trick.jpg
+  references: [art/blueprints/p3-pad.png]
+  prompt: |
+    One of the reference images is a layout diagram: it shows only a square teal landing pad with a dark hole in it, lying flat, on an empty sheet. Draw that pad exactly as the diagram shows it, in the same place in the image, at the same size, seen from the same angle: a flat square slab of five by five teal toy bricks, each with one round stud, whose front edge runs straight across the picture. Its dark hole has exactly the shape and place the diagram gives it: three missing squares in the middle column, one behind the other, and one more missing square to the right of the front one, like a capital L lying on the ground. Keep every other square of the pad, with its stud. Nothing stands on the pad and nothing covers the hole.
+    ZIP hovers in the air above the back of the pad, wanting to land, and looks down at the hole. COG kneels on one knee on the workbench to the right of the pad, clear of it, and holds a small open box built from grey bricks in both claws. The box is full of flat yellow brick pieces, which stick out of it in a jumble so that no single shape can be made out. No loose pieces lie on the workbench. The bottom left corner of the image stays empty.
+
+benefit:
+  headline: |
+    Which piece *fits?*
+  turn: |
+    Turn the book around,
+    and look at each piece again.
+  labels:
+    # each letter sits under its piece: beside a piece, it stood between two of them
+    - {text: "A", x: 5.29, y: 4.8}
+    - {text: "B", x: 7.0, y: 4.6}
+    - {text: "C", x: 5.16, y: 7.4}
+    - {text: "D", x: 7.06, y: 7.4}
+  alt: >-
+    On the left, the landing pad from straight above: five squares by five, with a
+    hole shaped like a capital L, three squares tall with a foot to the right. On the
+    right, four yellow pieces of four squares each. A stands upright with its foot to
+    the left. B lies on its side with one square hanging down at its left end. C is
+    a T. D lies on its side with one square hanging down at its right end.
+  art: benefit.jpg
+  references: [art/blueprints/p3-choices.png]
+  # The master was rendered from the layout itself: factory.art finalize ... art/blueprints/p3-choices.png
+  prompt: |
+    Redraw the layout diagram among the reference images exactly as it is, seen from straight above, flat. On the left, a square landing pad of five by five teal square bricks, each with one round stud, with a dark hole of four squares in it shaped like a capital L: three squares in a column and one more square to the right of the lowest one. On the right, four separate flat yellow pieces, each made of four square bricks with one stud each, in the exact shapes and positions of the diagram. No characters.

@@ -1,0 +1,9 @@
+# Page 1. The title, the subtitle and the author come from book.yaml.
+template: title
+alt: >-
+  Cog sits on the workbench among loose toy bricks and holds up a yellow L-shaped
+  piece, turning it. Zip hovers beside him and looks at the piece too.
+art: title-page.jpg
+clear_top: 52
+prompt: |
+  COG sits on the workbench with his legs stretched out in front of him, seen from the front, and holds up one flat yellow L-shaped brick piece in one claw, his head tilted as he looks at it. ZIP hovers beside his other shoulder and looks at the piece too. A few loose toy bricks lie around Cog on the workbench: red, blue, green and yellow. The whole group is small and low, in the lower 45 percent of the image.

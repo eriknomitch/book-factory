@@ -1,0 +1,37 @@
+title: The view from above, the answer
+nav_label: "Answer 1"
+
+left:
+  text: |
+    The answer is *C*.
+    From straight above, Zip sees only
+    the tops of the towers. Tall or short,
+    each one is just a square.
+  picture: >-
+    The plate with its towers, small, on the left. On the right, photo C, large: the plate
+    from straight above.
+  alt: >-
+    The plate with its four towers, and beside it a large photo of the same plate from
+    straight above: four coloured squares, red at the back left, green at the middle
+    right, blue at the front left, yellow at the front right.
+  art: left.jpg
+  references: [art/blueprints/p1-answer.png]
+  # The master was rendered from the layout itself: factory.art finalize ... art/blueprints/p1-answer.png
+  prompt: |
+    Redraw the layout diagram among the reference images exactly as it is: on the left, the square pale green plate with its four brick towers, small; on the right, one large white photo card that shows the same plate from straight above, with a red square at the back left, a green square at the middle right, a blue square at the front left and a yellow square at the front right. No characters.
+
+right:
+  text: |
+    *Try it!* Build a few towers.
+    Stand over them and look straight down.
+    Then draw what you see.
+  picture: >-
+    A few small brick towers on the workbench, a blank sheet of paper and a pencil. Zip
+    hovers over the towers and looks down. Nothing is drawn on the paper.
+  alt: >-
+    A few small brick towers, red, blue and yellow, stand on a workbench beside a blank
+    sheet of paper and a pencil. Zip hovers over the towers and looks straight down at them.
+  art: right.jpg
+  clear_top: 34
+  prompt: |
+    Three small towers of toy bricks stand close together on the workbench: a red tower of three bricks, a blue tower of two bricks and a yellow tower of one brick. Beside them lies a blank white sheet of drawing paper with nothing at all drawn on it, and one yellow pencil lies across its corner. ZIP hovers above the three towers, tipped forward so that its lens points down at them. Only Zip is in the picture: no Cog, no people, no hands.

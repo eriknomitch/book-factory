@@ -1,0 +1,13 @@
+# Page 23. Wording by an agent under ADR 0006.
+template: text
+nav_label: All four solved
+headline: |
+  All four *solved!*
+write_in: This puzzle solver is
+alt: >-
+  Cog throws both claws in the air and Zip loops above him, with loose toy bricks
+  flying up around them like confetti.
+art: well-done.jpg
+clear_top: 54
+prompt: |
+  COG stands seen from the front with both arms thrown straight up in the air, cheering. ZIP flies a loop above his head, with a thin curved line behind it that shows the loop. Six small loose toy bricks, red, blue, yellow and green, fly up around them like confetti. The whole group is small and low, in the lower 42 percent of the image.

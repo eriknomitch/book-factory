@@ -1,0 +1,22 @@
+# Page 22. An empty floor for the child's own puzzle. Wording by an agent under ADR 0006.
+template: text
+nav_label: Your own program
+headline: |
+  Now *you* are Zip
+body_top: 1.45
+body_margin: 0.85
+body_pt: 17
+body_leading: 1.38
+body_gap: 0.35
+body:
+  - >-
+    Copy this floor onto paper. Draw a robot on one tile and a treasure on
+    another. Write a program that takes the robot to the treasure, then try
+    it on a friend.
+alt: >-
+  An empty floor of five by five square tiles, seen from above.
+art: own-program.jpg
+references: [art/blueprints/own-floor.png]
+# The master was rendered from the layout itself: factory.art finalize ... art/blueprints/own-floor.png
+prompt: |
+  Redraw the layout diagram among the reference images exactly as it is: a square floor of five by five square tiles seen from straight above, in two pale blue-grey tones like a chessboard. Every tile is empty. No characters and no objects.
