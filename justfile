@@ -71,7 +71,7 @@ setup:
 
 # Pull artwork from Git LFS, clearing the setting a failed pull leaves behind
 lfs:
-    git lfs pull || { git config --unset-all "lfs.$(git remote get-url origin).git/info/lfs.access"; git lfs pull; }
+    git lfs pull || { url=$(git remote get-url origin); git config --unset-all "lfs.${url%.git}.git/info/lfs.access"; git lfs pull; }
 
 # Update the branches with `git up`, then pull the artwork from Git LFS
 pull:
