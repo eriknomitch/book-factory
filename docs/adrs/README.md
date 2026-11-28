@@ -33,6 +33,7 @@ One file per decision. A record states the context, the decision, and the conseq
 | [0025](0025-erik-mooves-in-in-the-format-of-helpful-little-tricks.md) | Erik Mooves In is made in the format of Helpful Little Tricks | Accepted | 2026-11-24 |
 | [0026](0026-the-story-characters-and-painting-style-of-erik-mooves-in.md) | The story, the characters, and the painting style of Erik Mooves In | Accepted | 2026-11-24 |
 | [0027](0027-cover-for-erik-mooves-in.md) | Cover for Erik Mooves In | Accepted | 2026-11-24 |
+| [0028](0028-art-styles-shared-across-books.md) | Art styles shared across books | Accepted | 2026-11-28 |
 
 ## Statuses
 

@@ -68,6 +68,7 @@ Made by an agent under [ADR 0006](../../docs/adrs/0006-agents-decide-under-deleg
 | 2026-11-22 | Asked for by the owner: the lessons run from the easiest and most needed to the most advanced. An agent placed each lesson. | [ADR 0021](../../docs/adrs/0021-lessons-ordered-from-easiest-to-most-advanced-for-helpful-little-tricks.md) |
 | 2026-11-22 | Chosen by the owner: "Righty tighty" opens the book, then "My left hand makes an L", then the nine everyday habits with no two of one subject side by side | [ADR 0022](../../docs/adrs/0022-a-famous-saying-opens-helpful-little-tricks.md) |
 | 2026-11-22 | Approved by the owner: the build warns about a word on a picture smaller than a size the book sets. This book sets 14 pt. | [ADR 0023](../../docs/adrs/0023-a-lower-size-limit-for-words-on-pictures.md) |
+| 2026-11-28 | The painting technique, the paper sheet and colour, and the image model moved to the shared style `styles/watercolor-pencil`, which Erik Mooves In uses too. The book keeps its palette and the child in `art/subject.txt`. The built book did not change. | [ADR 0028](../../docs/adrs/0028-art-styles-shared-across-books.md) |
 
 Smaller choices, not worth an ADR each:
 
@@ -103,6 +104,10 @@ Smaller choices, not worth an ADR each:
 | The cover uses the jar picture from "Righty tighty", not a new painting | It is the hero cover.md proposed, and it was already reviewed |
 
 ## Log
+
+### 2026-11-28: the painting style moved to a shared style
+
+The book's `art/style.txt`, `art/paper.jpg`, paper colour and image model moved to [styles/watercolor-pencil](../../styles/README.md), which both books now name as `art.style` ([ADR 0028](../../docs/adrs/0028-art-styles-shared-across-books.md)). The palette and the child are in `art/subject.txt`. The book was built before and after: every page and cover looks the same and every check passes. A page drawn again from now on gets slightly different words: "Not glossy, not 3D, not digital." and "Every hand has five fingers." are added. No image was requested.
 
 ### 2026-11-22: second-pass review, stages 2 to 4
 

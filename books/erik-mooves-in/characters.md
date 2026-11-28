@@ -4,7 +4,7 @@ Draft 1, 2026-11-24. Written by an agent, and approved by the owner the same day
 
 This is the sheet in words. Once it is approved, three things are made from it, in this order:
 
-1. `art/style.txt`, the text the image tool sends with every request.
+1. `art/style.txt`, the text the image tool sends with every request. Since 2026-11-28 the characters are in `art/subject.txt` and the painting technique is in the shared style ([ADR 0028](../../docs/adrs/0028-art-styles-shared-across-books.md)).
 2. Painted character sheets, one image per character and one of the five together to show their sizes. These are the first images requested, and they are reviewed before any page is drafted.
 3. `art.references` in [book.yaml](book.yaml), which lists those images so that every page is painted with them in view.
 

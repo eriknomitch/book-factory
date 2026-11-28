@@ -71,6 +71,7 @@ Made by an agent under [ADR 0006](../../docs/adrs/0006-agents-decide-under-deleg
 | 2026-11-24 | The trim and the outputs are the owner's choice. An agent added the typeface, the colours, the paper, and the two printers of the first book. | [ADR 0025](../../docs/adrs/0025-erik-mooves-in-in-the-format-of-helpful-little-tricks.md) |
 | 2026-11-24 | Approved by the owner: the manuscript, the page plan, the characters, and the painting style | [ADR 0026](../../docs/adrs/0026-the-story-characters-and-painting-style-of-erik-mooves-in.md) |
 | 2026-11-24 | The cover: Erik leaning on Moomis under the title, a back that names the family and says the book is about being adopted, and two pictures from inside | [ADR 0027](../../docs/adrs/0027-cover-for-erik-mooves-in.md) |
+| 2026-11-28 | The painting technique, the paper sheet and colour, and the image model moved to the shared style `styles/watercolor-pencil`, which Helpful Little Tricks uses too. The book keeps its palette, the five characters and the house in `art/subject.txt`. The built book did not change. | [ADR 0028](../../docs/adrs/0028-art-styles-shared-across-books.md) |
 
 Smaller choices, not worth an ADR each. Those about the story are in the table at the end of [manuscript.md](manuscript.md).
 
@@ -97,6 +98,10 @@ Smaller choices, not worth an ADR each. Those about the story are in the table a
 | The type on page 32 is 17 pt | At 14 pt the page was half empty |
 
 ## Log
+
+### 2026-11-28: the painting style moved to a shared style
+
+The book's `art/style.txt`, `art/paper.jpg`, paper colour and image model moved to [styles/watercolor-pencil](../../styles/README.md), which both books now name as `art.style` ([ADR 0028](../../docs/adrs/0028-art-styles-shared-across-books.md)). The palette, the five characters and the house are in `art/subject.txt`. The book was built before and after: every page and cover looks the same and every check passes. A page drawn again from now on gets slightly different words: "soft watercolor shadows" becomes "soft watercolor shadows under objects". No image was requested.
 
 ### 2026-11-24: all 30 pictures, the cover, and the whole book built
 

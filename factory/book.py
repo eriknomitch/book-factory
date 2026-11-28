@@ -13,6 +13,8 @@ from pathlib import Path
 
 import yaml
 
+from .style import load_config
+
 REPO = Path(__file__).resolve().parent.parent
 NO_KERN = 'font-kerning: none; font-feature-settings: "kern" 0'
 
@@ -210,7 +212,7 @@ def matter_page(d: Path, cfg: dict, entry: str) -> Page:
 
 def load(name: str) -> Book:
     d = REPO / "books" / name
-    cfg = yaml.safe_load((d / "book.yaml").read_text())
+    cfg = load_config(d)
     pages: list[Page] = []
     lesson_no = 0
     for entry in cfg["pages"]:

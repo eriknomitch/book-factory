@@ -52,10 +52,10 @@ books/<book>/
     <page>.yaml          One front or back matter page: template (title, text or chart), text, art prompt
     <page>.jpg           Its master artwork, if it has any. A page may name another page's image.
   art/
-    style.txt            The painting style and the recurring character, in words
+    subject.txt          The book's palette, characters and places, in words
     layout.txt           The composition rule that keeps the headline area empty
-    references/          Images sent with every request so the look stays the same
-    paper.jpg            Blank paper, the background of text-only pages
+    references/          Images sent with every request so the characters stay the same
+    paper.jpg            Only if the book overrides its style's paper (art.paper in book.yaml)
     spend.csv            Every image request and its cost
   fonts/                 Font files and their license
   research/              Dated research notes that concern this book only
@@ -64,6 +64,8 @@ books/<book>/
 ```
 
 Build outputs and art candidates go to `build/<book>/`, which is not tracked.
+
+The painting style is not in the book folder. A book names a shared style in `book.yaml` as `art.style`, and the style's folder under [styles/](../styles/README.md) holds the painting technique in words, the paper sheet, the paper colour, and the image model ([ADR 0028](adrs/0028-art-styles-shared-across-books.md)). For a new book, pick a style there, or add one, before writing `art/subject.txt`.
 
 ## The loop
 
@@ -82,7 +84,7 @@ Create `lessons/<slug>/lesson.yaml`. Add the lesson to `pages` in `book.yaml` on
 - Chart: if the book has a chart page, give the lesson a `chart` entry: a short `name`, which `page` the small picture is cut from, and the `crop` as four fractions of the master.
 - Alt text: what the picture shows, for a reader who cannot see it.
 - Labels: where the trick lives in letters or numbers, the picture cannot carry them, because the artwork has no lettering. Add them as `labels` once the master exists: see "Words on a picture" below.
-- Prompt: describe the scene only. The style and the composition rule are added by the tool. Spell out anything that carries the lesson: which way an arrow turns, which hand, how many of something.
+- Prompt: describe the scene only. The style (with the book's `subject.txt`) and the composition rule are added by the tool. Spell out anything that carries the lesson: which way an arrow turns, which hand, how many of something.
 
 ### 2. Draft the art at 1K
 
