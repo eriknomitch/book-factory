@@ -60,6 +60,7 @@ books/<book>/
   fonts/                 Font files and their license
   research/              Dated research notes that concern this book only
   reviews/               Dated reviews of the whole book: the review, the owner's request, and its data
+  readings/              Dated mock read-throughs by a persona: the persona, the transcript, the marks, the report
   previews/              Small images of every spread and of the covers, rebuilt by each build
 ```
 
@@ -206,6 +207,16 @@ The loop above makes pages. It does not ask whether the book is good. Once a boo
 - It works in four stages: the whole book and a plan the owner approves, the top-level changes, the parts, the small details.
 - Each review is filed in `books/<book>/reviews/YYYY-MM-DD-topic/`.
 - Its scripts are useful outside a review as well: `quick_pages.py` renders a few pages in seconds, `zoom.py` cuts a region of a master with inch rulers, `art_room.py` shows how much clear paper each page has, and `kerning_scan.py` finds letter pairs the typeface pulls too close.
+
+## Reading a book aloud
+
+A build and a review do not go through a book the way it is used: one opening at a time, aloud, to a child. Once a book has pages, try it on a reader with the `read-aloud` skill in [.claude/skills/read-aloud/](../.claude/skills/read-aloud/SKILL.md) ([ADR 0033](adrs/0033-a-simulated-reading-by-a-persona.md)).
+
+- An agent that has not seen how the book was made reads it as a persona, such as a parent reading to a child of four at bedtime. What the request does not say about the persona is drawn at random.
+- It predicts what the reader and the listener do, say, and think at every stop, marks each stop on seven attributes, and logs each stumble, question, and laugh.
+- Each reading is filed in `books/<book>/readings/YYYY-MM-DD-persona/`, with a report that ranks the predicted problems and lists what to watch for in a real reading.
+- It is a prediction. It does not replace a person reading the book to a child, which is one of the owner's steps. When that has happened, what was seen is set against the prediction.
+- Its `sound_check.py` is useful while writing: it lists long sentences, lines that break inside a phrase, and every line that names a number, a side, or a colour the picture has to agree with.
 
 ## Front matter, back matter, and the owner's text
 

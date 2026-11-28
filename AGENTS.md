@@ -18,7 +18,8 @@ There are two books.
 2. Follow [docs/producing-a-book.md](docs/producing-a-book.md). It has the working loop, the artwork review checklist, and the list of what the build checks.
 3. To review or improve a book that already has pages, use the `review-book` skill in [.claude/skills/review-book/](.claude/skills/review-book/SKILL.md) ([ADR 0020](docs/adrs/0020-books-are-reviewed-top-down-in-four-stages.md)). It works in four stages, from the whole book down to the small details, and files each review in the book's `reviews/` folder.
 4. To benchmark image models or prompt wording, or to test whether pictures are good enough, use the `benchmark-images` skill in [.claude/skills/benchmark-images/](.claude/skills/benchmark-images/SKILL.md) ([ADR 0030](docs/adrs/0030-image-benchmarks-with-their-own-cases-and-ledger.md)). The agent scores the pictures blind and the owner decides.
-5. To create a one-off image that is not a page of a book, use the `create-image` skill in [.claude/skills/create-image/](.claude/skills/create-image/SKILL.md) ([ADR 0032](docs/adrs/0032-free-images-outside-any-book.md)). It asks for the style, the subject, and the model, and saves the image with its metadata under `build/images/`.
+5. To try a book on a reader before a person has read it to a child, use the `read-aloud` skill in [.claude/skills/read-aloud/](.claude/skills/read-aloud/SKILL.md) ([ADR 0033](docs/adrs/0033-a-simulated-reading-by-a-persona.md)). A fresh agent that has not seen how the book was made reads it aloud as a persona, such as a parent reading to a child of four, one opening at a time. It predicts what both of them do, marks every stop, and files a report in the book's `readings/` folder. The report is a prediction, and says so.
+6. To create a one-off image that is not a page of a book, use the `create-image` skill in [.claude/skills/create-image/](.claude/skills/create-image/SKILL.md) ([ADR 0032](docs/adrs/0032-free-images-outside-any-book.md)). It asks for the style, the subject, and the model, and saves the image with its metadata under `build/images/`.
 
 ## Commands
 
@@ -72,12 +73,14 @@ When something only the owner can supply is missing, carry on with everything el
 - Send the owner preview images as spreads are finished. Previews are written to `books/<book>/previews/` by every build.
 - Add to `progress.md`, commit, and push after each finished lesson. The container is temporary.
 - The owner's text goes in `owner` in the book's `book.yaml`. Leave it empty until the owner supplies it. The build fails two checks while it is empty, and that is the correct result.
+- A reading made with the `read-aloud` skill is a prediction by an agent. Do not report it as what readers think, and do not count it as the read-aloud with a child that each book waits for.
 - Do not say a book is publishable while a check fails or a page has not been reviewed. The owner's steps (printer previewer, printed proof) still come after.
 
 ## Factory and book are separate
 
 - `factory/` is the build code and page templates. `docs/` is the shared documentation: ADRs in `docs/adrs/`, research notes in `docs/research/`.
 - `benchmarks/` is the image benchmark: the fixed cases, the spend ledger, and the runs that were written up ([ADR 0030](docs/adrs/0030-image-benchmarks-with-their-own-cases-and-ledger.md)).
+- `.claude/skills/` holds the skills: reviewing a book, reading it aloud as a persona, benchmarking images, and making a free image. A skill holds a procedure and its scripts, and nothing about any one book.
 - `image-models.yaml` names the image models for every style and book: `quality-model` paints what is printed (`finalize`), `draft-model` paints drafts (`page`), and `compare-models` is the list `compare` and `bench` run ([ADR 0031](docs/adrs/0031-image-models-in-one-file.md)). A style or a book may set its own.
 - `styles/<name>/` is a painting style that books share: the technique in words, the paper sheet and colour. A book names it as `art.style` and keeps its own palette and characters in `art/subject.txt` ([ADR 0028](docs/adrs/0028-art-styles-shared-across-books.md)). A change to a style reaches every book that uses it.
 - `books/<book>/` holds everything specific to one title. Its layout is described in the runbook.

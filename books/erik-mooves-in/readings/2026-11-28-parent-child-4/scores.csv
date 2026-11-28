@@ -1,0 +1,20 @@
+stop,pages,unit,section,words,read_seconds,talk_seconds,attention,follows,feels,says,picture,turn,reader,mood,note
+0,cover-front,cover-front,cover,5,7,12,3,3,3,3,4,3,4,grudging,Wanted another book and said so. The cow got a finger on its nose.
+1,1,title-page,front,5,7,8,4,3,3,4,3,3,3,looking,Reader left the author's name unsaid the second time.
+2,2-3,belongs-to + 00-before,arrival,13,14,15,3,3,3,4,3,3,3,asking for the cow,Silent on 'before' and 'other houses': marked from what a child of four follows. Took it as a boy in a car.
+3,4-5,01-the-door,arrival,25,14,25,4,2,3,4,4,3,3,"looking, quiet","follows 2: the reader had to say what 'adopted' means, from outside the book. The child asked only 'Is that his house?'"
+4,6-7,02-hello,arrival,21,14,18,4,4,4,2,4,3,4,woken up a little,says 2: the reader does not know how to say 'Hiral' and guesses.
+5,8-9,03-a-large-face,the cow,13,14,10,5,4,4,4,4,4,4,"pleased, pointing",attention 5: a finger on the cow before the first line was finished.
+6,10-11,04-moomis,the cow,14,14,18,4,4,4,4,4,4,4,pleased,The dry second line reached the reader only. The child answered it straight: 'We haven't got a cow.'
+7,12-13,05-first-dinner,first day,23,14,20,4,3,3,2,4,3,3,"watching, quieter","says 2: the reader does not know how to say 'rotli', stops before it, and wonders if it is a misprint for 'roti'. 'Dal' is a guess as well."
+8,14-15,06-the-tour,first day,22,14,20,3,3,3,4,4,3,3,"tired, looked away once",Turned round at a noise during the slow line and came back unasked. Missed most of page 15's words.
+9,16-17,07-first-night,first day,29,15,14,4,4,3,4,4,3,4,"still, sleepy",Silent on the song and the quiet: follows is marked from what a child of four can tell back. The breathing line dropped the reader's voice.
+10,18-19,08-ben,settling,25,14,11,3,2,2,2,4,3,3,"flat, fidgety","follows 2: silent, and marked from age: the lesson in two words passed the child by and the reader explained it. feels 2: slid down in the chair, swung a foot. says 2: the reader does not know how to say 'bhai'."
+11,20-21,09-rotli,settling,29,16,20,4,3,3,3,2,3,3,"woke up for the sock, then puzzled",picture 2: the child asked 'Where's the sock?' and nothing on page 21 is sock-shaped; the boy's piece and Pappa's look alike.
+12,22-23,10-behind-moomis,the afternoon,28,14,20,4,2,3,5,4,4,4,"pleased to find him, not sad",follows 2: took the hiding for a game and asked why; the reader had to say he was sad. says 5: every line ended on a breath and the reader's voice dropped without thinking.
+13,24-25,11-mummy-sits,the afternoon,25,15,13,3,3,3,4,4,3,4,"sleepy, head on arm","Head down on one arm, face still to the book. Saw that the boy had come out only when the reader pointed."
+14,26-27,12-more-dal,home,28,14,14,3,3,3,3,5,3,4,"sleepy, lifted for the clink","picture 5: the child found the cow with a whole bread in her mouth and said so, and the reader tied it to the first rotli. Head on arm for most of the stop."
+15,28-29,13-shoes,home,23,14,17,4,4,4,4,4,3,5,"woken, smiling",reader 5: laughed out loud when the four red boots turned out to be the cow's. The child got it only after being asked who has four feet.
+16,30-31,14-our-cow,home,28,16,15,4,4,3,4,4,2,4,"content, done",turn 2: the story is over. The reader says 'The end' and the child asks for the other book.
+17,32,words,back,100,25,5,1,na,na,na,na,2,2,gone for the other book,"attention 1: got down from the chair at a page with no picture, with the story over. reader 2: 'now they tell me' - how to say the words, and where to stop, came after the story. turn 2: the reader turns on alone. Not read aloud, so says, follows, and feels do not apply."
+18,cover-back,cover-back,cover,75,20,40,4,3,4,4,3,na,3,glad to see the cow,"A second sitting, on another day: the child came over at the cow's face and asked for the wellies page. The reader read the heading aloud and the rest silently."

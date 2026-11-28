@@ -38,6 +38,7 @@ One file per decision. A record states the context, the decision, and the conseq
 | [0030](0030-image-benchmarks-with-their-own-cases-and-ledger.md) | Image benchmarks with their own cases and ledger, scored blind | Accepted | 2026-11-28 |
 | [0031](0031-image-models-in-one-file.md) | Image models in one file, with a draft model and a quality model | Accepted | 2026-11-28 |
 | [0032](0032-free-images-outside-any-book.md) | Free images outside any book, saved untracked with their metadata | Accepted | 2026-11-28 |
+| [0033](0033-a-simulated-reading-by-a-persona.md) | A simulated reading of a book by a persona, with a skill | Accepted | 2026-11-28 |
 
 ## Statuses
 

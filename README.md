@@ -50,6 +50,15 @@ This writes the PDFs, the EPUB, the ebook cover, and a check report to `build/he
 
 The repository is set up so that a coding agent can carry a book forward from one prompt. [AGENTS.md](AGENTS.md) tells the agent what it may decide alone and what it must stop for. Each book's `progress.md` is where it logs what it did and what it needs from the owner.
 
+Four procedures are kept as skills in `.claude/skills/`, each with its scripts:
+
+| Skill | What it does |
+|---|---|
+| [review-book](.claude/skills/review-book/SKILL.md) | Reviews a book from the top down in four stages, with a plan the owner approves |
+| [read-aloud](.claude/skills/read-aloud/SKILL.md) | Tries a book on a reader: an agent that has not seen how the book was made reads it aloud as a persona, such as a parent reading to a child of four, and reports what it predicts both of them do at every opening |
+| [benchmark-images](.claude/skills/benchmark-images/SKILL.md) | Compares image models or prompt wording on fixed cases, scored blind |
+| [create-image](.claude/skills/create-image/SKILL.md) | Makes a one-off image that belongs to no book |
+
 ## Books
 
 | Book | Kind | Stage |
@@ -94,6 +103,8 @@ Dated notes with sources, indexed in [docs/research/](docs/research/README.md):
 - [Build environment](docs/research/2026-11-22-build-environment.md): what runs in a cloud session and what was tested
 - [Image generation APIs](docs/research/2026-11-22-image-generation-apis.md): models compared, and what was measured
 - [Covers, costs, and store rules](docs/research/2026-11-22-covers-costs-and-store-rules.md): cover sizes, printing cost, rules on AI-generated content, ISBNs
+- [Simulated readers](docs/research/2026-11-28-simulated-readers.md): walkthrough methods, how picture books are tested, and how far a language model can stand in for a reader
+- [Reading aloud to children](docs/research/2026-11-28-reading-aloud-to-children.md): what children of one to eight do while being read to, and what adults do when they read
 
 Printer and store requirements change. Re-check the linked official pages before submitting files.
 

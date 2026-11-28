@@ -12,6 +12,8 @@ Facts gathered from official documentation. Each note states the date it was che
 | [2026-11-22 Covers, costs, and store rules](2026-11-22-covers-costs-and-store-rules.md) | Cover sizes for a Lulu casewrap and a KDP paperback, printing cost, rules on AI-generated content, ISBNs, and additions for the ebook stores. Adds to the two 2026-11-21 notes. |
 | [2026-11-22 Cloud session re-check](2026-11-22-cloud-session-recheck.md) | A fresh cloud session: the OpenRouter plugin for Claude Code, the key, Git LFS, and what image models accept. Supersedes part of the build environment note. |
 | [2026-11-28 Illustration styles](2026-11-28-illustration-styles.md) | Cut-paper collage, gouache, and relief print as picture-book techniques, and what an image model made of each |
+| [2026-11-28 Simulated readers](2026-11-28-simulated-readers.md) | Walkthrough and inspection methods, how picture books are tested in practice, readability measures, and how far a language model can stand in for a reader or a child |
+| [2026-11-28 Reading aloud to children](2026-11-28-reading-aloud-to-children.md) | What children of one to eight do and follow while being read to, what adults do when they read aloud, and the picture book as a form |
 
 ## How these notes were produced
 
@@ -19,6 +21,7 @@ Facts gathered from official documentation. Each note states the date it was che
 - The IngramSpark File Creation Guide and the Lulu Book Creation Guide are PDFs. Their text was extracted locally and searched for the figures quoted here.
 - The covers, costs, and store rules note was gathered by a research agent on 2026-11-22. It marks each fact as read, taken from a template or calculator, or computed.
 - The illustration styles note was gathered by an agent on 2026-11-28 from web searches and page fetches. It marks each fact as read, taken from a search summary, or measured.
+- The two notes on simulated readers and on reading aloud were each gathered by a research agent on 2026-11-28 from web searches and page fetches. Each fact is tagged as read, read in the abstract only, or seen in a summary only, and the facts are numbered so that the skill and its ADR can point at them.
 - Some pages could not be read (HTTP 403 or script-rendered content). Each note lists what was not verified.
 - The 2026-11-22 notes also record tests run in the build environment. Each says which figures were measured and which were read.
 
