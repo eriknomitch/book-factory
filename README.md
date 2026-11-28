@@ -18,6 +18,7 @@ The build exists and the first book has been through it from the first page to t
 - The first book is [Helpful Little Tricks](books/helpful-little-tricks/README.md). All 66 pages and its covers are built, and a top-down review of the book has been carried out. It waits on the owner's text and the owner's steps.
 - ADRs 0001 to 0015 are accepted.
 - A second book was started on 2026-11-24: [Erik Mooves In](books/erik-mooves-in/README.md), one continuous story. The owner approved its manuscript the same day, and all 32 pages and its covers were built. A story spread is a second unit of content beside the lesson ([ADR 0024](docs/adrs/0024-a-story-spread-as-a-second-unit-of-content.md)).
+- A third book was made on 2026-11-28: [Brick Bot Puzzles](books/brick-bot-puzzles/README.md), four spatial puzzles with two toy robots built from bricks, in a new technical-drawing style ([ADR 0034](docs/adrs/0034-a-technical-drawing-art-style.md)). Its puzzles are proved and laid out by a script before they are drawn ([ADR 0036](docs/adrs/0036-puzzle-pictures-laid-out-by-arithmetic.md)). All 24 pages and its covers are built.
 - Not built yet: CMYK output for IngramSpark. The research covers picture books only; text-heavy books with reflowable EPUB have not been researched.
 
 ![Helpful Little Tricks spreads](books/helpful-little-tricks/previews/contact-sheet.jpg)
@@ -64,6 +65,7 @@ Four procedures are kept as skills in `.claude/skills/`, each with its scripts:
 | Book | Kind | Stage |
 |---|---|---|
 | [Erik Mooves In](books/erik-mooves-in/README.md) | Children's picture book, one story | All 32 pages and the covers are built, from a manuscript the owner approved. Waiting on the owner's look and steps. See its [progress log](books/erik-mooves-in/progress.md). |
+| [Brick Bot Puzzles](books/brick-bot-puzzles/README.md) | Children's puzzle book, four spatial puzzles | All 24 pages and the covers are built. Waiting on the owner's text, look and steps. See its [progress log](books/brick-bot-puzzles/progress.md). |
 | [Helpful Little Tricks](books/helpful-little-tricks/README.md) | Children's picture book | All 66 pages and the covers are built. A top-down review has been carried out. Waiting on the owner's text and steps. See its [progress log](books/helpful-little-tricks/progress.md). |
 
 ## The factory

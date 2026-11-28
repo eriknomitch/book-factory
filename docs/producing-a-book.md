@@ -179,6 +179,19 @@ A book that tells one continuous story is made of story spreads, not lessons ([A
 - The front matter still has an odd number of pages: the build checks that every `left` page is a left-hand page.
 - Read the whole text aloud after any change to it. A story is judged by how it sounds from the first page to the last, and no check does that.
 
+### A puzzle
+
+A book of puzzles is made of the two units above, with no third ([ADR 0035](adrs/0035-brick-bot-puzzles-four-puzzles-in-24-pages.md)). A puzzle is a lesson, which asks, followed by a story spread, which answers. The answer is then never on the opening that asks the question. Set `layout.turn_lead` to "Hint:" and the lesson's second page gives a hint where another book gives the child a turn.
+
+A picture on which the answer depends is not drafted from words ([ADR 0036](adrs/0036-puzzle-pictures-laid-out-by-arithmetic.md)).
+
+- Write the puzzle as data in a script in the book's folder, and have the script assert that exactly one choice is right. [books/brick-bot-puzzles/art/blueprints/make.py](../books/brick-bot-puzzles/art/blueprints/make.py) is one such script.
+- Have the script draw the layout: a flat diagram at the size of a page. Render it with `python3 -m factory.art finalize <book> <target> <layout>.png`. No draft is painted.
+- Compare the render with the data, item by item, before promoting it. A render is a new picture: one moved a flag to the other claw.
+- Draw small pictures large. Four photos on one page were redrawn loosely at their printed size and exactly when the layout was filled with them. Promote such a render with `--shrink`, and place the letters on the master.
+- For a scene around a puzzle, draft as usual and give the layout of its exact part as a reference: `references: [art/blueprints/<layout>.png]` in the page's YAML.
+- Run the script again after any change to a puzzle, and check that it exited without an error before rendering anything from its layouts.
+
 ### Words on a picture
 
 A page may carry labels: words the build sets in the book's typeface on top of the picture ([ADR 0017](adrs/0017-words-on-pictures-are-set-as-live-type.md)).
@@ -191,6 +204,7 @@ labels:
 ```
 
 - `x` and `y` are in inches from the top-left of the trimmed page, at the centre of the label. On a preview image, 100 pixels are one inch.
+- `width` is the width in inches of the box the label is centred in, 3 in unless given. A long line needs a wider one. `regular: true` sets the lighter weight.
 - `color` is `blue`, `red`, or `paper`. `plate: true` puts a paper-coloured patch behind the word. `*word*` takes the accent colour.
 - Set them by eye. Build, look at the preview, and move them. Keep them 0.5 in inside the trim: the build checks that.
 - Keep them large enough to read. If the book sets `layout.label_min_pt`, the build warns about each label under it ([ADR 0023](adrs/0023-a-lower-size-limit-for-words-on-pictures.md)). A warning that cannot be fixed with type is listed in `progress.md`.
@@ -258,7 +272,7 @@ A draft must pass every line that applies.
 | No text | No letters or numbers anywhere, including on signs, calendars, and clothing |
 | Headline area | Empty paper. The build measures this, but look as well. |
 | Edges | Nothing important within 0.5 in of the trim. Faces and hands are not cut by the page edge. |
-| Style | Watercolor and pencil on cream paper, like the references. Not glossy, not 3D. |
+| Style | The book's style, like the references. For `watercolor-pencil`: watercolor and pencil on cream paper, not glossy, not 3D. |
 | Nothing that belongs to someone else | No brand names, logos, or recognizable characters or toys |
 | Sense | A child of five would know what is happening in the picture |
 

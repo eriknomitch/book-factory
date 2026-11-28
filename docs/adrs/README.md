@@ -39,6 +39,9 @@ One file per decision. A record states the context, the decision, and the conseq
 | [0031](0031-image-models-in-one-file.md) | Image models in one file, with a draft model and a quality model | Accepted | 2026-11-28 |
 | [0032](0032-free-images-outside-any-book.md) | Free images outside any book, saved untracked with their metadata | Accepted | 2026-11-28 |
 | [0033](0033-a-simulated-reading-by-a-persona.md) | A simulated reading of a book by a persona, with a skill | Accepted | 2026-11-28 |
+| [0034](0034-a-technical-drawing-art-style.md) | A technical-drawing art style | Accepted | 2026-11-28 |
+| [0035](0035-brick-bot-puzzles-four-puzzles-in-24-pages.md) | Brick Bot Puzzles: four puzzles, each a puzzle spread and an answer spread, in 24 pages | Accepted | 2026-11-28 |
+| [0036](0036-puzzle-pictures-laid-out-by-arithmetic.md) | A picture that carries a puzzle is laid out by arithmetic, then rendered | Accepted | 2026-11-28 |
 
 ## Statuses
 
