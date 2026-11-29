@@ -1,8 +1,8 @@
 """Load a book folder into a flat list of pages.
 
-A book is `books/<name>/book.yaml` plus one folder per lesson under `lessons/`
-or per story spread under `story/`, and one YAML file per front or back matter
-page under `matter/`.
+A book is `books/<name>/book.yaml` plus one folder per lesson under `lessons/`,
+per story spread under `story/`, or per spread of letter puzzles under `puzzles/`,
+and one YAML file per front or back matter page under `matter/`.
 """
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ from pathlib import Path
 
 import yaml
 
+from . import puzzles as letter_puzzles
 from .style import load_config
 
 REPO = Path(__file__).resolve().parent.parent
@@ -21,7 +22,7 @@ NO_KERN = 'font-kerning: none; font-feature-settings: "kern" 0'
 
 @dataclass
 class Page:
-    kind: str                 # "lesson", "story", "title", "text", "chart" or "blank"
+    kind: str                 # "lesson", "story", "puzzles", "title", "text", "chart" or "blank"
     source: str               # where the page comes from, for error messages
     headline: list[str] = field(default_factory=list)   # lines, *word* marks the accent colour
     caption: list[str] = field(default_factory=list)    # lines, at most two
@@ -37,6 +38,13 @@ class Page:
     body: list[str] = field(default_factory=list)       # paragraphs of a text page
     small: list[str] = field(default_factory=list)      # small print at the foot of a text page
     write_in: str | None = None                         # a label with a line to write on, e.g. "This book belongs to"
+    chapter: str = ""                                   # a story page that opens a chapter: the small line, e.g. "Chapter 1"
+    heading: str = ""                                   # and the chapter's title, set above the text
+    puzzles: list[dict] = field(default_factory=list)   # a puzzles page: its letter puzzles, numbered through the spread
+    last: dict | None = None                            # a puzzles page: the story's last line and the boxes of its last word
+    code: bool = False                                  # a puzzles page: print the number code A = 1 ... Z = 26
+    pictures: list[dict] = field(default_factory=list)  # a puzzles page: small pictures cut from masters
+    unit: dict | None = None                            # on the last page of a puzzles spread: word, boxes, answers, for the checks
     alt: str = ""
     art: Path | None = None   # master image, or None for a text-only page
     nav_label: str | None = None
@@ -62,7 +70,7 @@ class Page:
 
     @property
     def text_html(self) -> str:
-        return "<br/>".join(accent(line) for line in self.text)
+        return "<br/>".join(blank_boxes(accent(line)) for line in self.text)
 
     @property
     def caption_html(self) -> str:
@@ -100,6 +108,14 @@ def accent(text: str) -> str:
         f'<span class="accent">{html.escape(p)}</span>' if i % 2 else html.escape(p)
         for i, p in enumerate(text.split("*"))
     )
+
+
+BLANKS = re.compile(r"\[(_+)\]")
+
+
+def blank_boxes(escaped: str) -> str:
+    """[______] in a line of a story is a word left out: one short rule to write on for each letter."""
+    return BLANKS.sub(lambda m: '<span class="blanks">' + '<span class="blank"></span>' * len(m.group(1)) + "</span>", escaped)
 
 
 def _lines(text: str | None) -> list[str]:
@@ -167,10 +183,48 @@ def story_pages(d: Path, slug: str) -> list[Page]:
         p = spread[part]
         pages.append(Page(
             kind="story", source=f"story/{slug}:{part}", text=_lines(p.get("text")),
+            chapter=str(p.get("chapter", "")), heading=str(p.get("heading", "")),
             kern=bool(p.get("kern", True)), labels=label_list(p.get("labels"), f"story/{slug}:{part}"),
             alt=" ".join(p.get("alt", "").split()), art=sdir / p.get("art", f"{part}.jpg"),
             nav_label=spread.get("nav_label") if not pages else None,
         ))
+    return pages
+
+
+def puzzle_pages(d: Path, slug: str) -> list[Page]:
+    """The two pages of one spread of letter puzzles, from puzzles/SLUG/puzzles.yaml (ADR 0038).
+
+    Each puzzle's answer is one letter. The letters, put in the boxes that carry their numbers, spell `word`:
+    the last word of the story so far. `boxes` gives, for each letter of the word from left to right, the
+    number of the puzzle that supplies it; without it the puzzles spell the word in order."""
+    pdir = d / "puzzles" / slug
+    unit = yaml.safe_load((pdir / "puzzles.yaml").read_text())
+    word = str(unit["word"]).upper()
+    boxes = [int(b) for b in unit.get("boxes") or range(1, len(word) + 1)]
+    pages, answers, number = [], {}, 0
+    for part in ("left", "right"):
+        p = unit[part]
+        items = []
+        for q in p.get("puzzles") or []:
+            number += 1
+            answers[number] = {"letter": str(q["answer"]).upper(), "fits": letter_puzzles.solve(q), "kind": q["kind"]}
+            items.append({"number": number, "kind": q["kind"], "text": letter_puzzles.wording(q),
+                          "text_html": accent(letter_puzzles.wording(q)),
+                          "show": letter_puzzles.show(q), "show_html": letter_puzzles.show_html(letter_puzzles.show(q))})
+        last = None
+        if p.get("last"):
+            last = {"lines": _lines(p["last"]), "html": "<br/>".join(accent(l) for l in _lines(p["last"])),
+                    "boxes": boxes, "end": str(p.get("last_end", "."))}
+        pages.append(Page(
+            kind="puzzles", source=f"puzzles/{slug}:{part}", headline=_lines(p.get("headline", "")),
+            headline_pt=p.get("headline_pt"), caption=_lines(p.get("caption")), puzzles=items, last=last,
+            code=bool(p.get("code", False)),
+            pictures=[{**pic, "art": d / pic["art"]} for pic in p.get("pictures") or []],
+            labels=label_list(p.get("labels"), f"puzzles/{slug}:{part}"),
+            alt=" ".join(str(p.get("alt", "")).split()),
+            nav_label=unit.get("nav_label") if part == "left" else None,
+        ))
+    pages[-1].unit = {"slug": slug, "word": word, "boxes": boxes, "answers": answers}
     return pages
 
 
@@ -221,6 +275,8 @@ def load(name: str) -> Book:
             pages += lesson_pages(d, entry["lesson"], cfg, lesson_no)
         elif isinstance(entry, dict) and "story" in entry:
             pages += story_pages(d, entry["story"])
+        elif isinstance(entry, dict) and "puzzles" in entry:
+            pages += puzzle_pages(d, entry["puzzles"])
         else:
             pages.append(matter_page(d, cfg, entry))
     for i, p in enumerate(pages, 1):
@@ -234,6 +290,8 @@ def page_for(book: Book, target: str) -> Page:
     path, _, part = target.partition(":")
     if part and path.startswith("story/"):
         return next(p for p in story_pages(book.dir, path.split("/", 1)[1]) if p.source == target)
+    if part and path.startswith("puzzles/"):
+        return next(p for p in puzzle_pages(book.dir, path.split("/", 1)[1]) if p.source == target)
     if part:
         return next(p for p in lesson_pages(book.dir, path.split("/", 1)[1], book.cfg) if p.source == target)
     return matter_page(book.dir, book.cfg, path.split("/", 1)[1])

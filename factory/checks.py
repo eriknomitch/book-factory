@@ -98,7 +98,8 @@ def text_zone_bottom(book: Book, page: Page) -> float:
     if page.kind == "text" and page.body:
         return body_bottom(book, page)
     if page.kind == "story":
-        return L["headline_top"] + len(page.text) * L["story_pt"] * L["story_leading"] / 72
+        head = L["chapter"]["height"] if page.heading else 0   # a chapter's title pushes the text down
+        return L["headline_top"] + head + len(page.text) * L["story_pt"] * L["story_leading"] / 72
     if page.caption:
         return L["caption_top"] + len(page.caption) * L["caption_pt"] * 1.25 / 72
     size = page.headline_pt or L["headline_pt"]
@@ -171,14 +172,21 @@ def check_sources(book: Book, r: Report) -> None:
             part = p.source.rpartition(":")[2]
             r.ok(p.side == ("verso" if part == "left" else "recto"), f"{p.source}: is a {part}-hand page",
                  f"page {p.number}")
-            r.ok(len(p.text) <= L["story_lines"], f"{p.source}: text is at most {L['story_lines']} lines",
-                 f"{len(p.text)} lines")
+            most = L["story_lines"] - (L["chapter"]["lines"] if p.heading else 0)   # a chapter's title takes the room of some lines
+            r.ok(len(p.text) <= most, f"{p.source}: text is at most {most} lines", f"{len(p.text)} lines")
             avail = (tw - 2 * L["side_margin"]) * 72
+            if p.heading:
+                width = line_width(p.heading, bold, L["chapter"]["pt"])
+                r.ok(width <= avail, f"{p.source}: chapter title fits", f'"{p.heading}" is {width:.0f} pt wide, {avail:.0f} pt available')
             for line in p.text:
+                # a word left out, [____], is set as one rule of 0.9 em for each letter: an "n" is no narrower in any typeface used
+                line = re.sub(r"\[(_+)\]", lambda m: "nn" * len(m.group(1)), line)
                 width = line_width(line.replace("*", ""), regular, L["story_pt"], p.kern)
                 r.ok(width <= avail, f"{p.source}: text line fits",
                      f'"{line}" is {width:.0f} pt wide, {avail:.0f} pt available')
-        if p.kind in ("lesson", "text", "chart") and (p.headline or p.kind != "text"):
+        if p.kind == "puzzles":
+            check_puzzles(book, p, r, bold, regular)
+        if p.kind in ("lesson", "text", "chart", "puzzles") and (p.headline or p.kind not in ("text", "puzzles")):
             size = p.headline_pt or L["headline_pt"]
             r.ok(bool(p.headline), f"{p.source}: has a headline")
             r.ok(len(p.headline) <= 2, f"{p.source}: headline is at most two lines", f"{len(p.headline)} lines")
@@ -253,6 +261,62 @@ def check_sources(book: Book, r: Report) -> None:
                      f"{busy:.1%} of the text area is painted, limit 1%")
 
 
+def check_puzzles(book: Book, p: Page, r: Report, bold: ImageFont.FreeTypeFont, regular: ImageFont.FreeTypeFont) -> None:
+    """A page of letter puzzles (ADR 0038): each puzzle has one answer, the answers spell the word, and the page holds them."""
+    L, Z = book.cfg["layout"], book.cfg["layout"]["puzzle"]
+    tw, th = book.trim
+    part = p.source.rpartition(":")[2]
+    r.ok(p.side == ("verso" if part == "left" else "recto"), f"{p.source}: is a {part}-hand page", f"page {p.number}")
+    # room: the puzzles share the height between the headline and the foot, and each needs its words and what it shows
+    top = Z["top"] if p.headline else Z["top_plain"]
+    bottom = Z["last_top"] if p.last else (Z["code_top"] if p.code else th - L["side_margin"])
+    width = (tw - 2 * L["side_margin"] - Z["num"] - 0.25) * 72
+    if p.puzzles:
+        each = (bottom - top - Z["gap"]) / len(p.puzzles) * 72
+        for q in p.puzzles:
+            need = wrapped_lines(q["text"], regular, Z["pt"], width) * Z["pt"] * 1.3
+            if q["show"]:
+                need += Z["pt"] * 0.3 + (Z["dot"] * 72 * 1.4 if "dots" in q["show"] else Z["show_pt"] * 1.25)
+                r.ok(show_width(q["show"], bold, Z) <= width, f"{p.source}: puzzle {q['number']} fits the width",
+                     f"{show_width(q['show'], bold, Z):.0f} pt wide, {width:.0f} pt available")
+            r.ok(need + 8 <= each, f"{p.source}: puzzle {q['number']} fits its share of the page",
+                 f"needs {need:.0f} pt, has {each:.0f} pt")
+    if p.last:
+        avail = (tw - 2 * L["side_margin"]) * 72
+        for line in p.last["lines"]:
+            w = line_width(line.replace("*", ""), regular, Z["last_pt"])
+            r.ok(w <= avail, f"{p.source}: last line fits", f'"{line}" is {w:.0f} pt wide, {avail:.0f} pt available')
+        boxes = len(p.last["boxes"]) * (Z["box"] + 0.12 + 5 / 72) * 72 + Z["last_pt"]
+        r.ok(boxes <= avail, f"{p.source}: the boxes of the last word fit", f"{boxes:.0f} pt wide, {avail:.0f} pt available")
+        end = Z["last_top"] + (len(p.last["lines"]) * Z["last_pt"] * 1.35 + Z["last_pt"] * 0.55) / 72 + Z["box"] + 0.2 + Z["num"] * 0.62
+        r.ok(end <= th - 0.5, f"{p.source}: the last word ends inside the safety margin", f"ends {end:.2f} in from the top")
+    if p.code:
+        end = Z["code_top"] + (Z["code_pt"] * 0.8 * 1.3 + 3 + 2 * (Z["code_pt"] * 1.72 * 1.15 + 4)) / 72
+        r.ok(end <= th - 0.5, f"{p.source}: the code ends inside the safety margin", f"ends {end:.2f} in from the top")
+    if p.unit:
+        u = p.unit
+        for n, a in u["answers"].items():
+            r.ok(a["fits"] == {a["letter"]}, f"puzzles/{u['slug']}: puzzle {n} has exactly one answer, and it is {a['letter']}",
+                 f"a {a['kind']} puzzle whose data gives {', '.join(sorted(a['fits'])) or 'no letter'}")
+        r.ok(sorted(u["boxes"]) == list(range(1, len(u["answers"]) + 1)) and len(u["boxes"]) == len(u["word"]),
+             f"puzzles/{u['slug']}: every puzzle fills one box of the word", f"boxes {u['boxes']} for {len(u['answers'])} puzzles")
+        spelled = "".join(u["answers"].get(b, {}).get("letter", "?") for b in u["boxes"])
+        r.ok(spelled == u["word"], f"puzzles/{u['slug']}: the answers spell the word", f"{spelled}, the word is {u['word']}")
+        pages = [q for q in book.pages if q.kind == "puzzles" and q.source.startswith(f"puzzles/{u['slug']}:")]
+        counted = any(a["kind"] == "count" for a in u["answers"].values())
+        r.ok(not counted or any(q.code for q in pages), f"puzzles/{u['slug']}: a puzzle that counts has the number code on its spread")
+        r.ok(any(q.last for q in pages), f"puzzles/{u['slug']}: the spread has the boxes of its word")
+
+
+def show_width(show: dict, bold: ImageFont.FreeTypeFont, Z: dict) -> float:
+    """Width in points of what a puzzle sets large: letters in cells of 1.25 em, words with their spacing, or dots."""
+    if "dots" in show:
+        return sum(n * Z["dot"] * 1.28 + Z["dot"] * 0.9 for n in show["dots"]) * 72 + sum(show["dots"]) * 3
+    if "letters" in show:
+        return len(show["letters"]) * 1.25 * Z["show_pt"]
+    return sum(bold.getlength(w) / 1000 * Z["show_pt"] * 1.0 + (0.06 * len(w) + 0.7) * Z["show_pt"] for w in show["words"])
+
+
 # ---------------------------------------------------------------------- PDF
 
 def check_pdf(book: Book, pdf: Path, prof: dict, name: str, r: Report) -> None:
@@ -290,6 +354,11 @@ def check_pdf(book: Book, pdf: Path, prof: dict, name: str, r: Report) -> None:
         sizes.append(L["number"]["pt"])
     if any(p.kind == "story" for p in book.pages):
         sizes.append(L["story_pt"])
+    if any(p.heading for p in book.pages):
+        sizes += [L["chapter"]["pt"], L["chapter"]["no_pt"]]
+    if any(p.kind == "puzzles" for p in book.pages):
+        Z = L["puzzle"]
+        sizes += [Z["pt"], Z["intro_pt"], Z["num_pt"] * 0.62, Z["last_pt"], Z["code_pt"] * 0.72]
     if any(p.kind == "chart" for p in book.pages):
         sizes += [L["chart"]["name_pt"], L["chart"]["badge_pt"]]
     smallest = min(sizes + [p.headline_pt for p in book.pages if p.headline_pt])

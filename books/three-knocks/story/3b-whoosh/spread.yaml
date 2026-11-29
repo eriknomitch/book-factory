@@ -1,0 +1,46 @@
+title: "Chapter 3, second spread: three things at once"
+
+left:
+  text: |
+    Then three things happened at once.
+    Grandpa shook the pepper pot,
+    and pepper flew right up the dragon’s nose.
+    The dragon gulped its soup much too fast.
+    And Nell, reaching out to catch the bowl,
+    got her fingers under its little green arms.
+    The dragon’s eyes went wide. Its cheeks
+    went round. Its tail stuck straight up.
+  picture: >-
+    All three things in one picture: Grandpa's pepper cloud, the tipping soup bowl, Nell's
+    hands under the dragon's arms. The dragon's eyes are huge, its cheeks puffed, its tail
+    straight up.
+  alt: >-
+    At the kitchen table the grandfather shakes a pepper pot and a cloud of pepper floats to
+    the dragon's nose. The dragon's soup bowl tips over. The girl's hands are under the
+    dragon's arms. The dragon's eyes are huge and its cheeks are puffed out.
+  art: left.jpg
+  clear_top: 44
+  prompt: |
+    Inside the round lighthouse kitchen at night, at the round table with the checked cloth. THE LITTLE DRAGON sits on the table facing us with its eyes enormous and round, its cheeks puffed out like two balls with its mouth shut tight, and its tail sticking straight up in the air. On the right GRANDPA holds a small pepper pot upside down above a soup bowl, and a little grey cloud of pepper dots floats from it to the dragon's nose. In front of the dragon a white soup bowl is tipping over with a spoon flying out of it. On the left NELL reaches across with both arms, and her two hands are under the dragon's front arms, on its sides. Everyone is small and low. No flame and no smoke are in the picture yet.
+
+right:
+  text: |
+    WHOOSH!
+    A flame as long as a broom shot over the table
+    and toasted every slice of bread.
+    “Its fire is back!” said Grandpa.
+    “But what did it?”
+    Nell looked at the pepper pot. She looked
+    at the soup. She looked at her ten fingers.
+    “I know,” she said. “It was the [______].”
+  picture: >-
+    The dragon breathes a long flame across the table and toasts a row of bread. Nell and
+    Grandpa lean back, amazed and delighted.
+  alt: >-
+    The little dragon breathes a long yellow and orange flame across the kitchen table and
+    toasts a row of bread slices. The girl and her grandfather lean back with their arms up,
+    amazed.
+  art: right.jpg
+  clear_top: 44
+  prompt: |
+    Inside the round lighthouse kitchen at night, at the round table with the checked cloth. THE LITTLE DRAGON stands on the left end of the table, seen from the side and facing right, and breathes one long flat flame of yellow and orange straight along the table to the right. The flame passes over a row of four slices of bread standing in a toast rack, and the slices are turning golden brown. Behind the table, NELL and GRANDPA lean back from the flame, small and low, with their arms thrown up and big open-mouthed smiles of surprise. Grandpa's cap is flying off his head. The flame lights everything warm yellow.

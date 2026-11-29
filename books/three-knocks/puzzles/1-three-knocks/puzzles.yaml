@@ -1,0 +1,28 @@
+# The puzzles of chapter 1
+# Each puzzle's answer is one letter. The build works every answer out again from the data below, and
+# checks that the letters, put in the boxes that carry their numbers, spell the word (ADR 0038).
+title: "The puzzles of chapter 1"
+nav_label: "Puzzles: what sat on the step?"
+word: DRAGON                 # the last word of the chapter
+boxes: [6, 4, 1, 5, 2, 3]   # for each letter of the word, left to right: the number of the puzzle that gives it
+
+left:
+  headline: |
+    What sat on the *step*?
+  caption: |
+    6 puzzles. 6 letters. One last word.
+  code: true                 # the lamp code, for the puzzle that counts
+  puzzles:
+    - {kind: common, words: [CAT, MAP, HAND], answer: A}
+    - {kind: odd, row: "C C C C O C C", answer: O}
+    - {kind: gap, row: "L M _ O P", answer: N}
+
+right:
+  puzzles:
+    - {kind: in-out, in: [RAIN], out: [PAIN], answer: R}
+    - {kind: count, dots: [5, 2], answer: G}
+    - {kind: swap, from: LOG, to: DOG, clue: "an animal that barks", answer: D}
+  last: |
+    And there on the step,
+    small and green and dripping wet, sat a
+  last_end: "."

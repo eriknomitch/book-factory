@@ -1,0 +1,28 @@
+# The puzzles of chapter 4
+# Each puzzle's answer is one letter. The build works every answer out again from the data below, and
+# checks that the letters, put in the boxes that carry their numbers, spell the word (ADR 0038).
+title: "The puzzles of chapter 4"
+nav_label: "Puzzles: what is out there?"
+word: MOTHER                 # the last word of the chapter
+boxes: [6, 3, 1, 5, 2, 4]   # for each letter of the word, left to right: the number of the puzzle that gives it
+
+left:
+  headline: |
+    What is out in the *dark*?
+  caption: |
+    6 puzzles. 6 letters. One last word.
+  code: true                 # the lamp code, for the puzzle that counts
+  puzzles:
+    - {kind: add, from: RAIN, to: TRAIN, clue: "something that runs on rails", answer: T}
+    - {kind: first, word: EGG, clue: "A hen lays me, and you can crack me.", answer: E}
+    - {kind: sound, word: oh, clue: "Which letter sounds just like what you say when you get a surprise?", answer: O}
+
+right:
+  puzzles:
+    - {kind: count, sum: [9, 9], answer: R}
+    - {kind: swap, from: CAT, to: HAT, clue: "something you wear on your head", answer: H}
+    - {kind: in-out, in: [MOON], out: [NOON], answer: M}
+  last: |
+    It had wings as wide as sails.
+    “Oh!” said Nell. “Flicker, it is your
+  last_end: "!”"

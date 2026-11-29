@@ -1,0 +1,10 @@
+# Page 1. The title, the subtitle and the author come from book.yaml. The same picture is the front cover.
+# It must not show the dragon: what knocked is the last word of chapter 1.
+template: title
+alt: >-
+  A red and white striped lighthouse stands on a small rock in a dark, stormy sea. Its lamp shines,
+  and at the foot of the tower the door is open a little, with warm light in the gap.
+art: title-page.jpg
+clear_top: 54
+prompt: |
+  A stormy night at sea. THE LIGHTHOUSE stands on its small grey rock in the middle of the picture, small and whole, from the rock up to its glass lamp room, which shines bright warm yellow with two short flat beams of pale yellow light to the left and right. At the foot of the tower the dark green door is open only a little, and a thin shape of warm yellow light falls out of the gap onto the wet rock. One small window halfway up the tower is lit yellow. Around the rock the sea is dark teal and navy, with big rolling waves with white crests. Behind the tower the night sky is one flat dark navy shape with slanting white streaks of rain, wider than the tower, with an uneven painted top edge just above the lamp room. The whole lighthouse, with its lamp room and the sky around it, is in the lower 44 percent of the image. No people, no animals and no creatures are in the picture.

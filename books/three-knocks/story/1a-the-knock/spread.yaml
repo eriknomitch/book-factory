@@ -1,0 +1,44 @@
+title: "Chapter 1, first spread: somebody knocks"
+nav_label: "Chapter 1: Three Knocks"   # this chapter's entry in the ebook's contents
+
+left:
+  chapter: Chapter 1
+  heading: Three Knocks
+  text: |
+    Nell lived in a lighthouse with her grandpa.
+    It had ninety-nine steps and one great lamp.
+    Nobody ever came to the door.
+    The sea was too wild, and the rock was too far.
+    Then, one stormy night,
+    somebody knocked.
+  picture: >-
+    Nell and Grandpa at supper in the round kitchen, warm and safe, with the storm at the
+    window. It introduces both of them.
+  alt: >-
+    A girl with two curly hair puffs and her grandfather, in a fisherman's cap, sit at a
+    round table with bowls of soup in a lighthouse kitchen. Rain beats on a small dark
+    window.
+  art: left.jpg
+  clear_top: 46
+  prompt: |
+    Inside the round lighthouse kitchen at night, with its curved whitewashed wall, the black iron stove with a kettle, and the round table with the red and white checked cloth. NELL and GRANDPA sit on the two wooden chairs at the table, each with a bowl of soup and a spoon, seen from the front, both small and low in the picture. Grandpa lifts his spoon. Nell has stopped eating and has turned her head to listen, with wide eyes. THE LANTERN stands on the table and glows. In the wall behind them is one small round window, dark navy with white streaks of rain. No dragon and no animal is in the picture.
+
+right:
+  text: |
+    Knock. Knock. Knock.
+    “That is only the wind,” said Grandpa.
+    Knock. Knock. Knock.
+    “The wind does not knock three times,”
+    said Nell. She took the lantern and went down,
+    round and round, all ninety-nine steps.
+    Something was scratching at the wood.
+    Something was sniffing under the door.
+  picture: >-
+    Nell alone on the spiral stairs, going down with the lantern.
+  alt: >-
+    The girl walks down a black iron spiral staircase inside the round white tower. She
+    holds a glowing lantern out in front of her.
+  art: right.jpg
+  clear_top: 44
+  prompt: |
+    Inside the lighthouse tower at night: the black iron spiral staircase winding down against the curved whitewashed wall. NELL walks down the stairs, seen from the side, small, in the middle of the picture, holding THE LANTERN out in front of her with one hand and the handrail with the other. She looks down into the dark below with a brave, careful face. The lantern makes a round shape of warm yellow light on the wall around her, and the wall further away is a darker blue-grey. Only Nell is in the picture.
