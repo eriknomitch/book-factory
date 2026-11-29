@@ -12,15 +12,36 @@ html, body { margin: 0; padding: 0; }
 .bg { position: absolute; left: 0; top: 0; width: {{ g.width }}in; height: {{ g.height }}in; z-index: 0; }
 .t { position: absolute; z-index: 1; margin: 0; text-align: center; font-family: "{{ font.family }}"; color: {{ colors.blue }}; }
 .accent { color: {{ colors.red }}; }
+{#- On a band, the front type and the back panel's headline and lead take the band's own colours. #}
+.title, .author, .back-headline, .back-lead { color: {{ ink.title if band else colors.blue }}; }
+.title .accent, .back-headline .accent, .back-lead .accent { color: {{ ink.accent }}; }
 .front { left: {{ fx + layout.side_margin }}in; width: {{ g.trim_w - 2 * layout.side_margin }}in; }
 .back { left: {{ bx + cover.back.margin }}in; width: {{ g.trim_w - 2 * cover.back.margin }}in; }
-.title { top: {{ fy + layout.title_top }}in; font-weight: 600; font-size: {{ layout.title_pt }}pt; line-height: 1.02; }
-.subtitle { top: {{ fy + layout.subtitle_top }}in; font-weight: 600; font-size: {{ layout.subtitle_pt }}pt; color: {{ colors.red }}; }
-.badge { display: inline-block; width: {{ layout.subtitle_pt * 1.65 }}pt; height: {{ layout.subtitle_pt * 1.65 }}pt;
-  line-height: {{ layout.subtitle_pt * 1.65 }}pt; border-radius: 50%; background: {{ colors.yellow }};
-  color: {{ colors.blue }}; margin-right: {{ layout.subtitle_pt * 0.25 }}pt; }
-.author { top: {{ fy + layout.author_top }}in; font-weight: 400; font-size: {{ layout.author_pt }}pt; }
+.title { top: {{ fy + ft.title_top }}in; font-weight: 600; font-size: {{ ft.title_pt }}pt; line-height: 1.02; }
+.subtitle { top: {{ fy + ft.subtitle_top }}in; font-weight: 600; font-size: {{ ft.subtitle_pt }}pt; color: {{ sub_color }}; }
+.badge { display: inline-block; width: {{ ft.subtitle_pt * 1.65 }}pt; height: {{ ft.subtitle_pt * 1.65 }}pt;
+  line-height: {{ ft.subtitle_pt * 1.65 }}pt; border-radius: 50%; background: {{ colors.yellow }};
+  color: {{ colors.blue }}; margin-right: {{ ft.subtitle_pt * 0.25 }}pt; }
+.author { top: {{ fy + ft.author_top }}in; font-weight: 400; font-size: {{ ft.author_pt }}pt; }
+{#- Captions under the front panel's small pictures. Kerning is off: the typeface pulls a capital V into its neighbour. #}
+.cap { width: 3in; font-weight: 600; line-height: 1.12; color: {{ caption_color }}; font-kerning: none; font-feature-settings: "kern" 0; }
+{%- if bubble %}
+.bubble { left: {{ fx + bubble.x }}in; top: {{ fy + bubble.y }}in; width: {{ bubble.width }}in; box-sizing: border-box;
+  padding: {{ bubble.get("pad", 0.16) }}in 0; border-radius: {{ bubble.get("pad", 0.16) * 2.8 }}in; font-weight: 600;
+  font-size: {{ bubble.pt }}pt; line-height: 1.1; background: {{ c(bubble.get("color", "yellow")) }}; color: {{ c(bubble.get("ink", "blue")) }}; }
+.tail { position: absolute; z-index: 1; left: {{ fx + bubble.tail[0] }}in; top: {{ fy + bubble.tail[1] }}in; width: 0; height: 0;
+  border-style: solid; border-width: {{ bubble.get("tail_h", 0.4) }}in {{ bubble.get("tail_w", 0.3) }}in 0 0.04in;
+  border-color: {{ c(bubble.get("color", "yellow")) }} transparent transparent transparent; }
+{%- endif %}
+{%- if badge_mark %}
+.mark { left: {{ fx + badge_mark.x }}in; top: {{ fy + badge_mark.y }}in; width: {{ badge_mark.size }}in; height: {{ badge_mark.size }}in;
+  border-radius: 50%; background: {{ c(badge_mark.get("color", "red")) }}; color: {{ c(badge_mark.get("ink", "paper")) }};
+  font-weight: 600; font-size: {{ badge_mark.pt }}pt; line-height: 1.08; }
+.mark span { display: block; margin-top: {{ (badge_mark.size - badge_mark.lines | length * badge_mark.pt * 1.08 / 72) / 2 }}in; }
+{%- endif %}
 .back-headline { top: {{ by + cover.back.headline_top }}in; font-weight: 600; font-size: {{ cover.back.headline_pt }}pt; line-height: 1.08; }
+.back-lead { top: {{ by + cover.back.get("lead_top", 0) }}in; font-weight: 600; font-size: {{ cover.back.get("lead_pt", cover.back.body_pt) }}pt; line-height: 1.4; font-kerning: none; font-feature-settings: "kern" 0; }
+.back-lead p { margin: 0; }
 .back-body { top: {{ by + cover.back.body_top }}in; font-weight: 400; font-size: {{ cover.back.body_pt }}pt; line-height: 1.45; }
 .back-body p { margin: 0 0 {{ cover.back.body_pt * 0.7 }}pt 0; }
 .back-small { top: {{ by + cover.back.get("small_top", 0) }}in; font-weight: 600; font-size: {{ cover.back.get("small_pt", 12) }}pt; line-height: 1.4; }
@@ -30,6 +51,9 @@ html, body { margin: 0; padding: 0; }
 <img class="bg" src="{{ bg }}" alt=""/>
 {%- if back %}
 <h2 class="t back back-headline">{{ back_headline }}</h2>
+{%- if back_lead %}
+<div class="t back back-lead">{% for para in back_lead %}<p>{{ para }}</p>{% endfor %}</div>
+{%- endif %}
 <div class="t back back-body">{% for para in back_body %}<p>{{ para }}</p>{% endfor %}</div>
 {%- if back_small %}
 <div class="t back back-small">{% for line in back_small %}<p>{{ line }}</p>{% endfor %}</div>
@@ -39,5 +63,15 @@ html, body { margin: 0; padding: 0; }
 <p class="t front subtitle">{{ subtitle_html }}</p>
 {%- if author %}
 <p class="t front author">{{ author }}</p>
+{%- endif %}
+{%- for cp in captions %}
+<p class="t cap" style="left: {{ cp.cx - 1.5 }}in; top: {{ cp.top }}in; font-size: {{ cp.pt }}pt">{{ cp.html }}</p>
+{%- endfor %}
+{%- if bubble %}
+<div class="tail"></div>
+<div class="t bubble">{{ bubble_html }}</div>
+{%- endif %}
+{%- if badge_mark %}
+<div class="t mark"><span>{{ badge_html }}</span></div>
 {%- endif %}
 </div></body></html>

@@ -74,43 +74,84 @@ art:
     - art/references/child-with-jar.jpg
     - art/references/jar-diagram.jpg
 
-# The cover (ADR 0018, which replaced 0014). The front panel repeats the title page's type. Positions are in
-# inches from the top-left of the trimmed page on that panel. Panel sizes are in factory/profiles.yaml.
+# The cover (ADR 0040, which replaced 0018). Positions are in inches from the top-left of the trimmed page on
+# that panel. Panel sizes are in factory/profiles.yaml. The design was chosen by two rounds of a blind test
+# (reviews/2026-11-29-will-it-sell/data.md): colour behind the title so the cover shows in a row of small
+# covers, the pictures on their own paper below it, and each picture named with the saying it stands for.
 cover:
   spine_text: false       # 66 pages is below every printer's minimum for spine text
-  front:                  # sized and placed so the author line fits between the catchphrase and the child
+  band:                   # a field of colour behind the title, across the back, the spine and the front
+    color: blue
+    bottom: 3.45          # where it ends at the sides of a panel
+    dip: 0.45             # how much lower its edge is in the middle of a panel
+    title: paper          # the colours of the type on it
+    accent: yellow
+    text: paper
+  front:
+    title_top: 0.5        # the front panel's own type positions; the title page keeps the layout's
+    title_pt: 76
+    subtitle_top: 2.68
+    subtitle_pt: 24
+    author_top: 3.3
+    author_pt: 15
     art: lessons/righty-tighty/benefit.jpg
-    width: 5.7
-    x: 1.4
-    y: 2.57
-    pictures:             # small pictures from inside the book, around the child: they show what kind of tricks these are
-      - {art: lessons/roy-g-biv/trick.jpg, crop: [0.02, 0.37, 1.0, 0.97], width: 1.75, x: 0.4, y: 4.45}
-      - {art: lessons/angry-elephants/trick.jpg, crop: [0.04, 0.37, 0.52, 0.98], width: 1.3, x: 0.45, y: 5.75}
-      - {art: lessons/planets/trick.jpg, crop: [0.468, 0.57, 0.895, 0.85], width: 1.45, x: 6.65, y: 4.5}
-      - {art: lessons/camel-humps/trick.jpg, crop: [0.5, 0.4, 1.0, 0.92], width: 1.3, x: 6.8, y: 5.5}
-      - {art: lessons/loop-swoop-pull/trick.jpg, crop: [0.71, 0.5, 0.99, 0.98], width: 0.8, x: 7.1, y: 6.85}
+    crop: [0.06, 0.15, 0.96, 1.0]
+    width: 4.5
+    x: 2.0
+    y: 4.02
+    caption_pt: 12.5
+    caption_gap: 0.08
+    caption_color: blue
+    pictures:             # four tricks a buyer knows by name, two for small children and two for bigger ones
+      - {art: lessons/roy-g-biv/trick.jpg, crop: [0.02, 0.37, 1.0, 0.97], width: 1.7, x: 0.45, y: 4.2,
+         caption: ["ROY G. BIV"]}
+      - {art: lessons/loop-swoop-pull/trick.jpg, crop: [0.71, 0.5, 0.99, 0.98], width: 0.85, x: 0.88, y: 6.0,
+         caption: ["Loop, swoop,", "and pull"]}
+      - {art: lessons/planets/trick.jpg, crop: [0.468, 0.57, 0.895, 0.85], width: 1.6, x: 6.35, y: 4.75,
+         caption: ["My Very", "Educated Mother…"]}
+      - {art: lessons/soggy-waffles/trick.jpg, crop: [0.02, 0.36, 0.62, 0.95], width: 1.15, x: 6.6, y: 6.4,
+         erase: [[0.575, 0.78, 0.64, 0.97]],   # the rim of the waffle plate, which the crop cannot leave out
+         caption: ["*N*ever *E*at", "*S*oggy *W*affles"]}
+    bubble:               # what the child with the lid is saying: it tells a buyer what kind of tricks these are
+      lines: ["Righty tighty,", "lefty loosey!"]
+      x: 4.85
+      y: 3.72
+      width: 1.75
+      pt: 13.5
+      tail: [5.2, 4.4]    # the top-left corner of the tail, which points down and to the left
+    badge:                # the age range, which every shopper in the test asked for
+      lines: ["Ages", "4 to 8"]
+      x: 6.95
+      y: 0.5
+      size: 1.05
+      pt: 13
   back:
     margin: 1.0
-    headline_top: 0.75
+    headline_top: 0.9
     headline_pt: 36
     headline: ["Tricky things", "made *easy*."]
-    body_top: 2.05
+    lead_top: 2.3         # set on the band, under the headline
+    lead_pt: 17
+    lead:
+      - "*Righty tighty, lefty loosey. Never Eat Soggy Waffles. When thunder roars, go indoors.*"
+    band_text_bottom: 3.1 # the headline and the lead end above this
+    body_top: 5.05
     body_pt: 15
     body:
-      - "*Righty tighty, lefty loosey. Never Eat Soggy Waffles. When thunder roars, go indoors.*"
       - "Here are thirty little sayings that grown-ups still use, for the child who is about to need them: to tie a bow, tell left from right, set the table, and stay safe in a storm."
       - "Read one a day. Try it together. Color a star for every trick learned."
     small: ["Ages 4 to 8"]   # the owner's choice, 2026-11-22
-    small_top: 4.25
+    small_top: 6.45
     small_pt: 14
-    text_bottom: 4.6      # the back text ends above this
-    pictures:             # small pictures from inside the book, in two rows above the barcode area
-      - {art: lessons/loop-swoop-pull/trick.jpg, crop: [0.02, 0.36, 0.98, 0.98], width: 1.6, x: 1.15, y: 4.7}
-      - {art: lessons/angry-elephants/trick.jpg, crop: [0.02, 0.36, 0.98, 0.98], width: 1.6, x: 3.45, y: 4.7}
-      - {art: lessons/alligator-mouth/trick.jpg, crop: [0.02, 0.38, 0.98, 1.0], width: 1.6, x: 5.75, y: 4.7}
-      - {art: lessons/eat-a-rainbow/trick.jpg, crop: [0.02, 0.36, 0.98, 0.98], width: 1.6, x: 1.15, y: 5.75}
-      - {art: lessons/camel-humps/trick.jpg, crop: [0.02, 0.36, 0.98, 0.98], width: 1.6, x: 3.45, y: 5.75}
-      - {art: lessons/planets/trick.jpg, crop: [0.02, 0.36, 0.98, 0.98], width: 1.6, x: 5.75, y: 5.75}
+    text_bottom: 6.75     # the back text ends above this
+    pictures:             # small pictures from inside the book, in a row under the band
+      - {art: lessons/angry-elephants/trick.jpg, crop: [0.02, 0.36, 0.98, 0.98], width: 1.45, x: 1.0, y: 3.98}
+      - {art: lessons/cut-and-choose/trick.jpg, crop: [0.02, 0.36, 0.98, 0.98], width: 1.45, x: 2.68, y: 3.98}
+      - {art: lessons/alligator-mouth/trick.jpg, crop: [0.02, 0.38, 0.98, 1.0], width: 1.45, x: 4.37, y: 3.98}
+      - {art: lessons/camel-humps/trick.jpg, crop: [0.02, 0.36, 0.98, 0.98], width: 1.45, x: 6.05, y: 3.98}
+      # two more, beside the barcode area
+      - {art: lessons/loop-swoop-pull/trick.jpg, crop: [0.02, 0.36, 0.98, 0.98], width: 1.45, x: 1.0, y: 6.95}
+      - {art: lessons/eat-a-rainbow/trick.jpg, crop: [0.02, 0.36, 0.98, 0.98], width: 1.45, x: 2.68, y: 6.95}
 
 # Page order: front matter, one entry per lesson folder under lessons/, back matter.
 # The front matter has an odd number of pages so that every lesson is one spread.
