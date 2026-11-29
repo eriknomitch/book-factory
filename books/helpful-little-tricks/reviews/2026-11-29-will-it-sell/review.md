@@ -28,11 +28,11 @@ Three people meet this book, in this order.
 
 The second and third were the subject of the earlier reviews. The first had not been looked at.
 
-The buyers differ. In the test, the grandparents, the fathers, the uncle, and the aunt wanted a cover that looked "properly published", and took a field of colour as the sign of it. The teachers, the home-schooling mother, the librarian, and the art teacher wanted a cover that looked painted, and took a field of colour as the sign of a workbook. The chosen cover answers both: colour behind the title, paper under the pictures.
+The buyers differ. Some took a field of colour as the sign of a book that is "properly published": both fathers who are not art teachers, the uncle, the aunt, and the grandfather. Others took it as the sign of a workbook, and wanted a cover that looked painted: the kindergarten teacher, the home-schooling mother, the librarian, and the art teacher. The chosen cover answers both: colour behind the title, paper under the pictures.
 
 ## 2. Use
 
-It is bought as a present more often than not: nine of the fourteen shoppers were buying for somebody else's child. A present has to look worth unwrapping, and its giver has to be sure of the age.
+It is often bought as a present: six of the fourteen shoppers were buying one, and two more were teachers buying for a class. A present has to look worth unwrapping, and its giver has to be sure of the age.
 
 It is read a little at a time. The earlier reviews gave it numbers, a "Your turn" line, and a chart of stars for that. A shopper cannot see any of it from outside. The listing now says it, and one of the product-page pictures shows the chart.
 
@@ -87,7 +87,7 @@ Where it is weak for a buyer, and stays weak:
 
 | Kept | Why |
 |---|---|
-| The title and "30 Tricks That Stick for Life!" | Both read at the size of a search result on every design. Three shoppers called the catchphrase a sales line. It is the owner's, and the cover must match the store's title. |
+| The title and "30 Tricks That Stick for Life!" | Both read at the size of a search result on every design. Five shoppers called the catchphrase a sales line or a large promise. It is the owner's, and the cover must match the store's title. |
 | The child with the jar as the picture on the front | With the speech bubble, it is the book's idea in one picture |
 | The inside of the book | Two reviews settled it. A third set of small changes before any reader has seen it would be guessing. |
 | "Ages 4 to 8" | The owner's choice. The doubt is real, and the answer is in the listing: which tricks are for which age. |

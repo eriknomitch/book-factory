@@ -2,7 +2,9 @@
 
 A picture book for children. It teaches practical everyday skills using simple tricks or mnemonics and warm, easy-to-understand illustrations.
 
-## Status (2026-11-22)
+## Status (2026-11-29)
+
+On 2026-11-29 the book was reviewed for whether it will sell: see the [outcome](reviews/2026-11-29-will-it-sell/outcome.md). It has a new cover, chosen by a blind test on simulated shoppers ([ADR 0040](../../docs/adrs/0040-a-cover-on-a-band-of-colour.md)), a store listing in [listing.yaml](listing.yaml) ([ADR 0041](../../docs/adrs/0041-a-listing-kit-for-each-book.md)), a [plan for putting it on sale](launch.md), four pictures painted again, and a [mock reading](readings/README.md) by a persona. The state below it is of 2026-11-22.
 
 All 30 lessons, the front matter, the ending, and the covers are built: 66 pages, with text-free artwork at print resolution and live type. A top-down review of the book was carried out in four stages on 2026-11-22, on a plan the owner approved: see its [outcome](reviews/2026-11-22-top-down/outcome.md). A second-pass review the same day changed the opening and enlarged the smallest words on the pictures: see its [outcome](reviews/2026-11-22-second-pass/outcome.md). The build passes every check. The current state, the next steps, and what is waiting on the owner are in [progress.md](progress.md).
 

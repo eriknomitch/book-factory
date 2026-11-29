@@ -4,31 +4,39 @@ The working log for this book. Newest entry first. An agent starting a session r
 
 ## Where it stands
 
-Last updated: 2026-11-22.
+Last updated: 2026-11-29.
 
 | | |
 |---|---|
-| Stage | Complete in draft, and reviewed from the top down twice. The owner's steps remain, and the text of page 2. |
+| Stage | Complete in draft, reviewed from the top down twice, and reviewed a third time on 2026-11-29 for whether it will sell. It has a new cover, a store listing, and a plan for putting it on sale. The owner's steps remain, and the owner's words. |
 | Pages | 66: title page, "This book belongs to", a note for grown-ups, 60 lesson pages, a chart of the thirty tricks on two pages, and notes for grown-ups |
-| Build | Runs. 853 checks pass, with no warnings, and none fail. |
-| Files built | Interior PDF and cover PDF for Lulu hardcover and for KDP paperback, a fixed-layout EPUB, and a square ebook cover image |
-| Image spend | US$12.46 of a US$60 budget, 148 requests. The OpenRouter account had US$1.63 of credit left on 2026-11-22. |
-| Review | A top-down [review and plan](reviews/2026-11-22-top-down/review.md) was written on 2026-11-22. The owner approved the plan the same day, and all four stages were carried out. Its [outcome](reviews/2026-11-22-top-down/outcome.md) says what changed, what did not, and what is open. A [second-pass review](reviews/2026-11-22-second-pass/review.md) followed the same day, after the lessons were re-ordered. Its [outcome](reviews/2026-11-22-second-pass/outcome.md) is filed with it. |
+| Build | Runs. 899 checks pass, with no warnings, and none fail. |
+| Files built | Interior PDF and cover PDF for Lulu hardcover and for KDP paperback, a fixed-layout EPUB, a square ebook cover image, and the store listing with six pictures for the product page |
+| Image spend | US$13.96 of a US$60 budget, in 172 requests. The OpenRouter account had US$1.83 of credit left on 2026-11-29. |
+| Review | A top-down [review and plan](reviews/2026-11-22-top-down/review.md) was written on 2026-11-22. The owner approved the plan the same day, and all four stages were carried out. Its [outcome](reviews/2026-11-22-top-down/outcome.md) says what changed, what did not, and what is open. A [second-pass review](reviews/2026-11-22-second-pass/review.md) followed the same day, after the lessons were re-ordered. Its [outcome](reviews/2026-11-22-second-pass/outcome.md) is filed with it. A [will-it-sell review](reviews/2026-11-29-will-it-sell/review.md) of 2026-11-29 looked at the book as a shopper meets it, and its [outcome](reviews/2026-11-29-will-it-sell/outcome.md) says what changed. |
+| Reading | A [mock reading](readings/2026-11-29-parent-child-6/report.md) of 2026-11-29, as a parent reading to a child of six. It is a prediction by an agent. |
+| Selling | [launch.md](launch.md): what stands between the built book and its first buyers, and whose each step is. [listing.yaml](listing.yaml) is the store listing. |
 | Previews | [previews/](previews/contact-sheet.jpg) |
 
 ![All spreads](previews/contact-sheet.jpg)
 
 ![Cover for the Lulu hardcover](previews/cover-lulu-hardcover.jpg)
 
-The book is not publishable yet. Every check passes, but no printer, store, or reader has seen it.
+![The pictures for the product page](previews/listing-images.jpg)
+
+The book is not publishable yet. Every check passes, but no printer, store, shopper, or reader has seen it. The cover was tested on simulated shoppers and the book was read by a simulated parent. Both are predictions.
 
 ## Next
 
-1. The owner completes `owner` in [book.yaml](book.yaml): the author is set, and the copyright line is "2027" alone. A full notice, any further legal text, and a dedication if wanted are still to come.
-2. The owner looks through the previews and says what to change. Every page was reviewed by the agent that made it, and by nobody else.
-3. Upload the interior and cover PDFs to each printer's previewer and read what it reports. Order a printed proof.
-4. Open the EPUB in Kindle Previewer and Apple Books.
-5. Re-check the printer and store figures against the pages linked from the [research notes](../../docs/research/README.md) before submitting.
+The steps are set out in [launch.md](launch.md), with what is ready for each. In short:
+
+1. The owner looks through the previews, above all the new cover and the four pictures painted on 2026-11-29 (pages 10, 27, 29, and 30), and says what to change.
+2. The owner reads the book to a child. The [mock reading](readings/2026-11-29-parent-child-6/report.md) ends with twelve things to watch for.
+3. The owner writes what only the owner can: the copyright page in [book.yaml](book.yaml), and the line about the pictures and the note about the author in [listing.yaml](listing.yaml).
+4. Order a printed proof, and upload the interior and cover PDFs to each printer's previewer.
+5. Confirm the store's limits in `factory/profiles.yaml` against the store's own pages, then enter the listing from `build/helpful-little-tricks/listing/listing.md`.
+6. Open the EPUB in Kindle Previewer and Apple Books.
+7. Re-check the printer and store figures against the pages linked from the [research notes](../../docs/research/README.md) before submitting.
 
 ## Waiting on the owner
 
@@ -38,12 +46,18 @@ The book is not publishable yet. Every check passes, but no printer, store, or r
 | Dedication | Optional. Printed on page 2 if given. |
 | A look at every spread | The lessons, their wording, the "Your turn" lines, and the pictures were chosen and reviewed by an agent |
 | Whether to print the names of the bodies whose advice the notes follow | The plan said the notes would name them. They are not printed. They are listed in the [fact check](research/2026-11-22-notes-for-grown-ups.md). |
-| The back cover text | Rewritten by an agent after the review: three sayings, how the book is used, and "Ages 4 to 8". The owner may want other words. |
+| A look at the new cover | Chosen by a blind test on fourteen simulated shoppers ([ADR 0040](../../docs/adrs/0040-a-cover-on-a-band-of-colour.md)). It replaces the cover the owner approved on 2026-11-22. The owner can have the old one back: it is one commit before the change. |
+| The back cover text | An agent's, of 2026-11-22: three sayings, how the book is used, and "Ages 4 to 8". The three sayings now stand on the blue band. The owner may want other words. |
+| The line about the pictures, and a note about the author | Two empty slots in [listing.yaml](listing.yaml). Seven of fourteen simulated shoppers said the pictures looked machine-made or asked who drew them, and nine asked who the author is. |
+| The price and the store categories | [listing.yaml](listing.yaml) holds an agent's recommendations with their reasons: US$12.99 for the paperback, and three categories to look for. |
+| Whether to pay an illustrator for the cover | One hand-painted picture by a named person, on the front, is the change most likely to matter that an agent could not make |
+| Thirteen pictures with a smaller fault | Listed in the [picture audit](reviews/2026-11-29-will-it-sell/data.md#the-picture-audit). Each costs about US$0.15 to paint again. The account's credit, US$1.83, pays for about ten. |
+| The four "Your turn" lines that need a lid, a coat, a shadow, or a lace | In the mock reading each was put off, because the thing was not on the sofa. An empty-handed version could be added to each. |
 | The notes for grown-ups on the last page | Written by an agent from the [fact check](research/2026-11-22-notes-for-grown-ups.md). They give safety advice, so the owner should read them. |
 | ISBNs and prices | One ISBN for each printed format sold beyond the printer's own shop, and one for the EPUB if a store needs it. Costs are in [covers, costs, and store rules](../../docs/research/2026-11-22-covers-costs-and-store-rules.md). |
 | Cover finish, glossy or matte | Chosen when uploading |
 | Whether "30 Tricks That Stick for Life!" is already in use | Not checked |
-| A read-aloud with a child | Two agent reviews have been made and no person has read the book. The opening order and the size of the words on the pictures are judgments nobody has tested. |
+| A read-aloud with a child | Three agent reviews and one [mock reading](readings/2026-11-29-parent-child-6/report.md) have been made and no person has read the book. The opening order and the size of the words on the pictures are judgments nobody has tested. |
 | The declarations of AI-generated artwork | Made by the owner when uploading. [ADR 0015](../../docs/adrs/0015-declare-ai-generated-artwork.md) says what to answer. |
 | Uploading, the printed proof, and the decision that the book is finished | Only the owner can do these |
 
@@ -68,6 +82,9 @@ Made by an agent under [ADR 0006](../../docs/adrs/0006-agents-decide-under-deleg
 | 2026-11-22 | Asked for by the owner: the lessons run from the easiest and most needed to the most advanced. An agent placed each lesson. | [ADR 0021](../../docs/adrs/0021-lessons-ordered-from-easiest-to-most-advanced-for-helpful-little-tricks.md) |
 | 2026-11-22 | Chosen by the owner: "Righty tighty" opens the book, then "My left hand makes an L", then the nine everyday habits with no two of one subject side by side | [ADR 0022](../../docs/adrs/0022-a-famous-saying-opens-helpful-little-tricks.md) |
 | 2026-11-22 | Approved by the owner: the build warns about a word on a picture smaller than a size the book sets. This book sets 14 pt. | [ADR 0023](../../docs/adrs/0023-a-lower-size-limit-for-words-on-pictures.md) |
+| 2026-11-29 | This is the book the factory puts on sale first | [ADR 0039](../../docs/adrs/0039-helpful-little-tricks-is-the-book-to-sell-first.md) |
+| 2026-11-29 | A new cover: a blue band behind the title, the paper below, a speech bubble, four named sayings, and an age badge. Replaces the cover of ADR 0018, which the owner had approved. | [ADR 0040](../../docs/adrs/0040-a-cover-on-a-band-of-colour.md) |
+| 2026-11-29 | A store listing kept with the book and checked by the build | [ADR 0041](../../docs/adrs/0041-a-listing-kit-for-each-book.md) |
 | 2026-11-28 | The painting technique, the paper sheet and colour, and the image model moved to the shared style `styles/watercolor-pencil`, which Erik Mooves In uses too. The book keeps its palette and the child in `art/subject.txt`. The built book did not change. | [ADR 0028](../../docs/adrs/0028-art-styles-shared-across-books.md) |
 
 Smaller choices, not worth an ADR each:
@@ -102,8 +119,71 @@ Smaller choices, not worth an ADR each:
 | The lesson number on the alligator page sits beside the top of the pile | In the corner it hid one of the ten apples |
 | The months and the compass letters are 16 pt | They were 12 and 13 pt, and the trick on those two pages is in those words |
 | The cover uses the jar picture from "Righty tighty", not a new painting | It is the hero cover.md proposed, and it was already reviewed |
+| The cuffs trick is drawn as two steps with no figure | A child half way into a jacket came out with three sleeves. Two fists and one sleeve can be counted. |
+| The buttoned cardigan on page 27 has a round neck, and the one laid flat on page 26 a V | On a V the top button sat off the row, under "My buttons all line up straight!" |
+| The front cover names four sayings a buyer knows, and the elephants and the camels moved to the back | In the cover test, "Angry Elephants In Orange Underpants" and "D has one hump. B has two." left shoppers asking what they were for |
 
 ## Log
+
+### 2026-11-29: a review of whether the book will sell
+
+The owner asked for "a bestselling book", with full freedom. An agent chose this book ([ADR 0039](../../docs/adrs/0039-helpful-little-tricks-is-the-book-to-sell-first.md)) and reviewed it as a shopper meets it. The [review](reviews/2026-11-29-will-it-sell/review.md), its [data](reviews/2026-11-29-will-it-sell/data.md), and its [outcome](reviews/2026-11-29-will-it-sell/outcome.md) are filed.
+
+Tests, all by fresh agents, all predictions:
+
+- A blind test of cover designs on fourteen simulated shoppers, in two rounds. The cover as it stood was the first choice to buy for 2 of 14, and none could say what its "tricks" were. The new design was the first choice for 5 of 6 in the second round.
+- An audit of all 61 masters at full size. 36 were clean. Two faults were of the kind a reviewer would post, and both are gone.
+- One [mock reading](readings/2026-11-29-parent-child-6/report.md), as a parent reading to a child of six. Eight of its twelve proposals were carried out.
+
+Done:
+
+- A new cover ([ADR 0040](../../docs/adrs/0040-a-cover-on-a-band-of-colour.md)), and the cover features it needs in the factory, with 27 checks.
+- A store listing, [listing.yaml](listing.yaml), checked by the build, with six pictures for the product page ([ADR 0041](../../docs/adrs/0041-a-listing-kit-for-each-book.md)).
+- [launch.md](launch.md): the steps to the first buyers, and whose each is.
+- Four pictures painted again: the cuffs trick (page 10), the buttoned cardigan (page 27), the child in the storm (page 29), and the short shadow (page 30).
+- Six lines of words changed, on pages 3, 6, 28, 35, and 66. The note for lesson 13 has a [fact check](research/2026-11-29-thunder-indoors.md).
+- The build passes 899 checks, with no warnings, and fails none.
+
+Caught and fixed:
+
+| Fault | Fix |
+|---|---|
+| The first cover prototype with words on it set them by eye, and four touched their pictures. Every shopper who saw it called it careless. | The build measures each caption with the font file and fails if it touches a picture |
+| The compass picture on the cover brought the rim of the waffle plate with it | A cover picture can name a box to paint over with paper |
+| Naming the safety tricks on page 3 made the page overflow | The build caught it. Two sentences were shortened. |
+| The chart's picture for lesson 4 was cut from empty paper after the picture changed | The crop was set again, and looked at |
+| A small picture on the back cover cut off two children's heads | The crop was moved |
+
+Known and left as it is:
+
+| Page | What |
+|---|---|
+| 26 and 27 | The cardigan has a V neck laid flat and a round neck when buttoned |
+| 30 | A hanging hand shows three fingers and a thumb. So do hands on pages 7, 20, and 21. Each is about half an inch high. |
+| 10 | The lesson number sits on the pale wash under the sleeve |
+| 38 | The laces are not crossed first, as the caption says |
+| 41 | The octopus in the open book has seven arms, and the book's pictures are upside down to the reader |
+| 46 and 47 | The clock's short hand is about four fifths as long as the long one |
+| 12, 15, 17, 36, 56, 57 | Smaller faults, listed in the [picture audit](reviews/2026-11-29-will-it-sell/data.md#the-picture-audit) |
+
+Image requests:
+
+| | Requests | Cost |
+|---|---|---|
+| 1K drafts, with the draft model | 8 | US$0.08 |
+| 4K renders | 4 | US$0.50 |
+| Total for this entry | 12 | US$0.58 |
+
+The ledger total is US$13.96. OpenRouter reported US$28.17 used of US$30.00 bought, across all four books and the benchmarks, which leaves US$1.83.
+
+Not done, and not checked:
+
+- No shopper, reader, child, printer, or store has seen the book. The cover test and the reading are predictions by agents.
+- The built cover differs in small ways from the prototype that was tested, and was not tested again.
+- How the blue band prints.
+- Every limit the listing is checked against was seen in a search summary or recalled. None was read on the store's page.
+- The four new pictures were looked at by the agent that made them.
+- The shadow's draft failed the text-area measure and was rendered anyway, against the runbook. The render was made smaller when promoted, and passes.
 
 ### 2026-11-28: the painting style moved to a shared style
 

@@ -1,0 +1,37 @@
+stop,pages,unit,section,words,read_seconds,talk_seconds,attention,follows,feels,says,picture,turn,reader,mood,note
+0,cover-front,cover-front,cover,11,7,8,4,3,3,3,3,3,3,watchful,"follows: the cover does not say what kind of trick; the listener is marked as taking it for magic, which is a guess"
+1,1,title-page,front,11,3,2,3,3,2,4,3,3,3,waiting,feels: nothing shows; the page repeats the cover and the listener waits for the turn. Read in part: the title only.
+2,2-3,copyright + grown-ups,front,138,28,8,2,3,2,4,na,4,3,impatient,"attention and feels: no picture on either page; the listener looks round the room and says ""Turn it"" while the reader reads the note silently. Read in part: 11 words aloud, the note silently, the small print not at all. follows is marked from age: there is nothing here for the listener to follow."
+3,4-5,righty-tighty,everyday,33,15,15,4,3,3,4,4,3,4,watchful,"follows: has that one way opens and one closes; which way ""right"" is on a round lid passes them by until the finger traces the arrow"
+4,6-7,left-hand-l,everyday,31,14,15,4,4,3,4,4,3,4,busy,
+5,8-9,scrub-twenty,everyday,28,14,10,3,4,3,4,3,3,3,flat,
+6,10-11,hold-your-cuffs,everyday,29,15,20,4,2,3,4,2,3,3,curious,"follows: takes the glowing fist for a punch, and the reader explains the trick from outside the book. picture: the hand shows no cuff being held and the arm is held out sideways, not going into the coat."
+7,12-13,elbow-cough,everyday,31,14,12,4,4,4,4,4,3,4,giggly,
+8,14-15,smell-the-flower,everyday,31,15,18,4,3,3,4,4,3,4,"giddy, settling",follows: breathes in and blows out; when the trick is for passes them by until the reader says it
+9,16-17,two-by-two,everyday,28,14,8,3,4,3,4,4,3,3,fidgety,
+10,18-19,tag-in-back,everyday,33,15,12,4,4,3,4,4,3,3,busy,
+11,20-21,stop-look-listen,safe and fair,28,14,12,4,4,3,4,4,3,3,"quiet, listening",
+12,22-23,eat-a-rainbow,safe and fair,26,14,15,4,4,3,4,4,3,3,chatty,
+13,24-25,cut-and-choose,safe and fair,29,14,12,4,3,3,4,4,3,4,interested,"follows: has who cuts and who picks; why that makes it fair comes from the reader, not the page"
+14,26-27,bottom-button,safe and fair,28,14,6,3,4,3,4,3,3,3,flat,
+15,28-29,thunder-indoors,safe and fair,42,19,10,4,4,4,3,4,3,3,"loud, pleased",
+16,30-31,short-shadow,safe and fair,28,14,15,3,2,3,2,2,3,3,"silly, then puzzled","follows and picture: the shadow is a wavy blue-grey patch and the listener calls it a puddle; the reader explains. says: the reader trips on ""Seek shade"" and says it again."
+17,32-33,hug-a-tree,safe and fair,31,14,14,4,4,4,4,4,3,4,"quiet, close",
+18,34-35,fork-left,safe and fair,33,15,18,3,3,2,4,4,3,4,"flat, tired","feels: watches the reader count letters and does not join in; nothing shows. follows: has that the fork goes on the left; the letter count is the reader's, not theirs."
+19,36-37,stop-drop-roll,safe and fair,33,15,30,4,4,4,4,4,2,3,giddy,turn: the listener is on the floor and has to be called back twice; the reader thinks of stopping here
+20,38-39,loop-swoop-pull,safe and fair,43,20,8,3,3,3,3,3,3,3,bouncy,follows: knows it is about tying shoes; the three steps go past. Marked from what was seen: eyes on the jumping boy and the finished bow.
+21,40-41,angry-elephants,letters and numbers,34,16,20,5,3,5,5,4,4,4,delighted,"follows: has the funny sentence and that its red letters are A, E, I, O, U; what a vowel is for is not shown to have landed"
+22,42-43,friend-to-the-end,letters and numbers,35,16,10,3,3,3,4,4,3,3,"giggly, elsewhere",follows: hears a rhyme about friends and names one; that it is a way to spell the word goes past
+23,44-45,alligator-mouth,letters and numbers,31,14,12,4,4,4,4,4,3,4,keen,
+24,46-47,clock-hands,letters and numbers,38,18,18,3,3,3,4,4,2,3,"hungry, counting down",turn: the listener asks for a snack and how many are left; the reader promises to stop after two more
+25,48-49,roy-g-biv,letters and numbers,37,17,15,4,3,3,4,4,3,3,"willing, counting down","follows: gets the order of the colours from the pots; takes Roy for the boy's name, and that the name is seven first letters is only half explained"
+26,50-51,soggy-waffles,letters and numbers,34,16,15,4,3,3,4,3,1,3,"hungry, finished","turn: the reader closes the book here, as promised two stops back; six tricks and the back pages are left for another day. follows: says the four directions after the reader and has the funny sentence; what a compass is for goes past."
+27,52-53,dessert-seconds,letters and numbers,34,16,12,4,3,3,3,4,3,3,"fresh, looking",follows: counts two red S's in the word over the cake; why anyone needs to tell the two words apart is the reader's to say
+28,54-55,big-elephants,letters and numbers,27,14,15,4,4,4,4,4,3,4,pleased,
+29,56-57,knuckle-months,letters and numbers,54,25,30,3,2,3,4,4,3,3,"birthday, wriggly","follows: is told that their birthday month is on a knuckle and says it back; what a long month is, and why a fist shows it, is not theirs. Marked partly from age: the listener asks nothing."
+30,58-59,camel-humps,letters and numbers,37,17,12,4,4,4,2,4,3,4,keen,"says: the reader stops at ""Bactrian"", sounds it out, and says it twice without being sure"
+31,60-61,stalactites,letters and numbers,33,15,12,4,3,3,3,4,3,3,curious,follows: points to the ones on the ceiling; the two names and the letter that tells them apart go past
+32,62-63,planets,letters and numbers,41,19,15,4,3,3,3,4,3,4,"pleased, knowing",follows: knows the Earth and finds it; that the eight words of the sentence stand for the eight planets in order is shown by the reader's finger and not taken up
+33,64-65,chart-left + chart-right,back,125,16,45,5,4,4,4,5,2,4,excited,turn: the listener gets down to fetch a pencil and is done with being read to; the reader turns the page alone. Read in part: the two headlines and six of the thirty names.
+34,66,notes,back,266,45,10,1,na,na,na,na,3,4,busy with a pencil,"attention: the listener is colouring stars on the page before and takes no part; the page is for the adult and nothing is lost. Read silently in 45 seconds, about half of it in full. follows, feels, and says are not marked: nothing was said to the listener."
+35,cover-back,cover-back,cover,70,15,5,3,na,3,na,3,na,3,wants the stars back,Read silently in 15 seconds but for the headline; the red line of three sayings was passed over. follows and says are not marked: nothing was read to the listener.

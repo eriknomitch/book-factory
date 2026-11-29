@@ -2,7 +2,7 @@
 
 Checked: 2026-11-29. Method: fourteen web searches made that day by an agent. A search returns a summary and a list of links. **No page was opened.** Every fact below is therefore tagged **[summary]**: it was seen in a search summary that named its source. Nothing here is tagged "read". Before anything is uploaded, the KDP pages linked at the end should be opened and the figures confirmed.
 
-The decisions this note supports are [ADR 0039](../adrs/0039-helpful-little-tricks-is-the-book-to-sell-first.md), [ADR 0040](../adrs/0040-a-cover-on-a-field-of-colour.md), and [ADR 0041](../adrs/0041-a-listing-kit-for-each-book.md). Printing cost and the stores' rules on AI-made pictures were read earlier, in [covers, costs, and store rules](2026-11-22-covers-costs-and-store-rules.md). The searches named no book of ours and no person.
+The decisions this note supports are [ADR 0039](../adrs/0039-helpful-little-tricks-is-the-book-to-sell-first.md), [ADR 0040](../adrs/0040-a-cover-on-a-band-of-colour.md), and [ADR 0041](../adrs/0041-a-listing-kit-for-each-book.md). Printing cost and the stores' rules on AI-made pictures were read earlier, in [covers, costs, and store rules](2026-11-22-covers-costs-and-store-rules.md). The searches named no book of ours and no person.
 
 Two kinds of source are kept apart, because they deserve different trust:
 
