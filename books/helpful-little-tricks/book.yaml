@@ -146,7 +146,7 @@ cover:
     text_bottom: 6.75     # the back text ends above this
     pictures:             # small pictures from inside the book, in a row under the band
       - {art: lessons/angry-elephants/trick.jpg, crop: [0.02, 0.36, 0.98, 0.98], width: 1.45, x: 1.0, y: 3.98}
-      - {art: lessons/cut-and-choose/trick.jpg, crop: [0.02, 0.36, 0.98, 0.98], width: 1.45, x: 2.68, y: 3.98}
+      - {art: lessons/cut-and-choose/trick.jpg, crop: [0.02, 0.27, 0.98, 0.93], width: 1.45, x: 2.68, y: 3.98}
       - {art: lessons/alligator-mouth/trick.jpg, crop: [0.02, 0.38, 0.98, 1.0], width: 1.45, x: 4.37, y: 3.98}
       - {art: lessons/camel-humps/trick.jpg, crop: [0.02, 0.36, 0.98, 0.98], width: 1.45, x: 6.05, y: 3.98}
       # two more, beside the barcode area

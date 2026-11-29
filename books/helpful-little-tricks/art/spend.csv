@@ -159,3 +159,15 @@ date,model,resolution,cost_usd,purpose,output
 2026-11-28,google/gemini-nano-banana-2.1,1K,0.0473,style-tests/block-print-child,build/helpful-little-tricks/art/style-tests/block-print-child/01-gemini-nano-banana-2.1-1K.png
 2026-11-28,google/gemini-nano-banana-2.1,1K,0.0461,style-tests/gouache-child,build/helpful-little-tricks/art/style-tests/gouache-child/01-gemini-nano-banana-2.1-1K.png
 2026-11-28,google/gemini-nano-banana-2.1,1K,0.0467,style-tests/cut-paper-collage-child,build/helpful-little-tricks/art/style-tests/cut-paper-collage-child/01-gemini-nano-banana-2.1-1K.png
+2026-11-29,meta/muse-image,1K,0.0100,lessons/hold-your-cuffs/trick,build/helpful-little-tricks/art/lessons/hold-your-cuffs/trick/02-muse-image-1K.png
+2026-11-29,meta/muse-image,1K,0.0100,lessons/hold-your-cuffs/trick,build/helpful-little-tricks/art/lessons/hold-your-cuffs/trick/01-muse-image-1K.png
+2026-11-29,meta/muse-image,1K,0.0100,lessons/thunder-indoors/benefit,build/helpful-little-tricks/art/lessons/thunder-indoors/benefit/01-muse-image-1K.png
+2026-11-29,meta/muse-image,1K,0.0100,lessons/thunder-indoors/benefit,build/helpful-little-tricks/art/lessons/thunder-indoors/benefit/02-muse-image-1K.png
+2026-11-29,meta/muse-image,1K,0.0100,lessons/short-shadow/trick,build/helpful-little-tricks/art/lessons/short-shadow/trick/01-muse-image-1K.png
+2026-11-29,meta/muse-image,1K,0.0100,lessons/short-shadow/trick,build/helpful-little-tricks/art/lessons/short-shadow/trick/02-muse-image-1K.png
+2026-11-29,google/gemini-nano-banana-2.1,4K,0.1213,lessons/short-shadow/trick/final,build/helpful-little-tricks/art/lessons/short-shadow/trick/final/01-gemini-nano-banana-2.1-4K.png
+2026-11-29,google/gemini-nano-banana-2.1,4K,0.1212,lessons/hold-your-cuffs/trick/final,build/helpful-little-tricks/art/lessons/hold-your-cuffs/trick/final/01-gemini-nano-banana-2.1-4K.png
+2026-11-29,google/gemini-nano-banana-2.1,4K,0.1283,lessons/thunder-indoors/benefit/final,build/helpful-little-tricks/art/lessons/thunder-indoors/benefit/final/01-gemini-nano-banana-2.1-4K.png
+2026-11-29,meta/muse-image,1K,0.0100,lessons/bottom-button/benefit,build/helpful-little-tricks/art/lessons/bottom-button/benefit/02-muse-image-1K.png
+2026-11-29,meta/muse-image,1K,0.0100,lessons/bottom-button/benefit,build/helpful-little-tricks/art/lessons/bottom-button/benefit/01-muse-image-1K.png
+2026-11-29,google/gemini-nano-banana-2.1,4K,0.1249,lessons/bottom-button/benefit/final,build/helpful-little-tricks/art/lessons/bottom-button/benefit/final/01-gemini-nano-banana-2.1-4K.png

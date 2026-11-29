@@ -63,7 +63,10 @@ books/<book>/
   research/              Dated research notes that concern this book only
   reviews/               Dated reviews of the whole book: the review, the owner's request, and its data
   readings/              Dated mock read-throughs by a persona: the persona, the transcript, the marks, the report
-  previews/              Small images of every spread and of the covers, rebuilt by each build
+  listing.yaml           The store listing: description, keywords, recommended categories and prices, and
+                         the pictures for the product page. Optional.
+  previews/              Small images of every spread, of the covers, and of the listing's pictures,
+                         rebuilt by each build
 ```
 
 Build outputs and art candidates go to `build/<book>/`, which is not tracked.
@@ -276,7 +279,39 @@ The build makes a cover when `book.yaml` has a `cover` section.
 - `cover.back` holds a headline, body paragraphs, a small line such as an age range, and small pictures cropped from masters.
 - The ebook cover is the front panel alone.
 
+A cover is met first as a picture about an inch across, in a row of others, on a white page. Four features make a cover work at that size and at the size of a product page ([ADR 0040](adrs/0040-a-cover-on-a-band-of-colour.md)). Each is type set by the build, and each has a check.
+
+| In `cover` | What it does |
+|---|---|
+| `band: {color, bottom, dip, title, accent, text}` | A field of colour behind the title, across the back, the spine, and the front. `bottom` is where it ends at a panel's sides, in inches from the top of the trimmed page, and `dip` is how much lower its edge is in the middle. The other three are the colours of the type on it. |
+| `front.title_top`, `title_pt`, `subtitle_top`, `subtitle_pt`, `author_top`, `author_pt` | The front panel's own type positions. Without them it uses the title page's. |
+| `caption` on a picture in `front.pictures` | One or two lines centred under the picture, `front.caption_gap` below it. `*word*` takes the accent colour. A caption that touches any picture fails the build. |
+| `front.bubble: {lines, x, y, width, pt, tail}` | Words in a speech bubble. `tail` is the top-left corner of its tail, which points down and to the left. |
+| `front.badge: {lines, x, y, size, pt}` | A round mark with a few words, such as an age range |
+| `back.lead`, `lead_top`, `lead_pt`, `band_text_bottom` | Lines set on the band under the back panel's headline, and where the band's text ends |
+| `erase` on a picture | Boxes, in fractions of the master, painted over with paper before the picture is cut. For a neighbour that the crop cannot leave out. Look at the result. |
+
+Do not judge a cover at full size only. Shrink the ebook cover to 160 px and set it on white. To learn which of several designs a shopper would tap, test them blind on fresh agents, as the [will-it-sell review](../books/helpful-little-tricks/reviews/2026-11-29-will-it-sell/data.md) did. That is a prediction, like a mock reading.
+
 Cover figures come from the [covers, costs, and store rules](research/2026-11-22-covers-costs-and-store-rules.md) note. Lulu's two descriptions of a casewrap cover disagree in detail. The profile follows Lulu's generated template.
+
+## The store listing
+
+A book may have a `listing.yaml` beside its `book.yaml`: the words a shop shows next to the cover, and the pictures under them ([ADR 0041](adrs/0041-a-listing-kit-for-each-book.md)). The build checks it and writes `build/<book>/listing/`: `listing.md` with every field ready to paste, `description.html`, and one picture for each entry of `images`. A sheet of the pictures goes to `previews/listing-images.jpg`.
+
+| In `listing.yaml` | Notes |
+|---|---|
+| `description` | HTML, in the tags the store takes. Every claim must be one the book keeps. A page count, a size in inches, or an age range in it is checked against the book. |
+| `keywords` | Up to seven phrases a buyer might type. None repeats the title. |
+| `age`, `grade`, `series` | As the store's setup page asks |
+| `categories.recommended`, `price.formats` | Recommendations, each with its reason. The owner decides both. |
+| `ai_line`, `author_bio` | The owner's words. Leave them empty. |
+| `images` | `{name, kind, size, page or pages}`. `kind` is `page`, `spread`, or `banner`, which sets a `headline` on one of the book's colours beside its pages. A page is named as the build names it: `lessons/<slug>:trick`, `story/<slug>:left`, `matter/<page>`. |
+| `aplus` | The rows under the description: the store's module, the images by name, a headline, and a text |
+
+The title and the subtitle are not in the file. They come from `book.yaml`, because the store wants them to match the cover.
+
+The store's limits are in `stores` in `factory/profiles.yaml`. As of 2026-11-29 none of them was read on the store's own page ([selling a picture book](research/2026-11-29-selling-a-picture-book.md)). Confirm each before a listing is entered.
 
 ## Review checklist for artwork
 
@@ -321,7 +356,9 @@ Mirror-image mistakes are the most common fault. A child facing the reader shows
 | Type | Inside the safety margin, and at least 7 pt |
 | EPUB | EPUBCheck reports no errors. Images are under 3.2 million pixels. |
 | Cover PDF | Page size matches the computed size. One page. Fonts embedded. Images at 300 ppi. Type inside the safety margin. Nothing in the barcode area. No spine text on a thin spine. |
+| Cover with a band, captions, a bubble, or a badge | The front type is on the band, and the back panel's band text ends on it. No caption sits on a picture. Captions, bubble, and badge are inside the safety margin. The bubble's and the badge's words fit. The badge is clear of the title. |
 | Ebook cover | At least 1600 px on the shorter side |
+| Store listing | Title and subtitle, description, keywords, and categories are within the store's limits. The description uses only tags the store takes, and closes each. No keyword repeats the title. No claim the store forbids. A page count, a size, or an age range in it is the book's. Each picture is under the store's file size, and every picture a module names is made. |
 
 Printer profiles are in `factory/profiles.yaml`. Their figures come from the [print requirements](research/2026-11-21-print-requirements.md) and must be re-checked before files are submitted.
 
