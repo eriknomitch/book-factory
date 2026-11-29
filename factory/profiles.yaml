@@ -46,3 +46,23 @@ covers:
     safety: 0.625
     spine_text_min_pages: 81
     barcode: {width: 3.622, height: 1.26, from_spine: 0.625, from_bottom: 0.625}
+
+# What a store takes in a book's listing (ADR 0041), from docs/research/2026-11-29-selling-a-picture-book.md.
+# Every figure there was seen in a search summary only. The two marked "from memory" were in no summary at all.
+# Open the store's help pages and confirm each figure before a listing is entered.
+stores:
+  kdp:
+    title_subtitle_max: 200       # title and subtitle together, in characters
+    description_max: 4000         # characters, and the HTML tags count
+    description_tags: [b, i, u, em, strong, br, p, ul, ol, li, h4, h5, h6]   # from memory: KDP's list was not seen
+    keywords_max: 7
+    keyword_chars_max: 50         # from memory: the summary said only that the field has a limit
+    categories_max: 3
+    image_mb_max: 2               # one summary said under 2 MB and another 3 MB: the lower is used
+    claims_not_allowed:           # words a listing may not use about itself. From memory of KDP's metadata guidelines.
+      - bestsell
+      - best sell
+      - best-sell
+      - "#1"
+      - free
+      - on sale
