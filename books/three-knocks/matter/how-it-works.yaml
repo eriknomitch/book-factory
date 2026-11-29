@@ -1,0 +1,29 @@
+# Page 3. Wording by an agent under ADR 0006, and not yet approved by the owner.
+template: text
+nav_label: How this book works
+headline: |
+  This story has *holes* in it
+body_top: 1.55
+body_margin: 0.95
+body_pt: 16
+body_leading: 1.42
+body_gap: 0.6
+body_align: left
+body:
+  - >-
+    Every chapter of this story stops one word too soon. The last word is missing,
+    and it is always the word you most want to know.
+  - >-
+    *To find it,* turn the page and solve the puzzles. The answer to each puzzle is
+    one letter.
+  - >-
+    *Write each letter* in the box that has the same number as its puzzle. The boxes
+    are mixed up, so the word will not show itself until the very end.
+  - >-
+    *Then read the last word,* and turn the page. The next chapter will tell you at
+    once if you were right.
+  - >-
+    You will need a pencil, and *the lamp code:* A is 1, B is 2, C is 3, and so on.
+    It is printed wherever you need it.
+  - >-
+    *No guessing* from the pictures. Well. A little guessing.

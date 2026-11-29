@@ -42,6 +42,8 @@ One file per decision. A record states the context, the decision, and the conseq
 | [0034](0034-a-technical-drawing-art-style.md) | A technical-drawing art style | Accepted | 2026-11-28 |
 | [0035](0035-brick-bot-puzzles-four-puzzles-in-24-pages.md) | Brick Bot Puzzles: four puzzles, each a puzzle spread and an answer spread, in 24 pages | Accepted | 2026-11-28 |
 | [0036](0036-puzzle-pictures-laid-out-by-arithmetic.md) | A picture that carries a puzzle is laid out by arithmetic, then rendered | Accepted | 2026-11-28 |
+| [0037](0037-three-knocks-a-story-whose-chapters-end-one-word-short.md) | Three Knocks: a story in five chapters, each of which ends one word short | Accepted | 2026-11-29 |
+| [0038](0038-a-spread-of-letter-puzzles-as-a-third-unit-of-content.md) | A spread of letter puzzles as a third unit of content | Accepted | 2026-11-29 |
 
 ## Statuses
 

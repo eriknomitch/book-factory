@@ -11,8 +11,32 @@
 <p class="num"{% if page.number_bottom %} style="top: {{ u(trim_h - page.number_bottom - layout.number.size) }}"{% endif %}>{{ page.trick_no }}</p>
 {%- endif %}
 {%- elif page.kind == "story" %}
+{%- if page.heading %}
+<h1 class="chapter">{% if page.chapter %}<span class="chapter-no">{{ page.chapter | e }}</span>{% endif %}{{ page.heading | e }}</h1>
+{%- endif %}
 {%- if page.text %}
-<p class="story"{% if not page.kern %} style="{{ no_kern | e }}"{% endif %}>{{ page.text_html }}</p>
+<p class="story"{% if page.heading or not page.kern %} style="{% if page.heading %}top: {{ u(layout.headline_top + layout.chapter.height) }}{% endif %}{% if page.heading and not page.kern %}; {% endif %}{% if not page.kern %}{{ no_kern | e }}{% endif %}"{% endif %}>{{ page.text_html }}</p>
+{%- endif %}
+{%- elif page.kind == "puzzles" %}
+{%- set Z = layout.puzzle %}
+{%- if page.headline %}
+<h1 class="headline"{% if page.headline_style %} style="{{ page.headline_style.replace('{pt}', pt(page.headline_pt or 0)) | e }}"{% endif %}>{{ page.headline_html }}</h1>
+{%- endif %}
+{%- if page.caption %}
+<p class="caption pz-intro">{{ page.caption_html }}</p>
+{%- endif %}
+{%- set top = Z.top if page.headline else Z.top_plain %}
+{%- set bottom = Z.last_top if page.last else (Z.code_top if page.code else trim_h - layout.side_margin) %}
+<div class="pzs" style="top: {{ u(top) }}; height: {{ u(bottom - top - Z.gap) }}">
+{%- for q in page.puzzles %}
+<div class="pz" style="height: {{ u((bottom - top - Z.gap) / (page.puzzles | length)) }}"><div class="pz-n"><span class="pz-num">{{ q.number }}</span></div><div class="pz-b"><p class="pz-text">{{ q.text_html }}</p>{% if q.show_html %}<p class="pz-show">{{ q.show_html }}</p>{% endif %}</div></div>
+{%- endfor %}
+</div>
+{%- if page.code %}
+<div class="code" style="top: {{ u(Z.code_top) }}"><p class="code-name">{{ Z.code_name | e }}</p>{% for row in ("ABCDEFGHIJKLM", "NOPQRSTUVWXYZ") %}<p class="code-row">{% for ch in row %}<span class="code-cell"><span class="code-l">{{ ch }}</span><span class="code-n">{{ "ABCDEFGHIJKLMNOPQRSTUVWXYZ".index(ch) + 1 }}</span></span>{% endfor %}</p>{% endfor %}</div>
+{%- endif %}
+{%- if page.last %}
+<div class="last" style="top: {{ u(Z.last_top) }}"><p class="last-text">{{ page.last.html }}</p><p class="last-boxes">{% for b in page.last.boxes %}<span class="last-cell"><span class="last-box"></span><span class="pz-num mini">{{ b }}</span></span>{% endfor %}<span class="last-end">{{ page.last.end | e }}</span></p></div>
 {%- endif %}
 {%- elif page.kind == "chart" %}
 <h1 class="headline"{% if page.headline_style %} style="{{ page.headline_style.replace('{pt}', pt(page.headline_pt or 0)) | e }}"{% endif %}>{{ page.headline_html }}</h1>

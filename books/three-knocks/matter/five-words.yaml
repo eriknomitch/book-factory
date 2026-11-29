@@ -1,0 +1,21 @@
+# Page 34. The five last words, written out by the child, tell the story again in five words.
+# Wording by an agent under ADR 0006, and not yet approved by the owner.
+template: text
+nav_label: The five last words
+headline: |
+  The five *last words*
+body_top: 1.5
+body_margin: 0.95
+body_pt: 16
+body_leading: 1.42
+body_gap: 0.6
+body:
+  - >-
+    You found every one of them. Write them here, in order.
+  - "1  ______________________"
+  - "2  ______________________"
+  - "3  ______________________"
+  - "4  ______________________"
+  - "5  ______________________"
+  - >-
+    Now read the five words aloud, slowly. That is the whole story.

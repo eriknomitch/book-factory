@@ -1,0 +1,27 @@
+# The puzzles of chapter 2
+# Each puzzle's answer is one letter. The build works every answer out again from the data below, and
+# checks that the letters, put in the boxes that carry their numbers, spell the word (ADR 0038).
+title: "The puzzles of chapter 2"
+nav_label: "Puzzles: what has the dragon lost?"
+word: FLAME                 # the last word of the chapter
+boxes: [5, 2, 4, 1, 3]   # for each letter of the word, left to right: the number of the puzzle that gives it
+
+left:
+  headline: |
+    What has the dragon *lost*?
+  caption: |
+    5 puzzles. 5 letters. One last word.
+  code: true                 # the lamp code, for the puzzle that counts
+  puzzles:
+    - {kind: swap, from: HOUSE, to: MOUSE, clue: "a small animal that squeaks", answer: M}
+    - {kind: once, row: "B L S B K S K", answer: L}
+    - {kind: count, dots: [3, 2], answer: E}
+
+right:
+  puzzles:
+    - {kind: in-out, in: [BOAT], out: [BOOT], answer: A}
+    - {kind: gap, row: "D E _ G H", answer: F}
+  last: |
+    “It is not sick at all,” said Nell.
+    “It has lost its
+  last_end: ".”"

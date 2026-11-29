@@ -19,6 +19,7 @@ The build exists and the first book has been through it from the first page to t
 - ADRs 0001 to 0015 are accepted.
 - A second book was started on 2026-11-24: [Erik Mooves In](books/erik-mooves-in/README.md), one continuous story. The owner approved its manuscript the same day, and all 32 pages and its covers were built. A story spread is a second unit of content beside the lesson ([ADR 0024](docs/adrs/0024-a-story-spread-as-a-second-unit-of-content.md)).
 - A third book was made on 2026-11-28: [Brick Bot Puzzles](books/brick-bot-puzzles/README.md), four spatial puzzles with two toy robots built from bricks, in a new technical-drawing style ([ADR 0034](docs/adrs/0034-a-technical-drawing-art-style.md)). Its puzzles are proved and laid out by a script before they are drawn ([ADR 0036](docs/adrs/0036-puzzle-pictures-laid-out-by-arithmetic.md)). All 24 pages and its covers are built.
+- A fourth book was made on 2026-11-29: [Three Knocks](books/three-knocks/README.md), a story in five chapters for readers of six to nine. Each chapter stops one word short, and the child finds the word by solving small puzzles that each have one letter for an answer ([ADR 0037](docs/adrs/0037-three-knocks-a-story-whose-chapters-end-one-word-short.md)). A spread of letter puzzles is a third unit of content, and the build proves each puzzle's answer ([ADR 0038](docs/adrs/0038-a-spread-of-letter-puzzles-as-a-third-unit-of-content.md)).
 - Not built yet: CMYK output for IngramSpark. The research covers picture books only; text-heavy books with reflowable EPUB have not been researched.
 
 ![Helpful Little Tricks spreads](books/helpful-little-tricks/previews/contact-sheet.jpg)
@@ -65,6 +66,7 @@ Four procedures are kept as skills in `.claude/skills/`, each with its scripts:
 | Book | Kind | Stage |
 |---|---|---|
 | [Erik Mooves In](books/erik-mooves-in/README.md) | Children's picture book, one story | All 32 pages and the covers are built, from a manuscript the owner approved. Waiting on the owner's look and steps. See its [progress log](books/erik-mooves-in/progress.md). |
+| [Three Knocks](books/three-knocks/README.md) | Children's chapter story with letter puzzles, ages 6 to 9 | All 36 pages and the covers are built. Waiting on the owner's text, look and steps. See its [progress log](books/three-knocks/progress.md). |
 | [Brick Bot Puzzles](books/brick-bot-puzzles/README.md) | Children's puzzle book, four spatial puzzles | All 24 pages and the covers are built. Waiting on the owner's text, look and steps. See its [progress log](books/brick-bot-puzzles/progress.md). |
 | [Helpful Little Tricks](books/helpful-little-tricks/README.md) | Children's picture book | All 66 pages and the covers are built. A top-down review has been carried out. Waiting on the owner's text and steps. See its [progress log](books/helpful-little-tricks/progress.md). |
 

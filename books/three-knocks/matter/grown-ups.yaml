@@ -1,0 +1,18 @@
+# Page 35, for the adult. Wording by an agent under ADR 0006, and not yet approved by the owner.
+template: text
+nav_label: For grown-ups
+headline: |
+  For *grown-ups*
+body_pt: 13.5
+body_top: 1.45
+body_margin: 0.95
+body_leading: 1.4
+body_gap: 0.55
+body_align: left
+body:
+  - "This is a story to read and a puzzle book to write in. Each of its five chapters stops one word short, and the child earns the word with five or six small puzzles. Each puzzle has one letter for an answer."
+  - "*Read the chapter aloud first,* or let the child read it. Stop at the gap and ask what the word could be. Every chapter gives at least three guesses that fit the number of boxes."
+  - "*Let the child hold the pencil.* The puzzles use the alphabet in order, the letters inside short words, the sound of a letter’s name, and counting up to twenty. A child of six will want help with some. A child of eight will want you to keep quiet."
+  - "*The boxes are mixed up on purpose.* The letters do not arrive in the order of the word, so the word stays hidden until the last puzzles."
+  - "*Do not check the answers.* The first words of the next chapter do that. For the last chapter, and for anyone who is stuck, every answer is on the last page, upside down."
+  - "*Afterwards,* ask which word was the hardest to guess, and make up a missing last word of your own for somebody else to solve."

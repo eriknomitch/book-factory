@@ -1,0 +1,44 @@
+title: "Chapter 4, second spread: the old lamp"
+
+left:
+  text: |
+    Nell picked up Flicker and ran.
+    Up and up, round and round,
+    all ninety-nine steps to the top.
+    There, behind the glass, stood the old oil lamp
+    that nobody had lit for years.
+    “Now, Flicker,” said Nell. And she tickled.
+    WHOOSH! The old lamp blazed.
+    A great beam of light swung out over the sea.
+  picture: >-
+    In the lamp room at the top, Nell holds the dragon up to the old brass lamp and tickles
+    him. His flame lights it, and it blazes.
+  alt: >-
+    At the top of the lighthouse, the girl holds the little dragon up to a big old brass
+    lamp. He laughs out a flame, and the lamp blazes bright yellow.
+  art: left.jpg
+  clear_top: 44
+  prompt: |
+    Inside the lamp room at the top of the lighthouse at night: a small round room with tall glass window panes in black iron frames all around, and the dark navy night outside them. In the middle stands a big old brass oil lamp on a black iron stand, as tall as Nell, with a round glass chimney. NELL stands on the left of the lamp, seen from the side, holding THE LITTLE DRAGON up in both hands in front of her with her fingers on his sides. The dragon laughs with his eyes shut and breathes a small flame of yellow and orange into the lamp. The lamp is lit and blazes: a big round shape of bright warm yellow light around it, and one wide flat beam of pale yellow light going out to the right through the glass. Everything is small and low. Only Nell and the little dragon are in the picture.
+
+right:
+  text: |
+    It swept across the waves.
+    It swept across the rocks.
+    And it lit up the thing in the dark.
+    It was not a ship. It was bigger than a ship.
+    It had wings as wide as sails, and it was
+    calling, over and over, into the storm.
+    Flicker pressed his nose to the glass.
+    “Oh!” said Nell. “Flicker, it is your [______]!”
+  picture: >-
+    The lighthouse, small, at one side, its beam sweeping across the night sea. In the beam,
+    far off, the dark shape of something huge with wide wings, too far to see clearly.
+  alt: >-
+    The lighthouse stands small at the left, and its beam of yellow light sweeps across the
+    dark sea. Far off in the beam is the dark shape of something very large, with wide
+    wings, flying low over the waves.
+  art: right.jpg
+  clear_top: 44
+  prompt: |
+    A wide view of the sea at night in a storm. On the far left, small, stands THE LIGHTHOUSE on its grey rock, with its lamp room shining bright yellow. From the lamp one wide flat beam of pale yellow light sweeps to the right across the dark navy sky and the black-blue waves with white crests. Far away on the right, inside the beam and low over the waves, flies one large creature seen only as a flat dark blue-green silhouette, with no face and no details: a long neck, a long tail and two very wide wings spread like sails. It is far off and small in the picture, but much larger than the lighthouse door. White streaks of rain slant across the night. The night sky is one flat dark shape with an uneven painted top edge. No people are in the picture.

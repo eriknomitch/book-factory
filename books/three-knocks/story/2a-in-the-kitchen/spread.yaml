@@ -1,0 +1,43 @@
+title: "Chapter 2, first spread: a dragon in the kitchen"
+nav_label: "Chapter 2: Something Is Wrong"   # this chapter's entry in the ebook's contents
+
+left:
+  chapter: Chapter 2
+  heading: Something Is Wrong
+  text: |
+    A dragon!
+    It was no bigger than a cat.
+    It shivered. It sneezed. It walked right in.
+    Nell wrapped it in a towel
+    and carried it up to the kitchen.
+    Grandpa dropped his spoon in his soup.
+  picture: >-
+    Nell comes into the kitchen with the little dragon wrapped in a towel in her arms.
+    Grandpa stares, his spoon splashing into his soup.
+  alt: >-
+    The girl carries a small green dragon wrapped in a white towel into the kitchen. Her
+    grandfather, at the table, stares at it as his spoon falls into his soup.
+  art: left.jpg
+  clear_top: 46
+  prompt: |
+    Inside the round lighthouse kitchen at night, with its curved whitewashed wall, the black iron stove with a kettle, and the round table with the red and white checked cloth. On the left, NELL walks in, carrying THE LITTLE DRAGON in her arms, wrapped in a white towel like a baby, with only its green head, its horns and its big amber eyes showing above the towel. Nell smiles a wide, proud smile. On the right, GRANDPA sits at the table, small and low, staring at the dragon with his eyebrows up and his mouth open, while his spoon falls into his bowl of soup with a small splash.
+
+right:
+  text: |
+    “Forty years I have kept this light,” he said,
+    “and never once had a dragon to tea.”
+    But something was wrong with the dragon.
+    It would not bite a biscuit.
+    It tried to roar, and out came a squeak.
+    And it was as cold as a fish,
+    even right beside the stove.
+  picture: >-
+    The little dragon sits by the stove, shivering and sad, with an untouched biscuit on a
+    plate in front of it.
+  alt: >-
+    The little green dragon sits on the floor beside the warm black stove with the towel
+    round its shoulders. It looks sad. A plate with one biscuit stands in front of it.
+  art: right.jpg
+  clear_top: 44
+  prompt: |
+    Inside the round lighthouse kitchen at night, close to the black iron stove, which glows orange through its small door, with the kettle on top. THE LITTLE DRAGON sits on the wooden floor right beside the stove with the white towel round its shoulders like a shawl, hunched and shivering, with small wavy shiver marks painted beside it. Its big amber eyes look up sadly and its mouth is closed and turned down. On the floor in front of it stands a small plate with one round brown biscuit that has not been touched. Only the little dragon is in the picture: no people.

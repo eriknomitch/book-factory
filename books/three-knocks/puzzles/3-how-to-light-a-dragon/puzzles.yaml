@@ -1,0 +1,28 @@
+# The puzzles of chapter 3
+# Each puzzle's answer is one letter. The build works every answer out again from the data below, and
+# checks that the letters, put in the boxes that carry their numbers, spell the word (ADR 0038).
+title: "The puzzles of chapter 3"
+nav_label: "Puzzles: what lit the dragon?"
+word: TICKLE                 # the last word of the chapter
+boxes: [4, 6, 1, 5, 2, 3]   # for each letter of the word, left to right: the number of the puzzle that gives it
+
+left:
+  headline: |
+    What lit the *dragon*?
+  caption: |
+    6 puzzles. 6 letters. One last word.
+  code: true                 # the lamp code, for the puzzle that counts
+  puzzles:
+    - {kind: swap, from: BOAT, to: COAT, clue: "something you wear in the rain", answer: C}
+    - {kind: once, row: "M W L M H W H", answer: L}
+    - {kind: common, words: [BED, TEN, EGG], answer: E}
+
+right:
+  puzzles:
+    - {kind: count, sum: [10, 10], answer: T}
+    - {kind: gap, row: "H I J _ L", answer: K}
+    - {kind: sound, word: eye, clue: "Which letter sounds just like the part of you that sees?", answer: I}
+  last: |
+    Nell looked at the pepper pot, the soup,
+    and her ten fingers. “It was the
+  last_end: ".”"

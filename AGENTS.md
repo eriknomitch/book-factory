@@ -6,13 +6,15 @@ This file provides guidance to coding agents when working in this repository.
 
 A "book factory": shared tooling and documentation for producing books, plus one folder per book. Each book is built into a print-ready PDF per printer and a fixed-layout EPUB.
 
-There are three books.
+There are four books.
 
 `books/erik-mooves-in/` is a story of 32 pages. As of 2026-11-24 all 32 pages and the covers are built, from a manuscript and a character sheet the owner approved, and the build passes every check. An agent has reviewed every picture and nobody else has. It waits on the owner's look, a Gujarati reader, and the owner's steps.
 
 `books/helpful-little-tricks/` is the first book. As of 2026-11-22 all 66 pages and the covers are built, and a top-down review has been carried out ([reviews](books/helpful-little-tricks/reviews/README.md)). A second review the same day changed the opening. The author is set and the build passes every check. It waits on the text of the copyright page and the owner's steps.
 
 `books/brick-bot-puzzles/` is a puzzle book for children of about eight: four spatial puzzles with two toy robots built from bricks, in the `technical-drawing` style. As of 2026-11-28 all 24 pages and the covers are built. A script, `art/blueprints/make.py`, proves that each puzzle has one right answer and draws the layouts its pictures were rendered from ([ADR 0036](docs/adrs/0036-puzzle-pictures-laid-out-by-arithmetic.md)). The build fails the two checks for the owner's text, which is empty. An agent has reviewed every picture and nobody else has, and no child has tried the puzzles.
+
+`books/three-knocks/` is a story in five chapters for readers of six to nine, in the `gouache` style. Each chapter stops one word short, and the child finds the word by solving five or six small puzzles that each have one letter for an answer ([ADR 0037](docs/adrs/0037-three-knocks-a-story-whose-chapters-end-one-word-short.md)). The build works every puzzle's answer out again from its data ([ADR 0038](docs/adrs/0038-a-spread-of-letter-puzzles-as-a-third-unit-of-content.md)). As of 2026-11-29 all 36 pages and the covers are built, with 29 puzzles. The build fails the two checks for the owner's text, which is empty. An agent has reviewed every picture and nobody else has, and no child has read it.
 
 ## Start here
 
@@ -71,6 +73,8 @@ When something only the owner can supply is missing, carry on with everything el
 
 - Make and edit artwork only with `factory.art`. The OpenRouter plugin has an image skill that offers itself when an illustration is asked for. Do not use it for a book: it skips the budget, the spend ledger, the style text, and the reference images ([ADR 0010](docs/adrs/0010-artwork-requests-only-through-the-art-tool.md)). The plugin is for looking things up, as described in the runbook.
 - `compare` spends from the book's budget like any draft: one image per model, and the OpenAI models at quality `high` unless `--quality` says otherwise. A picture from `compare` is a comparison, not a draft of the book. A draft is painted with the draft model and a master with the quality model.
+- A puzzle whose answer is a letter is written as data in a `puzzles.yaml`, never as free words with an answer beside them. The build proves it ([ADR 0038](docs/adrs/0038-a-spread-of-letter-puzzles-as-a-third-unit-of-content.md)). Read the clue of every `first` and `sound` puzzle yourself: the build checks the letter, not the clue.
+- A word that the reader is to find is not shown in a picture on the opening that asks for it, or on the cover.
 - A picture on which a puzzle's answer depends is laid out by a script and rendered with `finalize`, not drafted from words. Compare the render with the script's data, item by item: a render has moved a flag to the other claw ([ADR 0036](docs/adrs/0036-puzzle-pictures-laid-out-by-arithmetic.md)).
 - Look at every image you generate before using it. A script cannot tell whether an arrow turns the right way or a hand has five fingers. Use the review checklist in the runbook.
 - Send the owner preview images as spreads are finished. Previews are written to `books/<book>/previews/` by every build.
@@ -108,7 +112,7 @@ All cross-references are relative Markdown links, and files in `books/` and `doc
 ## Known inconsistencies
 
 - ADR 0001 (Accepted) says pending decisions are kept in `docs/open-decisions.md`. That file now lives at `books/<book>/open-decisions.md`.
-- ADRs 0002 and 0003 are factory decisions but were written for the first book: 0002 uses "lesson" as the unit of content, 0003 gives pixel sizes for an 8.5 x 8.5 in trim, and both link into `books/helpful-little-tricks/`. The build code knows two units of content: a lesson with a "trick" and a "benefit" page, and a story spread with a `left` and a `right` page ([ADR 0024](docs/adrs/0024-a-story-spread-as-a-second-unit-of-content.md)). Front and back matter use a `title`, a `text`, or a `chart` page.
+- ADRs 0002 and 0003 are factory decisions but were written for the first book: 0002 uses "lesson" as the unit of content, 0003 gives pixel sizes for an 8.5 x 8.5 in trim, and both link into `books/helpful-little-tricks/`. The build code knows three units of content: a lesson with a "trick" and a "benefit" page, a story spread with a `left` and a `right` page ([ADR 0024](docs/adrs/0024-a-story-spread-as-a-second-unit-of-content.md)), and a spread of letter puzzles ([ADR 0038](docs/adrs/0038-a-spread-of-letter-puzzles-as-a-third-unit-of-content.md)). Front and back matter use a `title`, a `text`, or a `chart` page.
 - ADR 0004 expects fonts embedded in full. WeasyPrint 70.0 subsets them even with `full_fonts=True`. They are embedded, which is what the printers require.
 - The research so far covers picture books only (fixed-layout EPUB, full-page artwork with bleed). Reflowable, text-heavy books have not been researched.
 - `.claude/settings.json` turns on the OpenRouter plugin, but a cloud session does not load plugins from that file. In cloud sessions the plugin comes from the environment's setup script. As of 2026-11-22 that has not been seen to work in a fresh session ([re-check note](docs/research/2026-11-22-cloud-session-recheck.md)).
@@ -117,6 +121,8 @@ All cross-references are relative Markdown links, and files in `books/` and `doc
 - Three masters of Helpful Little Tricks were changed when they were promoted, with `--fade-top` or `--shrink`: both hug-a-tree pages and the title page. Their 4K sources are in `build/`, which is not tracked, so those three cannot be re-promoted in a fresh session without rendering them again. Six more right-hand masters were made smaller on 2026-11-22 by promoting the master itself with `--shrink`, to make room for the "Your turn" line. The larger versions are in the repository's history.
 - Fredoka's kerning table pulls a capital V into the letter or space before it. "BIV" lost its I, and "My Very" and ", Venus" lost their space. Two lesson pages of Helpful Little Tricks set `kern: false` for that. Check any new line that has a capital V after an I or after a space.
 - The stylesheet styles lesson pages for every book. A story book's `book.yaml` therefore carries `caption_pt`, `caption_top`, `caption_margin`, and `number` in its `layout`, and uses none of them.
+- A puzzles page reuses the lesson's caption settings for the line under its headline, and the stylesheet's class for it, so `caption_margin` positions that line in Three Knocks.
+- The draft model paints a picture higher than the composition rule asks, in the `gouache` and `technical-drawing` styles. Masters of those books were promoted with `--shrink`.
 - The `justfile` recipes default to the first book. For another, name it: `just build erik-mooves-in`, or `just book=erik-mooves-in promote ...`.
 - A lesson is numbered and called a lesson in the build's checks and messages. In Brick Bot Puzzles a lesson is a puzzle, and its second page's line is led by "Hint:", not "Your turn:".
 - Label positions in a `lesson.yaml` are tied to the master they were set on. A master that is redrawn or made smaller needs its labels looked at again ([ADR 0017](docs/adrs/0017-words-on-pictures-are-set-as-live-type.md)).

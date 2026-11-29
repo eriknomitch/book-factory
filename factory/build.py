@@ -106,6 +106,28 @@ def chart_art(book: Book, page: Page, out: Path) -> Path:
     return dest
 
 
+def picture_art(book: Book, page: Page, out: Path) -> Path:
+    """The page image of a puzzles page that carries small pictures: the book's paper with each picture cut
+    from a master and faded into the paper at its edges. `x`, `y` and `width` are inches on the trimmed page."""
+    px = book.cfg["art"]["master_px"]
+    ppi = px / (book.trim[0] + 0.25)
+    sheet = Image.open(book.cfg["art"]["paper"]).convert("RGB").resize((px, px), Image.LANCZOS)
+    for pic in page.pictures:
+        im = Image.open(pic["art"]).convert("RGB")
+        x0, y0, x1, y1 = pic["crop"]
+        im = im.crop((round(x0 * im.width), round(y0 * im.height), round(x1 * im.width), round(y1 * im.height)))
+        w = round(pic["width"] * ppi)
+        im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+        f = max(8, w // 12)
+        mask = Image.new("L", im.size, 0)
+        ImageDraw.Draw(mask).rectangle((f, f, im.width - f, im.height - f), fill=255)
+        mask = mask.filter(ImageFilter.GaussianBlur(f / 2.5))
+        sheet.paste(im, (round((0.125 + pic["x"]) * ppi), round((0.125 + pic["y"]) * ppi)), mask)
+    dest = out / f"puzzles-page-{page.number:03}.jpg"
+    sheet.save(dest, "JPEG", quality=92, subsampling=0)
+    return dest
+
+
 def padded_pages(book: Book) -> list[Page]:
     """Printers need an even page count; add a blank paper page if the count is odd."""
     pages = list(book.pages)
@@ -339,6 +361,8 @@ def main() -> None:
     for p in book.pages:
         if p.kind == "chart" and all(c["art"].exists() for c in p.cells):
             p.art = chart_art(book, p, out)
+        if p.kind == "puzzles" and p.pictures and all(c["art"].exists() for c in p.pictures):
+            p.art = picture_art(book, p, out)
 
     checks.check_sources(book, report)
     missing = [p.source for p in book.pages if p.art and not p.art.exists()]

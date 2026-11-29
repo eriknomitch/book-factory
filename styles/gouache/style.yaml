@@ -1,4 +1,4 @@
-# Gouache. No book uses it yet. A book uses it with `art.style: gouache` in its book.yaml.
+# Gouache: the painting style of Three Knocks. A book uses it with `art.style: gouache` in its book.yaml.
 # See styles/README.md and docs/adrs/0029-three-more-art-styles.md.
 description: >-
   Opaque, matte gouache on smooth warm off-white paper. Flat shapes of solid colour with

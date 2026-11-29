@@ -15,11 +15,11 @@ The decision is [ADR 0028](../docs/adrs/0028-art-styles-shared-across-books.md).
 |---|---|---|
 | [watercolor-pencil](watercolor-pencil/style.txt) | Soft watercolor washes with warm brown colored-pencil outlines, on cream paper with a visible grain | [Helpful Little Tricks](../books/helpful-little-tricks/README.md), [Erik Mooves In](../books/erik-mooves-in/README.md) |
 | [cut-paper-collage](cut-paper-collage/style.txt) | Hand-painted paper, cut or torn, glued flat on white board. No outlines. | No book yet |
-| [gouache](gouache/style.txt) | Opaque, matte paint in flat shapes on warm off-white paper. No outlines. | No book yet |
+| [gouache](gouache/style.txt) | Opaque, matte paint in flat shapes on warm off-white paper. No outlines. | [Three Knocks](../books/three-knocks/README.md) |
 | [block-print](block-print/style.txt) | A relief print in a few flat inks on off-white paper, slightly out of register, with details carved out | No book yet |
 | [technical-drawing](technical-drawing/style.txt) | A crisp technical illustration, like a brick set's building instructions crossed with a robot engineer's drawing: ruled edges, one even navy outline, flat colours, on a flat pale grey-white sheet | [Brick Bot Puzzles](../books/brick-bot-puzzles/README.md) |
 
-The three painted and printed styles after the first were added on 2026-11-28 ([ADR 0029](../docs/adrs/0029-three-more-art-styles.md), [research](../docs/research/2026-11-28-illustration-styles.md)). Each has a sample picture in its `references/` folder. They have been tried on two pictures each and on no book.
+The three painted and printed styles after the first were added on 2026-11-28 ([ADR 0029](../docs/adrs/0029-three-more-art-styles.md), [research](../docs/research/2026-11-28-illustration-styles.md)). Each has a sample picture in its `references/` folder. They were tried on two pictures each. `gouache` has since been used for every picture of one book, on 2026-11-29; the other two have been used on no book.
 
 `technical-drawing` was added the same day, at the owner's request for a technological, robotic look ([ADR 0034](../docs/adrs/0034-a-technical-drawing-art-style.md)). It is the one style that is not a hand-made look: its sheet is flat, with no grain. It has been used for every picture of one book.
 

@@ -48,6 +48,8 @@ books/<book>/
     spread.yaml          The text, alt text and art prompt of a left and a right page
     left.jpg             Master artwork (Git LFS)
     right.jpg
+  puzzles/<slug>/        A book with letter puzzles has these as well
+    puzzles.yaml         The puzzles of a left and a right page, as data, and the word their answers spell
   matter/
     <page>.yaml          One front or back matter page: template (title, text or chart), text, art prompt
     <page>.jpg           Its master artwork, if it has any. A page may name another page's image.
@@ -192,6 +194,22 @@ A picture on which the answer depends is not drafted from words ([ADR 0036](adrs
 - For a scene around a puzzle, draft as usual and give the layout of its exact part as a reference: `references: [art/blueprints/<layout>.png]` in the page's YAML.
 - Run the script again after any change to a puzzle, and check that it exited without an error before rendering anything from its layouts.
 
+### A spread of letter puzzles
+
+A book may carry spreads of small puzzles whose answers are one letter each and together spell a word ([ADR 0038](adrs/0038-a-spread-of-letter-puzzles-as-a-third-unit-of-content.md)). [Three Knocks](../books/three-knocks/README.md) ends each chapter with one: the word is the last word of the chapter, which the story leaves out.
+
+- Write `puzzles/<slug>/puzzles.yaml` and list it in `pages` as `- puzzles: <slug>`. It needs `layout.puzzle` in `book.yaml`. No master is needed: the page is type on the book's paper.
+- `word` is the word. `boxes` gives, for each letter of the word from left to right, the number of the puzzle that supplies it. Mix them, so that the word cannot be read before the last puzzles.
+- Each puzzle is data with a `kind` and an `answer`. The kinds, and the data each needs, are listed at the top of [factory/puzzles.py](../factory/puzzles.py). The build writes the puzzle's words from the data, works the answer out again, and fails if the data gives no letter, two letters, or another letter than `answer`.
+- `first` and `sound` puzzles rest on a clue in words. Read each clue and ask what else it could mean. The build cannot.
+- `code: true` on a page prints the number code, A = 1 to Z = 26, at its foot. A spread with a `count` puzzle must have it.
+- `last` on a page is the story's unfinished last line, set over the boxes of the word. `last_end` is what follows the boxes, such as a full stop and a closing quotation mark.
+- `pictures` places small pictures cut from masters on the page: `{art, crop, width, x, y}`, as on a cover. A page with pictures needs `alt`.
+- In the story, write the missing word as `[______]`, one underscore for each letter. It is set as short rules to write on.
+- A story page that opens a chapter has `chapter` and `heading` in its `spread.yaml`. Their sizes are `layout.chapter` in `book.yaml`, and `lines` there is the number of text lines the title takes the room of.
+- Keep the word out of the pictures on the opening that asks for it, and off the cover. The next chapter's first words can be the answer.
+- Check that at least three words fit the boxes and the story. If only one does, the puzzles are a formality.
+
 ### Words on a picture
 
 A page may carry labels: words the build sets in the book's typeface on top of the picture ([ADR 0017](adrs/0017-words-on-pictures-are-set-as-live-type.md)).
@@ -289,7 +307,8 @@ Mirror-image mistakes are the most common fault. A child facing the reader shows
 | Lesson numbers | The badge is inside the safety margin, on a page that moves it as well |
 | Owner's text | Author name and copyright line are set in `book.yaml` |
 | Lessons | The first lesson page is a left-hand page. The number of lessons matches a number in the subtitle. |
-| Story pages | A `left` page is a left-hand page and a `right` page a right-hand one. No page has more lines than the book's `story_lines`, and each line fits at `story_pt`. The picture leaves that page's lines clear. |
+| Story pages | A `left` page is a left-hand page and a `right` page a right-hand one. No page has more lines than the book's `story_lines`, and each line fits at `story_pt`. A chapter's title fits its line and takes the room of some lines. The picture leaves that page's lines clear. |
+| Letter puzzles | The data of each puzzle gives exactly one letter, and it is the stated answer. Every puzzle fills one box, and the letters in the boxes spell the word. A spread with a counting puzzle prints the number code. Each puzzle fits its share of the page, and the last line, the boxes and the code fit. |
 | Chart | Shows every lesson once, in order. Ends inside the safety margin. Each name fits two lines. Each small picture is at least 300 ppi. |
 | Text pages | The body ends above the small print |
 | Title page and front cover | The picture leaves the title, subtitle, and author line clear |
