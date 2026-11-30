@@ -10,7 +10,7 @@ There are four books.
 
 `books/erik-mooves-in/` is a story of 32 pages. As of 2026-11-24 all 32 pages and the covers are built, from a manuscript and a character sheet the owner approved, and the build passes every check. An agent has reviewed every picture and nobody else has. It waits on the owner's look, a Gujarati reader, and the owner's steps.
 
-`books/helpful-little-tricks/` is the first book. As of 2026-11-22 all 66 pages and the covers are built, and a top-down review has been carried out ([reviews](books/helpful-little-tricks/reviews/README.md)). A second review the same day changed the opening. The author is set and the build passes every check. It waits on the text of the copyright page and the owner's steps.
+`books/helpful-little-tricks/` is the first book, and the one the factory puts on sale first ([ADR 0039](docs/adrs/0039-helpful-little-tricks-is-the-book-to-sell-first.md)). All 66 pages and the covers are built, and three reviews have been carried out ([reviews](books/helpful-little-tricks/reviews/README.md)). The third, on 2026-11-29, asked whether it will sell: it gave the book a cover chosen by a blind test on simulated shoppers, a store listing, and a [plan for putting it on sale](books/helpful-little-tricks/launch.md). The author is set and the build passes every check. It waits on the owner's look, the owner's words, and the owner's steps.
 
 `books/brick-bot-puzzles/` is a puzzle book for children of about eight: four spatial puzzles with two toy robots built from bricks, in the `technical-drawing` style. As of 2026-11-28 all 24 pages and the covers are built. A script, `art/blueprints/make.py`, proves that each puzzle has one right answer and draws the layouts its pictures were rendered from ([ADR 0036](docs/adrs/0036-puzzle-pictures-laid-out-by-arithmetic.md)). The build fails the two checks for the owner's text, which is empty. An agent has reviewed every picture and nobody else has, and no child has tried the puzzles.
 
@@ -50,6 +50,8 @@ The `justfile` at the root wraps these (`just` lists the recipes; `just build`, 
 
 `image` is for a picture that belongs to no book. The style is a folder in `styles/` (`--style`), a book's (`--book`), free words (`--style-text`), or none. The models are ids, or `draft` or `quality`. It writes each PNG and a `.json` of its metadata to `build/images/<date>-<name>/`, which is not tracked. It has no ledger and no cap. Use it through the `create-image` skill.
 
+A book with a `listing.yaml` gets its store listing from the same build: `build/<book>/listing/listing.md` with every field ready to paste, and pictures for the product page cut from the built pages ([ADR 0041](docs/adrs/0041-a-listing-kit-for-each-book.md)).
+
 There is no linter and no test suite. The build's checks are the tests: `python3 -m factory.build <book>` exits 1 if any fails.
 
 The cloud environment's setup script installs WeasyPrint, fontTools, EPUBCheck, `just`, and the OpenRouter plugin for Claude Code, and pulls the artwork from Git LFS. If a tool is missing, or a master image turns out to be a few lines of text, see "What a session needs" in the runbook. Image requests need the OpenRouter key that is saved on the cloud environment. The key is added by the network proxy and is not visible in the container. The `OPENROUTER_API_KEY` variable holds a placeholder, not the key.
@@ -63,7 +65,7 @@ Stop and ask only for:
 - Spending past `art.budget_usd` in the book's `book.yaml`.
 - Changing a model in `image-models.yaml`, a style's model, a book's model, or a style's text because of a benchmark. The agent recommends and the owner decides.
 - The author name, copyright line, dedication, and any legal text.
-- ISBN, pricing, and store categories.
+- ISBN, pricing, and store categories. A book's `listing.yaml` may hold a recommendation for each, with its reason.
 - Uploading or submitting anything to a printer or store.
 - Deleting or replacing artwork the owner made by hand. The files in `books/helpful-little-tricks/images/` are the owner's originals. Keep them.
 
@@ -77,6 +79,9 @@ When something only the owner can supply is missing, carry on with everything el
 - A word that the reader is to find is not shown in a picture on the opening that asks for it, or on the cover.
 - A picture on which a puzzle's answer depends is laid out by a script and rendered with `finalize`, not drafted from words. Compare the render with the script's data, item by item: a render has moved a flag to the other claw ([ADR 0036](docs/adrs/0036-puzzle-pictures-laid-out-by-arithmetic.md)).
 - Look at every image you generate before using it. A script cannot tell whether an arrow turns the right way or a hand has five fingers. Use the review checklist in the runbook.
+- A cover is judged at the size of a search result first: 160 px, on white, in a row. Words on a cover's pictures are set with `caption`, never by eye: the build fails a caption that touches a picture ([ADR 0040](docs/adrs/0040-a-cover-on-a-band-of-colour.md)).
+- A test of covers on simulated shoppers is a prediction by agents, like a mock reading. Do not report it as what buyers think.
+- A listing says only what the book keeps. `ai_line` and `author_bio` in a `listing.yaml` are the owner's words: leave them empty.
 - Send the owner preview images as spreads are finished. Previews are written to `books/<book>/previews/` by every build.
 - Add to `progress.md`, commit, and push after each finished lesson. The container is temporary.
 - The owner's text goes in `owner` in the book's `book.yaml`. Leave it empty until the owner supplies it. The build fails two checks while it is empty, and that is the correct result.
@@ -123,6 +128,9 @@ All cross-references are relative Markdown links, and files in `books/` and `doc
 - The stylesheet styles lesson pages for every book. A story book's `book.yaml` therefore carries `caption_pt`, `caption_top`, `caption_margin`, and `number` in its `layout`, and uses none of them.
 - A puzzles page reuses the lesson's caption settings for the line under its headline, and the stylesheet's class for it, so `caption_margin` positions that line in Three Knocks.
 - The draft model paints a picture higher than the composition rule asks, in the `gouache` and `technical-drawing` styles. Masters of those books were promoted with `--shrink`.
+- Every limit under `stores` in `factory/profiles.yaml` was seen in a search summary or recalled by an agent. None was read on the store's own page ([selling a picture book](docs/research/2026-11-29-selling-a-picture-book.md)).
+- Only Helpful Little Tricks has the cover of ADR 0040 and a store listing. The other three books have neither, and their covers were never tested.
+- The front of Helpful Little Tricks' cover no longer repeats the title page's type: it sets its own positions in `cover.front`.
 - The `justfile` recipes default to the first book. For another, name it: `just build erik-mooves-in`, or `just book=erik-mooves-in promote ...`.
 - A lesson is numbered and called a lesson in the build's checks and messages. In Brick Bot Puzzles a lesson is a puzzle, and its second page's line is led by "Hint:", not "Your turn:".
 - Label positions in a `lesson.yaml` are tied to the master they were set on. A master that is redrawn or made smaller needs its labels looked at again ([ADR 0017](docs/adrs/0017-words-on-pictures-are-set-as-live-type.md)).

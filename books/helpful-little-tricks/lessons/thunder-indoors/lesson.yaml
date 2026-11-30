@@ -11,8 +11,8 @@ trick:
     When thunder roars,
     go *indoors*.
   caption: |
-    Go inside right away. Stay in until
-    the thunder has been quiet for half an hour.
+    Go inside right away.
+    Stay in until thunder has been quiet for half an hour.
   clear_top: 45   # more empty paper than usual, for the two-line caption
   alt: >-
     A child runs along a garden path to the open, glowing front door of a small
@@ -28,8 +28,8 @@ benefit:
   turn: |
     Roar like thunder! Now, where do you go?
   alt: >-
-    Seen from behind, a child wrapped in a blanket kneels on a window seat with
-    a teddy bear and watches the rain outside.
+    A child wrapped in a blanket sits on a rug in the middle of a room and hugs
+    a teddy bear, beside a glowing lamp. Rain falls outside a window far behind.
   art: benefit.jpg
   prompt: |
-    Indoors. Seen from behind: the child kneels on a cushioned window seat with a blanket around the shoulders and looks out through a wide, low window at the rain. No face is visible: we see the back of the tousled chestnut-brown head. Through the window: grey clouds, slanting rain streaks, and one small lightning bolt far away. Beside the child on the seat sits a brown teddy bear, and a warm yellow table lamp glows at one side. The window is wide and low: the top of the window frame and the lamp stay in the lower 58 percent of the image, with plain cream paper wall above. No hands are visible.
+    Indoors, in the middle of a cosy room, well away from the window. The child sits cross-legged on a round woven rug on the floor, facing the viewer, a small full figure, wrapped in a warm-red blanket with a primary-blue edge, hugging a brown teddy bear to the chest with both arms, with a calm, contented smile. Both hands are hidden behind the teddy bear and under the blanket: no hands are visible. On the floor beside the child stands a small warm yellow table lamp on a low wooden stool, glowing softly. Far behind the child, small on the back wall and off to one side, is a window showing grey clouds and slanting pale-blue rain streaks. There is NO lightning bolt anywhere. A wide stretch of empty floor lies between the child and the window: the child is nowhere near the glass. The top of the window frame and the lamp stay in the lower 58 percent of the image, with plain cream paper wall above.

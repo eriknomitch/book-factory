@@ -1,6 +1,6 @@
 # 0018. A cover with pictures from inside, for Helpful Little Tricks
 
-- Status: Accepted
+- Status: Superseded by [0040](0040-a-cover-on-a-band-of-colour.md)
 - Date: 2026-11-22
 - Decided by: the owner, who approved an agent's plan. Supersedes [0014](0014-cover-for-helpful-little-tricks.md).
 

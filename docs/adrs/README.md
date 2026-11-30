@@ -23,7 +23,7 @@ One file per decision. A record states the context, the decision, and the conseq
 | [0015](0015-declare-ai-generated-artwork.md) | Declare the artwork as AI-generated wherever a store asks | Accepted | 2026-11-22 |
 | [0016](0016-thirty-lessons-in-a-new-order-and-66-pages-for-helpful-little-tricks.md) | Thirty lessons in a new order, and 66 pages, for Helpful Little Tricks | Accepted. Order superseded by 0021 | 2026-11-22 |
 | [0017](0017-words-on-pictures-are-set-as-live-type.md) | Words on pictures are set as live type by the build | Accepted | 2026-11-22 |
-| [0018](0018-cover-with-pictures-from-inside-for-helpful-little-tricks.md) | A cover with pictures from inside, for Helpful Little Tricks | Accepted | 2026-11-22 |
+| [0018](0018-cover-with-pictures-from-inside-for-helpful-little-tricks.md) | A cover with pictures from inside, for Helpful Little Tricks | Superseded by 0040 | 2026-11-22 |
 | [0019](0019-numbered-lessons-and-a-line-for-the-child.md) | Each lesson is numbered, and its second page has a line for the child | Accepted | 2026-11-22 |
 | [0020](0020-books-are-reviewed-top-down-in-four-stages.md) | Books are reviewed from the top down in four stages, with a skill | Accepted | 2026-11-22 |
 | [0021](0021-lessons-ordered-from-easiest-to-most-advanced-for-helpful-little-tricks.md) | Lessons ordered from easiest to most advanced, for Helpful Little Tricks | Accepted. Order of lessons 1 to 11 superseded by 0022 | 2026-11-22 |
@@ -44,6 +44,9 @@ One file per decision. A record states the context, the decision, and the conseq
 | [0036](0036-puzzle-pictures-laid-out-by-arithmetic.md) | A picture that carries a puzzle is laid out by arithmetic, then rendered | Accepted | 2026-11-28 |
 | [0037](0037-three-knocks-a-story-whose-chapters-end-one-word-short.md) | Three Knocks: a story in five chapters, each of which ends one word short | Accepted | 2026-11-29 |
 | [0038](0038-a-spread-of-letter-puzzles-as-a-third-unit-of-content.md) | A spread of letter puzzles as a third unit of content | Accepted | 2026-11-29 |
+| [0039](0039-helpful-little-tricks-is-the-book-to-sell-first.md) | Helpful Little Tricks is the book to sell first | Accepted | 2026-11-29 |
+| [0040](0040-a-cover-on-a-band-of-colour.md) | A cover on a band of colour, with its pictures named | Accepted | 2026-11-29 |
+| [0041](0041-a-listing-kit-for-each-book.md) | A store listing kept with each book, and checked by the build | Accepted | 2026-11-29 |
 
 ## Statuses
 

@@ -23,7 +23,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from PIL import Image, ImageDraw, ImageFilter
 from weasyprint import HTML
 
-from . import checks, cover
+from . import checks, cover, listing
 from .book import NO_KERN, REPO, Book, Page, load, owner_text
 
 TEMPLATES = Path(__file__).parent / "templates"
@@ -393,9 +393,12 @@ def main() -> None:
             else:
                 Image.open(f).resize((850, 850), Image.LANCZOS).save(dest, "JPEG", quality=82)
 
+    first = book.cfg["printers"][0]   # the store listing, if the book has one: checked, and written out with its pictures
+    listed = listing.build(book, pdfs[first], PROFILES[first], out, report, previews=not a.no_previews)
+
     report.write(out / "checks.txt")
     print(report.text())
-    for f in list(pdfs.values()) + covers + [epub]:
+    for f in list(pdfs.values()) + covers + [epub] + listed[:1]:
         print(f"built {f.relative_to(REPO)}  {f.stat().st_size / 1e6:.1f} MB")
     sys.exit(1 if report.failed else 0)
 

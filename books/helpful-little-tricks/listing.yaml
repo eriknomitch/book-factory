@@ -1,0 +1,96 @@
+# The store listing of Helpful Little Tricks (ADR 0041): the words a shop shows beside the cover, and the
+# pictures under them. The build checks this file and writes build/helpful-little-tricks/listing/.
+# The title and the subtitle are not here: they come from book.yaml, because the store wants them to match the cover.
+# Why each part says what it does is in reviews/2026-11-29-will-it-sell/review.md.
+store: kdp
+series: ""                 # none yet. A second book would make "Helpful Little Tricks" the series name.
+age: {min: 4, max: 8}      # as on the cover
+grade: {min: Preschool, max: "3"}
+
+# What the shoppers of the cover test asked before they would pay: what the tricks are, whether a child of
+# four or five can use it, what a page looks like, and how big the book is. Each paragraph answers one.
+# Written by an agent. Every claim in it is one the book keeps.
+description: |
+  <p><b>“Righty tighty, lefty loosey.”</b> You learned it once, and you have never forgotten which way a lid turns.</p>
+  <p><b>Helpful Little Tricks</b> gathers thirty sayings like that one, the kind grown-ups still use, and gives each to a child with a picture that shows how it works.</p>
+  <p><b>The tricks start easy and grow with your child.</b></p>
+  <ul>
+  <li><b>For little hands:</b> which hand is the left, tying a bow with “loop, swoop, and pull,” buttoning from the bottom, washing hands for long enough, and getting an arm into a jacket without a bunched-up sleeve.</li>
+  <li><b>For staying safe:</b> “Stop. Look. Listen. Think.” “When thunder roars, go indoors.” “Lost? Hug a tree.” “Stop, drop, and roll.”</li>
+  <li><b>For school:</b> the vowels, telling the time, which number is bigger, north, east, south, and west with “Never Eat Soggy Waffles,” the colors of the rainbow with ROY G. BIV, the long months on your knuckles, and the planets in order.</li>
+  </ul>
+  <p><b>Every trick is one opening of the book.</b> On the left, the saying and a picture of the trick. On the right, what it is good for, and a “Your turn” line, so your child tries it at once.</p>
+  <p><b>Made to be read together, a little at a time.</b> One trick a day makes a month. A chart at the back has a star to color for every trick learned, and a page for grown-ups says a little more about the safety tricks. Every trick was checked against published advice before it was drawn.</p>
+  <p>Read it aloud to a child of four or five, who will meet the first dozen tricks this year. A child of seven or eight can read along, and try the harder ones.</p>
+  <p>66 pages, 8.5 x 8.5 in, in full color.</p>
+
+# The owner's words (ADR 0015): one line that says how the pictures were made. Empty until the owner writes it.
+ai_line: ""
+# The owner's words: who wrote the book and why. Shoppers in the cover test asked who the author is.
+author_bio: ""
+
+# Seven phrases a buyer might type, none of which repeats the title. Chosen by an agent.
+keywords:
+  - life skills for kids ages 4-8
+  - kindergarten readiness book
+  - learn to tie shoes and left from right
+  - memory sayings and mnemonics for children
+  - first grade homeschool read aloud
+  - safety rules for kids
+  - gift for 5 and 6 year old boys and girls
+
+# The owner decides. These are an agent's recommendations.
+categories:
+  note: >-
+    Pick one broad category with many buyers and two narrow ones where the first place is within reach.
+    The names below are as an agent remembers the store's shelves and were not seen in the store:
+    find the nearest in the setup page's picker, and look at what sells in each before choosing.
+  recommended:
+    - "Children's Books > Early Learning > Basic Concepts"
+    - "Children's Books > Growing Up & Facts of Life > Health > Safety"
+    - "Children's Books > Growing Up & Facts of Life > Manners"
+
+# The owner decides. These are an agent's recommendations.
+price:
+  formats:
+    - format: KDP paperback
+      recommended: US$12.99
+      why: It costs US$6.12 to print and cannot be listed under US$10.20. A well-known paperback beside it is US$10.95 for about half the pages. At US$12.99 a copy earns about US$1.67.
+    - format: Lulu hardcover
+      recommended: Not for sale at first
+      why: It costs about US$24.73 to print, so it would have to sell for well over US$30. Keep it as a gift copy and a proof.
+    - format: Kindle ebook
+      recommended: US$3.99
+      why: A picture book sells mostly in print. The ebook file is about 21 MB, and a store may charge for delivery by size. Check both royalty options in the setup page before choosing.
+
+# Pictures for the product page, cut from the built pages. Sizes are the store's suggested sizes for each module.
+images:
+  - {name: banner, kind: banner, size: [1940, 600], color: blue, pt: 84,
+     headline: ["Thirty sayings", "grown-ups *still use*."],
+     pages: ["lessons/righty-tighty:trick", "lessons/righty-tighty:benefit"]}
+  - {name: inside-shoes, kind: spread, size: [970, 600], pages: ["lessons/loop-swoop-pull:trick", "lessons/loop-swoop-pull:benefit"]}
+  - {name: page-left-hand, kind: page, size: [600, 600], page: "lessons/left-hand-l:trick"}
+  - {name: page-thunder, kind: page, size: [600, 600], page: "lessons/thunder-indoors:trick"}
+  - {name: page-planets, kind: page, size: [600, 600], page: "lessons/planets:trick"}
+  - {name: page-chart, kind: page, size: [600, 600], page: "matter/chart-right"}
+
+# The rows under the description, top to bottom. Module names are the store's.
+aplus:
+  - module: Image and text overlay (banner)
+    images: [banner]
+    headline: ""
+    text: ""
+  - module: Standard image header with text
+    images: [inside-shoes]
+    headline: One trick, one opening
+    text: On the left, the saying and a picture that shows how it works. On the right, what it is good for, and a turn for your child.
+  - module: Three images and text
+    images: [page-left-hand, page-thunder, page-planets]
+    headline: Tricks that grow with your child
+    text: >-
+      For little hands: left and right, laces, buttons. For staying safe: roads, storms, and being lost.
+      For school: the vowels, the clock, the compass, and the planets.
+  - module: Single left image
+    images: [page-chart]
+    headline: A star for every trick
+    text: One trick a day makes a month. The chart at the back keeps count, with a star to color for each one learned.
